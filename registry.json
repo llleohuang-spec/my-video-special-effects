@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "AI Motion Studio 个人动效库",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "updatedAt": "2026-11-29",
   "repository": "https://github.com/llleohuang-spec/my-video-special-effects",
   "licensePolicy": "只收录本项目原创或许可证明确的资源；来源不明的一律不入库。",
@@ -3137,7 +3137,14 @@
     "userConfirmedCount": 0,
     "checks": "tests/checks/run-checks.mjs",
     "rulesTotal": 81,
-    "note": "AS-06~AS-10 于 2026-11-29 写入正文，用户明确要求暂留 ai-proposal 状态；AS-07 已按用户口径改为默认目标、可调。"
+    "note": "AS-06~AS-10 于 2026-11-29 写入正文，用户明确要求暂留 ai-proposal 状态；AS-07 已按用户口径改为默认目标、可调。",
+    "sourceTypeCounts": {
+      "user-brief": 42,
+      "user-confirmed": 0,
+      "ai-proposal": 22,
+      "video-specific": 0
+    },
+    "activeCount": 60
   },
   "tests": {
     "date": "2026-11-29",
@@ -3214,7 +3221,13 @@
       "ingest": "tests/audio/ingest.mjs",
       "validate": "tests/checks/validate-audio.mjs"
     },
-    "loudnessAdjustable": true
+    "loudnessAdjustable": true,
+    "soundPolicy": {
+      "default": "full-sfx",
+      "silenceByDefault": 0,
+      "withAudioRecommendation": 29,
+      "note": "用户 2026-11-29 明确：制作的视频默认都是全音效。29 个动效全部配声音，无默认静音项；确需留白时在 audio/links.json 条目里写明理由。"
+    }
   },
   "combinationScope": {
     "policy": "组合分两层：general 优先（可跨主题复用的表达方法），specific 是特定学科/题材的专项方案。",

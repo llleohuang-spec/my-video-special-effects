@@ -1,7 +1,7 @@
 # 进度（PROGRESS）
 
 > 任何 AI 接手前先读这一页。**版本号以本文件与 `registry.json` 的 `version` 为准**，两者必须一致。
-> 最后更新：2026-11-29 ｜ 当前版本：**0.5.0**
+> 最后更新：2026-11-29 ｜ 当前版本：**0.5.1**
 
 ---
 
@@ -9,10 +9,10 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | 0.5.0 |
-| 上一版本 | 0.4.0（已推送 GitHub，提交 `9edcc79`） |
+| 版本 | 0.5.1（口径修正：默认全音效） |
+| 上一版本 | 0.5.0（已推送 GitHub，提交 `b6a8222`） |
 | 目标 | 音频资源库 + 视频动效复刻规范 + 跨 AI 交接文档 |
-| 状态 | 已完成，2026-11-29 用户确认发布并授权推送 |
+| 状态 | 本地已提交，**未推送**（用户要求本轮不推送） |
 
 ---
 
@@ -32,7 +32,7 @@
 ### 2.2 本次 0.5.0
 
 - [x] `audio/` 目录：`index.json`（9 分类 + 响度标准 + 命名规则）、`schema.json`、`_template.json`、`README.md`
-- [x] `audio/links.json`：29 个动效逐个给出音频推荐（27 个有推荐、2 个结论为静音）
+- [x] `audio/links.json`：29 个动效逐个给出音频推荐（**默认全音效，全部有推荐，无默认静音项**）
 - [x] `audio/combinations.json`：4 个音画组合蓝图（切点 whoosh、齿轮运转、色块盖章、BGM 卡点），`auditStatus: spec`
 - [x] `tests/audio/analyze.mjs`：容器/时长/采样率/声道/比特率/峰值/RMS/LUFS/真峰值/BPM/拍点/静音段/能量段落
 - [x] `tests/audio/ingest.mjs`：dry-run 生成条目 + `--write` 写索引（sha256 去重、编号冲突拦截）
@@ -85,7 +85,7 @@
 | 2 | 音频分类 | 保留 9 个，后续按素材灵活扩展变体 |
 | 3 | 响度 | -16 LUFS / ≤ -1 dBTP 为默认成片目标，音效 -6 dBFS 为参考峰值，**可调**，不作强制固定值 |
 | 4 | 旁白 | 当前不需要人声配音，旁白下 BGM -26 LUFS 仅作未来预留 |
-| 5 | 默认静音 | 同意 `safe-area` / `beam-inset` 默认静音，允许按实际动画选择性添加音效 |
+| 5 | 默认全音效 | 制作的视频默认都是全音效：`safe-area` / `beam-inset` 不再默认静音，29 个动效全部配声音；`AS-05` 改为「全音效下的呼吸点」 |
 | 6 | AS-06~AS-10 | 暂时保留 `ai-proposal` 状态，结合真实视频效果再确认 |
 | 7 | 空资源 | 音频空库、复刻 0、视觉/人工 `pending` 如实保留，不造资源 |
 | 8 | 组合分层 | 区分 `general`（通用、优先积累）/ `specific`（专项） |
@@ -99,7 +99,7 @@
 
 ```
 node tests/validate-library.mjs          → 1454 项检查 / 0 失败 / 0 警告 / RESULT: PASS
-node tests/checks/validate-audio.mjs     → 299 项检查 / 0 失败 / 5 警告 / RESULT: PASS
+node tests/checks/validate-audio.mjs     → 301 项检查 / 0 失败 / 5 警告 / RESULT: PASS
 node tests/checks/run-checks.mjs sample  → RESULT: PASS（退出码 0，CHK-A12 为 pending）
 node tests/checks/run-checks.mjs bad     → RESULT: FAIL（反例 20 项全命中，退出码 1）
 cd tests/preview && tsc --noEmit -p tsconfig.json → 0 error

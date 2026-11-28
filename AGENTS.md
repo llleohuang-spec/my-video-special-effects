@@ -201,7 +201,7 @@ pnpm exec remotion still src/index.tsx Preview out/grid.png --frame=150
 
 ### 17.3 音画关联
 
-- 29 个动效的推荐音频分类写在 `audio/links.json`；`silence: true` 是结论（`safe-area`、`beam-inset` 默认静音）。
+- 29 个动效的推荐音频分类写在 `audio/links.json`；**默认全音效**——每个动效都有推荐声音，没有默认静音项。
 - 组合蓝图写在 `audio/combinations.json`，`auditStatus: spec` 表示只有规范、无实测音频（`AS-10`）。
 
 ## 18. 视频动效复刻（0.5.0 起）
@@ -244,5 +244,5 @@ pnpm exec remotion still src/index.tsx Preview out/grid.png --frame=150
   - `specific` —— 特定学科/题材的专项方案（例：`combo-gear-ratio` 的传动比讲解、`combo-orbit-season` 的公转与四季）。
 - **优先积累 `general`**：新增组合先问"能不能抽象成任何题材都能用的方法"，抽象不了再标 `specific`。
 - 计数写在 `registry.combinationScope` 与 `audio/combinations.json.counts`，`tests/validate-library.mjs` 与 `tests/checks/validate-audio.mjs` 会校验 scope 取值与加总一致。
-- 分类与规则口径的"可调"部分：音频 9 个分类保持稳定、按素材在分类内扩展变体；响度默认目标可调；`safe-area` / `beam-inset` 默认静音但允许按实际动画选择性加短音效（`links.json` 的 `allowOptional`）。
+- 分类与规则口径的"可调"部分：音频 9 个分类保持稳定、按素材在分类内扩展变体；响度默认目标可调；**默认全音效**（用户 2026-11-29 明确「制作的视频默认都是全音效」），`silence: true` 仅在未来确需留白时使用并写明理由。
 - AS-06 ~ AS-10 暂时保持 `ai-proposal` 状态（用户 2026-11-29 明确要求），待结合真实视频效果再确认。

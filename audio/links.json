@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "version": "0.5.0",
   "updatedAt": "2026-11-29",
-  "summary": "动效 ↔ 音频推荐关系。category 指向 audio/index.json 的分类；offsetFrames 为相对画面事件的建议偏移（负=提前）。audioId 全部为 null，因为尚未收到可用音频。",
+  "summary": "29 个动效的音频推荐。默认全音效：每个动效都有推荐声音，不存在「默认静音」的动效。",
   "conventions": {
     "offset": "以画面事件关键帧为 0，负值表示声音提前",
     "gain": "未填 gainDb 时取该分类 defaultGainDb",
-    "priority": "同一镜头只允许一个主动效发声；第二个及以后默认 -6 dB 或静音",
-    "silence": "silence:true 表示**默认不加声音**（结论，不是缺省遗漏）；允许按实际动画内容选择性添加短音效，但不要把它写成常规推荐。"
+    "priority": "同一镜头只允许一个主动效发声；第二个及以后默认 -6 dB 以下，靠电平分层而不是靠静音。",
+    "silence": "默认**全音效**：29 个动效全部配声音（用户 2026-11-29 明确「制作的视频默认都是全音效」）。`silence: true` 仅保留给未来确需留白的极少数场景，使用时必须写明理由。"
   },
   "items": [
     {
@@ -24,7 +24,7 @@
       ],
       "silence": false,
       "why": "字符逐个出现时用极轻的点击声，每 3–5 字一次即可；不要每字都响",
-      "conditions": "信息型标题优先静音，只有需要节奏感时才加",
+      "conditions": "信息型标题默认配轻提示音并压到 -12 dB 以下，不需要节奏感时再压到 -20 dB",
       "avoid": []
     },
     {
@@ -41,7 +41,7 @@
       ],
       "silence": false,
       "why": "公式显影可配极轻的笔触/翻页声，强调推导完成",
-      "conditions": "推导过程优先静音，避免干扰阅读",
+      "conditions": "推导过程默认配低电平底噪（-20 dB 以下），避免干扰阅读",
       "avoid": []
     },
     {
@@ -177,7 +177,7 @@
       ],
       "silence": false,
       "why": "聚合用反向吸音，扩散用正向气流；峰值对齐粒子最密集帧",
-      "conditions": "粒子作为背景纹理时降低 6 dB 或静音",
+      "conditions": "粒子作为背景纹理时降低 6 dB",
       "avoid": []
     },
     {
@@ -251,12 +251,17 @@
     {
       "effectId": "safe-area",
       "effectName": "安全区",
-      "recommend": [],
-      "silence": true,
-      "why": "开发期辅助元素，交付前关闭，任何情况下不发声",
-      "conditions": "",
-      "silenceNote": "默认静音；如实际动画需要（例如聚光落定、面板切换强调），可临时从 impact/ui-prompt 分类选一条短音效，用完即走，不改本结论。",
-      "allowOptional": true
+      "recommend": [
+        {
+          "category": "ui-prompt",
+          "offsetMs": 0,
+          "offsetFrames": 0,
+          "why": "默认全音效：安全区参考线出现时给一条极轻提示音，方便对版；交付前关闭该图层，声音自然消失"
+        }
+      ],
+      "silence": false,
+      "why": "开发期辅助元素；按「默认全音效」口径配上极轻提示音（-18 dB 左右），交付前关闭图层即无声音",
+      "conditions": "仅在需要展示安全区时发声；成片阶段该图层关闭，不再有声音"
     },
     {
       "effectId": "gear",
@@ -272,7 +277,7 @@
       ],
       "silence": false,
       "why": "齿轮用持续机械摩擦声，转速与 rotation 变化率成正比；啮合点给轻微咔哒",
-      "conditions": "讲解需要听清人声时压到 -18 dB 或静音",
+      "conditions": "讲解需要听清人声时压到 -18 dB",
       "avoid": [
         {
           "category": "transition",
@@ -317,12 +322,17 @@
     {
       "effectId": "beam-inset",
       "effectName": "光束面板",
-      "recommend": [],
-      "silence": true,
-      "why": "信息面板以阅读为主，默认静音",
-      "conditions": "",
-      "silenceNote": "默认静音；如实际动画需要（例如聚光落定、面板切换强调），可临时从 impact/ui-prompt 分类选一条短音效，用完即走，不改本结论。",
-      "allowOptional": true
+      "recommend": [
+        {
+          "category": "tech",
+          "offsetMs": -80,
+          "offsetFrames": -2,
+          "why": "默认全音效：面板入场配一条短科技音，强调独立实底信息的切换"
+        }
+      ],
+      "silence": false,
+      "why": "信息面板切换时给短科技音，提示层级变化",
+      "conditions": "面板连续切换时只保留第一次，避免连击"
     },
     {
       "effectId": "scene-cut",
@@ -484,7 +494,7 @@
       ],
       "silence": false,
       "why": "频谱柱本身是音乐可视化，直接跟随 BGM 节拍，不再叠音效",
-      "conditions": "没有真实音频时静音，不要用假节拍",
+      "conditions": "没有真实音频时标注待补，不要用假节拍",
       "avoid": []
     },
     {
@@ -507,7 +517,8 @@
   ],
   "counts": {
     "effects": 29,
-    "withAudioRecommendation": 27,
-    "silenceByDefault": 2
+    "withAudioRecommendation": 29,
+    "silenceByDefault": 0,
+    "note": "默认全音效：withAudioRecommendation = effects = 29，silenceByDefault = 0"
   }
 }

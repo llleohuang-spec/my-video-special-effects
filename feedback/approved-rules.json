@@ -646,7 +646,7 @@
     },
     {
       "code": "AS-05",
-      "title": "静音段留白",
+      "title": "全音效下的呼吸点",
       "file": "rules/audio-sync.md",
       "level": "建议",
       "status": "active",
@@ -655,7 +655,8 @@
       "source": "建库时补充",
       "sourceType": "ai-proposal",
       "confirmedByUser": false,
-      "confirmedAt": null
+      "confirmedAt": null,
+      "note": "2026-11-29 用户明确：制作的视频默认全音效；本规则由「静音段留白」改为「全音效下的呼吸点」，靠电平分层而非静音制造节奏。"
     },
     {
       "code": "ES-01",

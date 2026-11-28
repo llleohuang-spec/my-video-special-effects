@@ -151,7 +151,7 @@ const index = require("./audio/index.json");
 
 function pickAudio(effectId) {
   const rec = links.items.find((i) => i.effectId === effectId);
-  if (!rec || rec.silence) return null;                 // 结论：不加声音
+  if (!rec) return null;                                // 默认全音效，正常不会命中
   const cat = rec.recommend[0].category;
   const pool = index.assets.filter((a) => a.category === cat);
   if (!pool.length) return { pending: true, category: cat };  // 尚无素材，不得编造

@@ -125,8 +125,8 @@ const audio = require("./audio/index.json").assets
 // 合成时：audioStart = 画面关键帧 + rec.recommend[0].offsetFrames
 ```
 
-- `silence: true` 是**结论**：这个动效默认不加声音（`safe-area`、`beam-inset`）
-- 同一镜头只允许一个主动效发声，第二个起 -6 dB 或静音
+- **默认全音效**：29 个动效全部有推荐声音，`silence` 均为 `false`（用户 2026-11-29 明确「制作的视频默认都是全音效」）；未来确需留白才标 `true` 并写明理由
+- 同一镜头只允许一个主动效发声，第二个起压到 -6 dB 以下，靠电平分层而不是靠静音
 - 组合方案见 `audio/combinations.json`，`auditStatus: spec` 表示只有规范、没有实测音频
 
 ---

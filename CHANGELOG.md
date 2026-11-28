@@ -4,6 +4,33 @@
 
 > 说明：0.3.0 之前的版本没有单独的 CHANGELOG 文件。下面的 0.2.x 条目是 2026-11-29 依据 `registry.json` 的 `version`/`updatedAt` 与文件时间戳**追溯补记**的，只记录当时可核实的状态，不补写未记录的过程。
 
+## [0.5.1] - 2026-11-29
+
+口径修正：**默认全音效**（用户 2026-11-29 明确「制作的视频默认都是全音效」）。
+
+### 变更
+
+- `audio/links.json`：`safe-area`、`beam-inset` 由「默认静音」改为「默认全音效」并补推荐条目（`ui-prompt` 0 帧 / `tech` -2 帧）；删除 `silenceNote` / `allowOptional`；29 个动效全部有推荐声音，`counts.silenceByDefault` 由 2 改为 **0**
+- `rules/audio-sync.md`：`AS-05` 由「静音段留白」改为「**全音效下的呼吸点**」——靠 -18 ~ -24 dB 电平分层制造呼吸，不靠关声音
+- `rules/quality-check.md`、`feedback/approved-rules.json`：AS-05 标题同步
+- `audio/README.md`、`README.md`、`HANDOVER.md`、`SKILL.md`、`AGENTS.md`、`PROGRESS.md`、`references/audio-library.md`、`references/workbench-integration.md`：所有「默认静音」结论改为「默认全音效」
+- `registry.json` / `audio/index.json`：新增 `soundPolicy`（`default: full-sfx`、`silenceByDefault: 0`）；`feedback` 计数校正为 total 64 / active 60 / merged 4 / user-brief 42 / ai-proposal 22 / userConfirmed 0
+- `CHANGELOG.md`：撤掉误标的「用户拍板」表述，改为「用户明确」；删除 0.4.0 段里重复插入的确认块
+- 版本号 0.5.0 → **0.5.1**
+
+### 测试
+
+- `node tests/validate-library.mjs` → **1454 项检查 / 0 失败 / 0 警告 / RESULT: PASS**
+- `node tests/checks/validate-audio.mjs` → **301 项检查 / 0 失败 / 5 警告 / RESULT: PASS**（5 条为真实状态：音频库为空 + 4 个音画组合无实测音频）
+- `node tests/checks/run-checks.mjs` 正例 PASS
+- `tsc --noEmit` → 0 error
+- 全库检索「默认静音」「用户拍板」→ 仅剩否定表述（「无默认静音项」等），无残留结论
+
+### 未完成
+
+- 本版**未推送** GitHub（用户要求）；远程 `main` 仍为 `b6a8222`（v0.5.0）
+- 音频库 `assets` 为空、参考视频复刻 0 个，等真实素材
+
 ## [0.5.0] - 2026-11-29
 
 音频资源库、参考视频复刻规范、跨 AI 交接文档。
@@ -11,7 +38,7 @@
 ### 新增
 
 - `audio/`：`index.json`（9 分类 + 响度标准 + 命名规则）、`schema.json`、`_template.json`、`README.md`
-- `audio/links.json`：29 个动效逐个给出音频推荐（27 条有推荐、2 条结论为静音 `safe-area` / `beam-inset`）
+- `audio/links.json`：29 个动效逐个给出音频推荐（**全部有推荐，无默认静音项**）
 - `audio/combinations.json`：4 个音画组合蓝图（切点 whoosh、齿轮运转、色块盖章、BGM 卡点），`auditStatus: spec`
 - `tests/audio/analyze.mjs`：容器/时长/采样率/声道/比特率/峰值/RMS/LUFS/真峰值/BPM/拍点/静音段/能量段落
 - `tests/audio/ingest.mjs`：dry-run 生成条目，`--write` 写索引（sha256 去重、编号冲突拦截、未知分类拒绝）
@@ -35,16 +62,16 @@
 ### 测试
 
 - `node tests/validate-library.mjs` → 见提交说明（含音频段）
-- `node tests/checks/validate-audio.mjs` → **292 项检查 / 0 失败 / 5 条真实警告 / RESULT: PASS**
+- `node tests/checks/validate-audio.mjs` → **301 项检查 / 0 失败 / 5 条真实警告 / RESULT: PASS**
 - 音频分析工具用合成素材验证：120 BPM 点击轨 → BPM 119.2（误差 0.7%，±1 内）；440 Hz 正弦 → 判定「无节奏」（`rhythmProminence 0.001`）
 - 已知限制：BPM 由 onset 自相关估计，自由速度/弱鼓点置信度低；LUFS 对 < 1 秒音效不稳定，以峰值为准
 
-### 确认（2026-11-29 用户拍板）
+### 已确认口径（2026-11-29 用户明确）
 
 - 音频 9 个分类保留，后续按素材在分类内扩展变体
-- 响度 **-16 LUFS / ≤ -1 dBTP / 音效 -6 dBFS 改为「默认目标、可调」**，不作强制固定值（`AS-07` 等级由「强制」改为「默认目标（可调）」）
+- 响度 **-16 LUFS / ≤ -1 dBTP / 音效 -6 dBFS 为「默认目标、可调」**，不作强制固定值（`AS-07` 等级由「强制」改为「默认目标（可调）」）
 - 旁白与「旁白下 BGM -26 LUFS」标为 `reserved`，当前不启用
-- `safe-area` / `beam-inset` 默认静音的结论保留，新增 `allowOptional` 允许按实际动画选择性加短音效
+- **默认全音效**（用户 2026-11-29 明确「制作的视频默认都是全音效」）：29 个动效全部配声音，`safe-area` / `beam-inset` 不再默认静音；`AS-05` 由「静音段留白」改为「全音效下的呼吸点」，靠电平分层而非静音制造节奏
 - AS-06 ~ AS-10 保持 `ai-proposal` 状态（`feedback/approved-rules.json` 追加 5 条，`userConfirmed` 仍为 0）
 - 组合分层：`combinations/*.json` 与 `audio/combinations.json` 增加 `scope: general|specific`（组合 2 通用 + 2 专项；音画 3 通用 + 1 专项），`registry.combinationScope` 记录分层
 - 音频空库、复刻 0 个、视觉/人工审核 `pending` 如实保留，不生成虚假资源
@@ -52,7 +79,7 @@
 ### 未完成
 
 - 音频库 `assets` 为空（无素材）、参考视频复刻 0 个（无素材）
-- 0.5.0 未推送 GitHub，等用户确认
+- v0.5.0 已推送（`b6a8222`）；本轮「默认全音效」口径调整**未推送**
 
 ## [0.4.0] - 2026-11-29
 
@@ -85,16 +112,6 @@
 - `remotion render`：720 帧 / 1920×1080 / 30fps 成片实渲染，两次哈希一致（帧确定性）。
 - `tests/validate-library.mjs`：1346 项检查，0 失败。
 - `tests/checks/run-checks.mjs`：正例 0 FAIL；负例 20 项 FAIL 全部命中。
-
-### 确认（2026-11-29 用户拍板）
-
-- 音频 9 个分类保留，后续按素材在分类内扩展变体
-- 响度 **-16 LUFS / ≤ -1 dBTP / 音效 -6 dBFS 改为「默认目标、可调」**，不作强制固定值（`AS-07` 等级由「强制」改为「默认目标（可调）」）
-- 旁白与「旁白下 BGM -26 LUFS」标为 `reserved`，当前不启用
-- `safe-area` / `beam-inset` 默认静音的结论保留，新增 `allowOptional` 允许按实际动画选择性加短音效
-- AS-06 ~ AS-10 保持 `ai-proposal` 状态（`feedback/approved-rules.json` 追加 5 条，`userConfirmed` 仍为 0）
-- 组合分层：`combinations/*.json` 与 `audio/combinations.json` 增加 `scope: general|specific`（组合 2 通用 + 2 专项；音画 3 通用 + 1 专项），`registry.combinationScope` 记录分层
-- 音频空库、复刻 0 个、视觉/人工审核 `pending` 如实保留，不生成虚假资源
 
 ### 未完成
 

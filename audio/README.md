@@ -77,7 +77,7 @@ node tests/checks/validate-audio.mjs
 
 ## 与动效的关联
 
-`links.json` 给出 29 个动效的推荐音频分类、偏移与禁用场景；`silence: true` 表示默认不加声音（这是结论，不是遗漏）。
+`links.json` 给出 29 个动效的推荐音频分类、偏移与禁用场景。**默认全音效**：29 个动效全部有推荐声音，`silence` 均为 `false`；未来确需留白才标 `true` 并写明理由。
 
 ## 测试状态
 

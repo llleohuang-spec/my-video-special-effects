@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "AI Motion Studio 音频资源库",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "updatedAt": "2026-11-29",
   "status": "empty",
   "statusNote": "索引与工具链已就绪，尚未收入任何真实音频文件；assets 为空是真实状态，不得用占位音频充数。",
@@ -139,5 +139,10 @@
     "受限音频（redistributable:false）只保留索引与使用说明，path 为 null，文件不进仓库。",
     "背景音乐的 BPM/拍点/段落由 analyze.mjs 生成后写入 analysis 字段，不手填。"
   ],
-  "categoriesNote": "9 个分类保持稳定，后续按实际素材在分类内扩展变体；新增分类需同步 registry.audio.categories 与校验脚本。"
+  "categoriesNote": "9 个分类保持稳定，后续按实际素材在分类内扩展变体；新增分类需同步 registry.audio.categories 与校验脚本。",
+  "soundPolicy": {
+    "default": "full-sfx",
+    "silenceByDefault": 0,
+    "note": "用户 2026-11-29 明确：制作的视频默认都是全音效。29 个动效全部配声音，无默认静音项；确需留白时在 audio/links.json 条目里写明理由。"
+  }
 }
