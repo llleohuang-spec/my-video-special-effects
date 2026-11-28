@@ -1,9 +1,11 @@
-﻿node_modules/
+node_modules/
 tests/preview/node_modules/
 tests/preview/out/
-out/
-.remotion/
 previews/usage/
 *.log
 .DS_Store
+out/
+.remotion/
 Thumbs.db
+projects/focus-kinetic/node_modules/
+projects/focus-kinetic/out/

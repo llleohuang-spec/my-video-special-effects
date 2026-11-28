@@ -1,0 +1,132 @@
+# 工作台集成说明（v0.4.0 · 一页版）
+
+> 给负责 AI Motion Studio 的开发 AI。读完这一页即可接入，不需要重读整个知识库。
+> 详细版见 `references/integration-notes.md` §7。
+
+## 0. 一分钟上手
+
+```js
+const KB = "D:/AI-Motion-Studio/motion-library";
+const registry = JSON.parse(fs.readFileSync(`${KB}/registry.json`, "utf8")); // 45 KB，唯一入口
+// 版本：registry.version === "0.4.0"，registry.schemaVersion === 1
+```
+
+三条硬规则：
+
+1. 只读 `registry.json`，不要遍历 `components/`。
+2. 每个镜头只允许 1 个主动效，`medium` 强度单镜头 ≤ 2 个。
+3. 没有合适的动效时**不用**，静态构图也是合法选择（`ES-04`）。
+
+## 1. v0.4.0 新增组件（10 个）
+
+| id | 组件 | 分类 | 一句话 | 关键 props |
+|---|---|---|---|---|
+| `scene-cut` | `SceneCut` | transitions | 推入+失焦+退场，统一切点 | `durationInFrames` `blurAmount` `push` |
+| `spring-text` | `SpringText` | typography | 逐字弹簧，带位移/缩放/模糊 | `text` `stagger` `fontSize` |
+| `ring-text` | `RingText` | typography | 多层反向旋转+中心铭牌 | `rings[]` `plate` |
+| `split-echo` | `SplitEcho` | morphing | 主字与重影反向分离 | `text` `offsetX` `offsetY` |
+| `boxed-keyword` | `BoxedKeyword` | annotation | 色块装关键词 | `text` `from` `note` |
+| `spotlight` | `Spotlight` | utility | 压暗四周、只留焦点 | `x` `y` `radius` `shadeColor` |
+| `light-sweep` | `LightSweep` | lighting | 柔和高光掠过平面 | `x/y/width/height` `angle` `bandWidth` |
+| `map-route` | `MapRoute` | maps | 归一化途经点绘制路径 | `points` `labels` `durationInFrames` |
+| `audio-bars` | `AudioBars` | audio-reactive | 确定性频谱（固定种子） | `bars` `seed` `beatEvery` |
+| `linkage` | `Linkage` | mechanical | 四杆机构解析运动学 | `crank` `coupler` `rocker` `ground` |
+
+**SVG 片段坑（必读）**：`Gear`、`DrawPath`、`OrbitSystem`、`EarthGlobe`、`Callout`、`MetricBar`、`Leader`、`Arrow` 返回 `<g>`，必须包在
+`<svg viewBox="0 0 1920 1080">` 里；直接放进 `<div>` 会退化成左上角裸文字。`MapRoute`、`Linkage`、`AudioBars` 自带 `<svg>`。
+
+## 2. registry.json 的向后兼容性
+
+- `schemaVersion` 仍为 **1**，`effects[]` 原有字段（`id`/`name`/`category`/`params`/`duration`/`intensity`/`deps`/`preview`…）未改动。
+- 每条动效**新增**：`solves`（解决什么表达问题）、`knowledge[]`（适合的知识内容）、`stage`（视频阶段）、`combos[]`、`conflicts[]`、`paramRanges`、`renderCost`。
+- 顶层**新增**：`indices`、`rules`、`cases`、`combinations`、`feedback`、`tests`。
+- 只增不改：旧读取器忽略未知字段即可正常工作；若开了严格 schema 校验，需放开这些字段。
+
+## 3. 76 条规则怎么加载
+
+| 场景 | 加载 |
+|---|---|
+| 无条件全局 | `visual-communication.md`、`composition.md`、`color.md`、`motion.md` |
+| 按题材 | 机械/科普 → `effect-selection.md`；音乐 → `audio-sync.md`；转场多 → `transitions.md` |
+| 排版/文字 | `typography.md`（含 TY-08 阈值可调） |
+| 验收 | `quality-check.md` |
+
+- 按编号反查：`registry.rules[].codes` 给出文件，只读该文件（3–5 KB）。
+- 4 条别名：`CP-04→VC-02`、`MO-07→ES-03`、`TR-04→TY-06`、`CM-05→CP-03`，以主规则为准。
+
+## 4. 13 项自动检查的输入/输出
+
+```bash
+node tests/checks/run-checks.mjs <storyboard.json> [--json]
+# 退出码 0=无 FAIL；1=有 FAIL；2=输入不合法
+```
+
+输出：`{storyboard, counts:{FAIL,WARN,PASS,PENDING}, results:[{id,rule,level,message,detail}]}`。
+
+输入是**分镜 JSON**（`tests/checks/sample-storyboard.json` 为完整样例）：
+
+```json
+{ "id":"...", "fps":30, "durationInFrames":270,
+  "canvas":{"width":1920,"height":1080}, "safeArea":0.06,
+  "shots":[{ "id":"s1","from":0,"durationInFrames":90,
+    "knowledgePoint":"一句话知识点","intensity":"medium",
+    "texts":[{"id":"t1","text":"...","role":"title","fontSize":96,
+              "rect":{"x":600,"y":380,"w":720,"h":180},"start":6,"duration":84,
+              "color":"#23211E","background":"#F7F5F0"}],
+    "subjects":[{"id":"gear1","rect":{...}}],
+    "effects":[{"id":"gear","intensity":"medium"}],
+    "audio":{"bpm":120,"events":[{"frame":30,"amplitude":0.5}]},
+    "mechanical":[{"id":"g1","type":"gear","r1":1,"w1":2,"r2":2,"w2":1}],
+    "transition":{"out":{"type":"scene-cut","durationInFrames":12}} }]}
+```
+
+检查的是**声明的分镜**，不是实际画面；通过 ≠ 成片合格。
+
+## 5. 智能检索与组合
+
+```js
+const picked = registry.effects
+  .filter(e => e.stage.includes(stage) && e.knowledge.some(k => topic.includes(k))
+            && !e.notFor.some(n => context.includes(n)))
+  .sort((a, b) => score(b) - score(a));   // 权重见 rules/effect-selection.md
+```
+
+- 组合要有主次（`ES-05`）：`primary` / `support` / `accent`。
+- 4 个已验证组合：`combinations/*.json`，`tested.status` 均为 `passed`（1920×1080/30fps 实渲染）。
+- 冲突以 `conflicts[]` 为准，例如 `spring-text` 与 `animated-text` 不同屏。
+
+## 6. 文字密度与信息表达
+
+- 每镜头一个 `knowledgePoint`，写不出就是该拆。
+- ≤ 4 条文字 / 单行 ≤ 14（标题）20（说明）字 / ≤ 3 行。
+- 停留 ≥ `字数÷5 + 0.8` 秒且 ≥ 1.2 秒。
+- 阈值不够用写 `thresholdOverride: { reason, by }`（`TY-08`）。
+- 文字只承担「是什么/意义/关系」，不写完整解说（`VC-07`）；复杂结构按「整体→逐个标注→放大→回到整体」（`VC-08`）。
+
+## 7. 反馈与案例
+
+- 用户说"以后都这样" → `feedback/approved-rules.json`，`sourceType: "user-confirmed"`。
+- 一次性 → `video-specific`；AI 自己的建议 → `feedback/pending-rules.json`。
+- 当前 `user-confirmed` = **0**，不得声称用户已确认。
+- 案例 `cases/good|bad/` 现有 12 个全部 `derived`；真实素材到位后按 `cases/_template.md` 补 `observed`。
+
+## 8. 记录与同步
+
+成片元数据建议：
+
+```json
+{"libraryVersion":"0.4.0","effects":[{"id":"gear","version":"1.0.0"}],
+ "rulesApplied":["VC-01","TY-02","ES-03"],
+ "checks":{"auto":"passed","vision":"pending","human":"pending"}}
+```
+
+Git：整合在 `integrate/v0.4.0`，**未推送**；推送需用户确认。
+
+## 9. Token 成本
+
+| 做法 | 省在哪 |
+|---|---|
+| 只读 `registry.json` | 45 KB 代替 29 个组件源码 |
+| `notFor` 先排除 | 少读 3–5 份文档 |
+| 复用已测组件 | 不重写动画代码 |
+| 允许不用动效 | 省整段实现与调试 |

@@ -1,0 +1,57 @@
+{
+  "id": "combo-logistics-route",
+  "name": "物流路线讲解镜头",
+  "summary": "网格地图上绘制运输路线，到达节点时用读数条强调里程，最后用色块关键词收尾。",
+  "durationInFrames": 360,
+  "fps": 30,
+  "layers": [
+    {
+      "effect": "map-route",
+      "role": "primary",
+      "from": 0,
+      "durationInFrames": 360,
+      "props": {
+        "points": "[[0.1,0.8],[0.35,0.55],[0.6,0.65],[0.88,0.25]]",
+        "labels": "起点/A/B/终点"
+      }
+    },
+    {
+      "effect": "metric-bar",
+      "role": "secondary",
+      "from": 120,
+      "durationInFrames": 120,
+      "props": {
+        "value": 0.72
+      }
+    },
+    {
+      "effect": "boxed-keyword",
+      "role": "accent",
+      "from": 240,
+      "durationInFrames": 120,
+      "props": {
+        "text": "全程 1 860 km"
+      }
+    }
+  ],
+  "rules": [
+    "VC-01",
+    "VC-07",
+    "TY-01",
+    "ES-05",
+    "TR-01"
+  ],
+  "components": [
+    "map-route",
+    "metric-bar",
+    "boxed-keyword"
+  ],
+  "tested": {
+    "status": "passed",
+    "compositionId": "ComboLogisticsRoute",
+    "frames": 360,
+    "sha256": "e5f16da7ebac88af9fec40ba09b7d20b4525cb8e1744525545afd682fabefee5",
+    "poster": "previews/combinations/ComboLogisticsRoute.png",
+    "note": "实际渲染 360 帧 12.0 秒，1920x1080/30fps"
+  }
+}

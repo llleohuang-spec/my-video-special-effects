@@ -4,6 +4,89 @@
 
 > 说明：0.3.0 之前的版本没有单独的 CHANGELOG 文件。下面的 0.2.x 条目是 2026-11-29 依据 `registry.json` 的 `version`/`updatedAt` 与文件时间戳**追溯补记**的，只记录当时可核实的状态，不补写未记录的过程。
 
+## [0.4.0] - 2026-11-29
+
+### 新增
+
+- **10 个动效组件**（29 个总数）：`SceneCut`、`SpringText`、`RingText`、`SplitEcho`、`BoxedKeyword`、`Spotlight`、`LightSweep`、`MapRoute`、`AudioBars`、`Linkage`。
+  - 其中 6 个来自 FocusKinetic 工程的可复用语法（转场壳、逐字弹簧、环形文字、错位重影、色块关键词、聚光焦点），按知识库接口重写为独立可配置组件。
+  - 4 个为新增能力：材质扫光（lighting）、地图路线（maps）、频谱柱（audio-reactive）、四杆机构（mechanical），补齐三个空分类。
+- `effects/` 10 份说明，每份含：解决什么表达问题、适合的知识内容、视频阶段、不适用场景、参数与可调范围、节奏与卡点、可组合 / 易冲突、依赖与渲染成本。
+- `tests/checks/`：分镜质量检查脚本 `run-checks.mjs`（CHK-A01~A13）+ `sample-storyboard.json` + `fixtures/bad-storyboard.json`（负例）。
+- `rules/quality-check.md` 重写为三层（自动 / 视觉模型 / 人工），新增编号对照表。
+- 新规则：`VC-07 文字不承担解说`、`VC-08 复杂结构必须拆解`、`TY-08 阈值可调，知识优先`。
+- `registry.json` 每个动效补齐 `solves / knowledge / stage / combos / conflicts / paramRanges / renderCost`。
+
+### 变更
+
+- 4 条规则合并为别名：`CP-04 → VC-02`、`MO-07 → ES-03`、`TR-04 → TY-06`、`CM-05 → CP-03`（编号保留，判定以主规则为准）。
+- `feedback/approved-rules.json` 增加 `sourceType` 分级：`user-brief` / `user-confirmed` / `ai-proposal` / `video-specific`。**当前 `user-confirmed` 为 0 条**——此前把任务书推演说成"已确认"的表述已更正。
+- 远程仓库 FocusKinetic 工程归档到 `projects/focus-kinetic/`，保留原有 Git 历史。
+
+### 修复
+
+- `components/Gear.tsx`、`components/Particles.tsx` 默认颜色改取 `theme.palette.*`（K-01，输出一致）。
+- `components/Formula.tsx` 显式 `trust: false`、`maxExpand: 1000`（K-02，不改变正常公式渲染）。
+
+### 测试
+
+- `tsc --noEmit`：29 个组件 + 预览工程，0 error。
+- `remotion still`：29 格网格 frame=90/150 实渲染；10 个新组件单帧预览实渲染。
+- `remotion render`：720 帧 / 1920×1080 / 30fps 成片实渲染，两次哈希一致（帧确定性）。
+- `tests/validate-library.mjs`：1346 项检查，0 失败。
+- `tests/checks/run-checks.mjs`：正例 0 FAIL；负例 20 项 FAIL 全部命中。
+
+### 未完成
+
+- 4 个组合方案的 `tested.status` 仍为 `pending`（未单独渲染验证）。
+- 真实成片的 `observed` 案例：无素材，未建立。
+- 远程未推送（等待确认）。
+
+## [0.4.0] - 2026-11-29
+
+### 新增
+
+- **组件 19 → 29**：`SceneCut`（推入+失焦+退场转场壳）、`SpringText`（弹簧逐字）、`RingText`（环形文字+铭牌）、`SplitEcho`（错位重影）、`BoxedKeyword`（色块关键词）、`Spotlight`（聚光焦点）、`LightSweep`（材质扫光）、`MapRoute`（地图路线）、`AudioBars`（确定性频谱）、`Linkage`（四杆机构，两圆交点解析求解）。
+- 10 个空分类补齐：`lighting`、`maps`、`audio-reactive` 不再为空，13 个分类全部非空。
+- 10 份 `effects/<分类>/<id>.md`，每份含用途、不适用场景、参数表、参数可调范围、节奏与卡点、组合与冲突、依赖与渲染成本。
+- `rules/` 新增 VC-07（文字不承担解说）、VC-08（复杂结构必须拆解）、TY-08（阈值可调，知识优先），编号 73 → 76。
+- `tests/checks/`：`run-checks.mjs` 实现 CHK-A01~A13 自动检查，附 `sample-storyboard.json`（通过）与 `fixtures/bad-storyboard.json`（20 项命中）。
+- `combinations/` 新增物流路线、四杆机构原理两个方案，4 个组合全部实渲染为 MP4。
+- `previews/combinations/`：4 张组合镜头静帧。
+
+### 变更
+
+- `registry.json` 0.4.0：动效条目新增 `solves`/`knowledge`/`stage`/`combos`/`conflicts`/`paramRanges`/`renderCost`；新增 `tests.checks`/`tests.combinations`；`schemaVersion` 仍为 1。
+- `feedback/approved-rules.json`：`approved` 语义收窄为「已写入规范库」，每条新增 `sourceType`/`confirmedByUser`/`confirmedAt`；`user-confirmed` 现为 0 条。
+- 4 条重复规则标为别名：`CP-04 → VC-02`、`MO-07 → ES-03`、`TR-04 → TY-06`、`CM-05 → CP-03`。
+- `rules/quality-check.md` 重写为三层（自动 / 视觉模型 / 人工），并保留 QC-10~QC-20 旧编号对照。
+- `references/integration-notes.md` 新增 §7 工作台集成说明（11 小节）。
+- `AGENTS.md` 新增 §16「组件是 SVG 片段还是 HTML」。
+
+### 修复
+
+- `components/Gear.tsx`：三处硬编码色值改为 `theme.palette.*`（`CL-01`）。
+- `components/Particles.tsx`：默认色值改为 `theme.palette.ink`。
+- `components/Formula.tsx`：显式写出 `trust: false`、`maxExpand: 1000`，KaTeX 输出未变。
+
+### 仓库
+
+- FocusKinetic 工程整体归档至 `projects/focus-kinetic/`（`git mv` 保留历史），根目录回归纯知识库结构。
+- 整合分支 `integrate/v0.4.0`，**未推送远程**。
+
+### 验证
+
+- `tsc --noEmit` 退出码 0（29 组件 / Remotion 4.0.547 / React 19.3.1 / TypeScript 5.9.3）。
+- `node tests/validate-library.mjs`：29 动效 / 76 规则 / 12 案例 / 4 组合 / 1362 检查 / 0 失败 / 0 警告。
+- 4 个组合视频：1920×1080 / 30fps / 300·420·360·450 帧；同代码二次渲染 sha256 一致（`e5f16da7…`、`29f702ea…`）。
+- `Preview` 720 帧成片：1920×1080 / 30fps / 24.0s。
+
+### 已知限制
+
+- 组合镜头只做了静帧目视 + 成片渲染，未逐帧审阅起止极值。
+- 视觉模型层与人工审核层未执行，标 `pending`。
+- `accent #C4552D` 对比度 4.11:1 低于 4.5:1，未改全局主题（方案见 `references/integration-notes.md` K-03）。
+
 ## [0.3.0] - 2026-11-29
 
 ### 新增

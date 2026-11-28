@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "bad-example",
+  "fps": 30,
+  "durationInFrames": 200,
+  "canvas": { "width": 1920, "height": 1080 },
+  "safeArea": 0.06,
+  "shots": [
+    {
+      "id": "b1",
+      "from": 0,
+      "durationInFrames": 40,
+      "knowledgePoint": "信息过载",
+      "intensity": "medium",
+      "texts": [
+        { "id": "t1", "text": "因为齿轮的齿数决定了传动比所以转速越慢扭矩越大这一点在工程上非常重要", "role": "body", "fontSize": 40, "rect": { "x": 40, "y": 30, "w": 1800, "h": 400 }, "lines": 4, "start": 0, "duration": 40, "color": "#123456" },
+        { "id": "t2", "text": "第二行", "role": "body", "fontSize": 30, "rect": { "x": 200, "y": 500, "w": 400, "h": 80 }, "start": 0, "duration": 30 },
+        { "id": "t3", "text": "第三行", "role": "body", "fontSize": 30, "rect": { "x": 200, "y": 600, "w": 400, "h": 80 }, "start": 0, "duration": 30 },
+        { "id": "t4", "text": "第四行", "role": "body", "fontSize": 30, "rect": { "x": 200, "y": 700, "w": 400, "h": 80 }, "start": 0, "duration": 30 },
+        { "id": "t5", "text": "第五行", "role": "body", "fontSize": 30, "rect": { "x": 200, "y": 800, "w": 400, "h": 80 }, "start": 0, "duration": 30 }
+      ],
+      "subjects": [{ "id": "obj", "rect": { "x": 300, "y": 200, "w": 500, "h": 300 } }],
+      "effects": [
+        { "id": "gear", "intensity": "medium" },
+        { "id": "counter", "intensity": "medium" },
+        { "id": "particles", "intensity": "medium" },
+        { "id": "wipe", "intensity": "high" }
+      ],
+      "audio": { "bpm": 120, "events": [{ "frame": 37, "type": "beat", "amplitude": 0.9 }] },
+      "mechanical": [{ "id": "g1", "type": "gear", "r1": 1, "w1": 2, "r2": 2, "w2": 2 }],
+      "thresholdOverride": { "by": "AI" },
+      "transition": { "out": { "type": "wipe", "durationInFrames": 3 } }
+    },
+    {
+      "id": "b2",
+      "from": 60,
+      "durationInFrames": 60,
+      "knowledgePoint": "信息过载",
+      "texts": [],
+      "render": { "hashes": ["aaa", "bbb"] }
+    }
+  ]
+}

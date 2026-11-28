@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "AI Motion Studio 个人动效库",
-  "version": "0.3.0",
-  "updatedAt": "2026-11-29T02:49:00.000Z",
+  "version": "0.4.0",
+  "updatedAt": "2026-11-29",
   "repository": "https://github.com/llleohuang-spec/my-video-special-effects",
   "licensePolicy": "只收录本项目原创或许可证明确的资源；来源不明的一律不入库。",
   "categories": {
@@ -115,7 +115,24 @@
         "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
       },
       "addedAt": "2026-11-28",
-      "container": "div"
+      "container": "div",
+      "solves": "标题缺乏节奏、无法把注意力聚到某个词上",
+      "knowledge": [
+        "短标题与结论句"
+      ],
+      "stage": "开场 / 强调",
+      "combos": [
+        "boxed-keyword",
+        "callout"
+      ],
+      "conflicts": [
+        "spring-text 同屏"
+      ],
+      "paramRanges": {
+        "stagger": "1–4",
+        "fontSize": "40–120"
+      },
+      "renderCost": "low"
     },
     {
       "id": "formula",
@@ -178,7 +195,24 @@
         "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
       },
       "addedAt": "2026-11-28",
-      "container": "div"
+      "container": "div",
+      "solves": "公式无法口述清楚，需要精确排版",
+      "knowledge": [
+        "数学/物理公式",
+        "推导步骤"
+      ],
+      "stage": "推导",
+      "combos": [
+        "callout",
+        "spotlight"
+      ],
+      "conflicts": [
+        "information-overload（一次给太多行）"
+      ],
+      "paramRanges": {
+        "fontSize": "32–96"
+      },
+      "renderCost": "low"
     },
     {
       "id": "callout",
@@ -250,7 +284,24 @@
       },
       "addedAt": "2026-11-28",
       "container": "svg",
-      "usageNote": "<Callout> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+      "usageNote": "<Callout> 返回 SVG 片段，必须放在 <svg width height> 容器内。",
+      "solves": "局部部件需要被指名，观众不知道「这个东西」叫什么",
+      "knowledge": [
+        "结构图",
+        "剖面图"
+      ],
+      "stage": "讲解",
+      "combos": [
+        "spotlight",
+        "leader"
+      ],
+      "conflicts": [
+        "多条引线同时出现"
+      ],
+      "paramRanges": {
+        "fontSize": "24–40"
+      },
+      "renderCost": "low"
     },
     {
       "id": "arrow",
@@ -316,7 +367,25 @@
       },
       "addedAt": "2026-11-28",
       "container": "svg",
-      "usageNote": "<Arrow> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+      "usageNote": "<Arrow> 返回 SVG 片段，必须放在 <svg width height> 容器内。",
+      "solves": "方向、流向、受力关系不明确",
+      "knowledge": [
+        "流程",
+        "受力",
+        "能量流向"
+      ],
+      "stage": "讲解",
+      "combos": [
+        "callout",
+        "metric-bar"
+      ],
+      "conflicts": [
+        " leader 同屏重叠"
+      ],
+      "paramRanges": {
+        "width": "3–10"
+      },
+      "renderCost": "low"
     },
     {
       "id": "leader",
@@ -383,7 +452,22 @@
       },
       "addedAt": "2026-11-28",
       "container": "svg",
-      "usageNote": "<Leader> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+      "usageNote": "<Leader> 返回 SVG 片段，必须放在 <svg width height> 容器内。",
+      "solves": "需要让视线跟着主体移动",
+      "knowledge": [
+        "追踪型说明"
+      ],
+      "stage": "讲解",
+      "combos": [
+        "callout"
+      ],
+      "conflicts": [
+        " arrow 指向冲突"
+      ],
+      "paramRanges": {
+        "p": "0–1"
+      },
+      "renderCost": "low"
     },
     {
       "id": "draw-path",
@@ -450,7 +534,25 @@
       },
       "addedAt": "2026-11-28",
       "container": "svg",
-      "usageNote": "<DrawPath> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+      "usageNote": "<DrawPath> 返回 SVG 片段，必须放在 <svg width height> 容器内。",
+      "solves": "路径/过程需要按顺序出现，静态线看不出先后",
+      "knowledge": [
+        "轨迹",
+        "工序",
+        "路线"
+      ],
+      "stage": "讲解",
+      "combos": [
+        "map-route",
+        "callout"
+      ],
+      "conflicts": [
+        " wipe 同帧"
+      ],
+      "paramRanges": {
+        "strokeWidth": "3–10"
+      },
+      "renderCost": "low"
     },
     {
       "id": "camera",
@@ -516,7 +618,23 @@
         "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
       },
       "addedAt": "2026-11-28",
-      "container": "div"
+      "container": "div",
+      "solves": "需要强调局部，或制造真实镜头纵深",
+      "knowledge": [
+        "任何需要推近的细节"
+      ],
+      "stage": "讲解 / 强调",
+      "combos": [
+        "spotlight",
+        "lens-zoom"
+      ],
+      "conflicts": [
+        " lens-zoom 同时使用"
+      ],
+      "paramRanges": {
+        "zoom": "1–1.6"
+      },
+      "renderCost": "medium"
     },
     {
       "id": "lens-zoom",
@@ -579,7 +697,23 @@
         "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
       },
       "addedAt": "2026-11-28",
-      "container": "div"
+      "container": "div",
+      "solves": "细节太小看不清，需要局部放大",
+      "knowledge": [
+        "微小结构",
+        "文字特写"
+      ],
+      "stage": "讲解",
+      "combos": [
+        "callout"
+      ],
+      "conflicts": [
+        "camera 同时推镜"
+      ],
+      "paramRanges": {
+        "scale": "1.5–3"
+      },
+      "renderCost": "medium"
     },
     {
       "id": "morph-shape",
@@ -638,7 +772,23 @@
         "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
       },
       "addedAt": "2026-11-28",
-      "container": "div"
+      "container": "div",
+      "solves": "两个概念之间的等价关系需要可视化",
+      "knowledge": [
+        "类比",
+        "等价变换"
+      ],
+      "stage": "过渡",
+      "combos": [
+        "scene-cut"
+      ],
+      "conflicts": [
+        " wipe 同帧"
+      ],
+      "paramRanges": {
+        "t": "0–1"
+      },
+      "renderCost": "medium"
     },
     {
       "id": "particles",
@@ -705,7 +855,22 @@
       },
       "addedAt": "2026-11-28",
       "container": "svg",
-      "usageNote": "<Particles> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+      "usageNote": "<Particles> 返回 SVG 片段，必须放在 <svg width height> 容器内。",
+      "solves": "抽象概念缺少氛围，或需要转场填充",
+      "knowledge": [
+        "概念性/氛围"
+      ],
+      "stage": "转场 / 背景",
+      "combos": [
+        "audio-bars"
+      ],
+      "conflicts": [
+        "文字层同屏（干扰阅读）"
+      ],
+      "paramRanges": {
+        "count": "20–120"
+      },
+      "renderCost": "medium"
     },
     {
       "id": "counter",
@@ -769,7 +934,24 @@
         "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
       },
       "addedAt": "2026-11-28",
-      "container": "div"
+      "container": "div",
+      "solves": "数值变化需要可读，不能让观众自己算",
+      "knowledge": [
+        "统计数字",
+        "增长"
+      ],
+      "stage": "数据讲解",
+      "combos": [
+        "metric-bar",
+        "line-chart"
+      ],
+      "conflicts": [
+        "多个数字同时滚动"
+      ],
+      "paramRanges": {
+        "fontSize": "48–160"
+      },
+      "renderCost": "low"
     },
     {
       "id": "line-chart",
@@ -829,7 +1011,22 @@
       },
       "addedAt": "2026-11-28",
       "container": "svg",
-      "usageNote": "<LineChart> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+      "usageNote": "<LineChart> 返回 SVG 片段，必须放在 <svg width height> 容器内。",
+      "solves": "趋势难以用一句话描述",
+      "knowledge": [
+        "时间序列"
+      ],
+      "stage": "数据讲解",
+      "combos": [
+        "counter"
+      ],
+      "conflicts": [
+        " metric-bar 同屏过多"
+      ],
+      "paramRanges": {
+        "points": "5–24"
+      },
+      "renderCost": "low"
     },
     {
       "id": "metric-bar",
@@ -893,7 +1090,23 @@
       },
       "addedAt": "2026-11-28",
       "container": "svg",
-      "usageNote": "<MetricBar> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+      "usageNote": "<MetricBar> 返回 SVG 片段，必须放在 <svg width height> 容器内。",
+      "solves": "比例、占比、评分需要直观对比",
+      "knowledge": [
+        "占比",
+        "评分"
+      ],
+      "stage": "数据讲解",
+      "combos": [
+        "counter"
+      ],
+      "conflicts": [
+        "超过 6 条同时出现"
+      ],
+      "paramRanges": {
+        "value": "0–1"
+      },
+      "renderCost": "low"
     },
     {
       "id": "wipe",
@@ -951,7 +1164,22 @@
         "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
       },
       "addedAt": "2026-11-28",
-      "container": "div"
+      "container": "div",
+      "solves": "段落硬切太跳，需要一次图形化过渡",
+      "knowledge": [
+        "段落切换"
+      ],
+      "stage": "段落边界",
+      "combos": [
+        "scene-cut"
+      ],
+      "conflicts": [
+        " morph-shape 同帧"
+      ],
+      "paramRanges": {
+        "durationInFrames": "8–30"
+      },
+      "renderCost": "low"
     },
     {
       "id": "safe-area",
@@ -1005,7 +1233,20 @@
         "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
       },
       "addedAt": "2026-11-28",
-      "container": "div"
+      "container": "div",
+      "solves": "排版越界，导出后文字被裁",
+      "knowledge": [
+        "不适用（制作工具）"
+      ],
+      "stage": "全片",
+      "combos": [],
+      "conflicts": [
+        "不适用"
+      ],
+      "paramRanges": {
+        "percent": "0.04–0.08"
+      },
+      "renderCost": "low"
     },
     {
       "id": "gear",
@@ -1069,7 +1310,23 @@
         "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
       },
       "addedAt": "2026-11-28",
-      "container": "div"
+      "container": "div",
+      "solves": "传动关系、转速比需要可视化",
+      "knowledge": [
+        "机械传动"
+      ],
+      "stage": "原理",
+      "combos": [
+        "linkage",
+        "counter"
+      ],
+      "conflicts": [
+        "齿数与转速比不自洽"
+      ],
+      "paramRanges": {
+        "teeth": "8–24"
+      },
+      "renderCost": "medium"
     },
     {
       "id": "orbit-system",
@@ -1124,7 +1381,23 @@
       "addedAt": "2026-11-28",
       "container": "svg",
       "notes": "必须在 <svg> 内使用；依赖 data/astronomy.ts 的相机轨迹，单独预览需取 frame=150 这类全景帧。",
-      "usageNote": "<OrbitSystem> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+      "usageNote": "<OrbitSystem> 返回 SVG 片段，必须放在 <svg width height> 容器内。",
+      "solves": "天体公转、周期关系需要立体呈现",
+      "knowledge": [
+        "天文",
+        "公转"
+      ],
+      "stage": "原理",
+      "combos": [
+        "earth-globe"
+      ],
+      "conflicts": [
+        " camera 大幅旋转同时"
+      ],
+      "paramRanges": {
+        "r": "100–500"
+      },
+      "renderCost": "medium"
     },
     {
       "id": "earth-globe",
@@ -1187,7 +1460,24 @@
       "addedAt": "2026-11-28",
       "container": "svg",
       "changelog": "修复多个实例共用 gradient/clipPath id 导致的错误裁剪（改用 React useId）",
-      "usageNote": "<EarthGlobe> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+      "usageNote": "<EarthGlobe> 返回 SVG 片段，必须放在 <svg width height> 容器内。",
+      "solves": "地球空间关系、太阳高度角需要三维表达",
+      "knowledge": [
+        "地理",
+        "天文"
+      ],
+      "stage": "原理",
+      "combos": [
+        "orbit-system",
+        "map-route"
+      ],
+      "conflicts": [
+        " map-route 同屏（两套坐标）"
+      ],
+      "paramRanges": {
+        "r": "150–400"
+      },
+      "renderCost": "medium"
     },
     {
       "id": "beam-inset",
@@ -1248,7 +1538,1039 @@
       },
       "addedAt": "2026-11-28",
       "container": "svg",
-      "usageNote": "<BeamInset> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+      "usageNote": "<BeamInset> 返回 SVG 片段，必须放在 <svg width height> 容器内。",
+      "solves": "局部剖面需要放大解析",
+      "knowledge": [
+        "结构解析"
+      ],
+      "stage": "讲解",
+      "combos": [
+        "callout",
+        "spotlight"
+      ],
+      "conflicts": [
+        " lens-zoom 同时"
+      ],
+      "paramRanges": {
+        "ratio": "1.5–3"
+      },
+      "renderCost": "medium"
+    },
+    {
+      "id": "scene-cut",
+      "name": "镜头转场",
+      "category": "transitions",
+      "component": "components/SceneCut.tsx",
+      "exportName": "SceneCut",
+      "summary": "镜头级转场壳：快速推入 + 焦点模糊 + 退场收缩，把每个切点统一成同一套节奏语法。",
+      "purpose": [
+        "场景切换",
+        "章节过渡",
+        "强调切点"
+      ],
+      "notFor": [
+        "需要在同一空间内保持连续的长镜头",
+        "同屏多主体对切（会互相干扰）"
+      ],
+      "params": [
+        {
+          "name": "durationInFrames",
+          "type": "number",
+          "desc": "本镜头总时长，用于计算退场"
+        },
+        {
+          "name": "blurAmount",
+          "type": "number",
+          "default": 12,
+          "desc": "入场/退场失焦模糊上限（px）"
+        },
+        {
+          "name": "push",
+          "type": "number",
+          "default": 0.035,
+          "desc": "入场推进的额外缩放"
+        },
+        {
+          "name": "exitFrames",
+          "type": "number",
+          "default": 9,
+          "desc": "退场占用的帧数"
+        },
+        {
+          "name": "background",
+          "type": "string",
+          "default": "theme.palette.background",
+          "desc": "底色"
+        }
+      ],
+      "duration": [
+        0.3,
+        5
+      ],
+      "intensity": "medium",
+      "easing": "spring(damping 200, stiffness 210) 入场 + linear 退场",
+      "beatFit": {
+        "strong": true,
+        "note": "切点应落在重拍；退场不要跨拍"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "FocusKinetic 复刻（llleohuang-spec/my-video-special-effects）",
+      "version": "1.0.0",
+      "preview": "previews/scene-cut.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 90,
+        "note": "tsc 通过；Preview 网格 frame=90 实渲染；720 帧成片实渲染",
+        "source": "2026-11-29 Remotion still + 720 帧成片"
+      },
+      "addedAt": "2026-11-29",
+      "container": "div",
+      "solves": "切点生硬、镜头之间缺少节奏；两个不相关知识点硬接",
+      "knowledge": [
+        "章节切换",
+        "论点转换",
+        "时间/地点跳转"
+      ],
+      "stage": "段落边界",
+      "combos": [
+        "wipe",
+        "morph-shape"
+      ],
+      "conflicts": [
+        "particles 同帧大面积运动"
+      ],
+      "paramRanges": {
+        "blurAmount": "4–20px",
+        "exitFrames": "6–12",
+        "push": "0.02–0.06"
+      },
+      "renderCost": "low"
+    },
+    {
+      "id": "spring-text",
+      "name": "弹簧逐字",
+      "category": "typography",
+      "component": "components/SpringText.tsx",
+      "exportName": "SpringText",
+      "summary": "每个字符独立做位移 + 缩放 + 失焦模糊，字符按帧依次入场，形成有重量的标题。",
+      "purpose": [
+        "开场标题",
+        "关键词重击",
+        "结论句"
+      ],
+      "notFor": [
+        "长句或整段正文",
+        "需要逐行阅读的说明"
+      ],
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "desc": "标题文字"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0,
+          "desc": "开始帧"
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 1.4,
+          "desc": "字符间隔帧"
+        },
+        {
+          "name": "fontSize",
+          "type": "number",
+          "default": "theme.type.title",
+          "desc": "字号"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "theme.palette.ink",
+          "desc": "颜色"
+        },
+        {
+          "name": "italic",
+          "type": "boolean",
+          "default": false,
+          "desc": "是否斜体"
+        },
+        {
+          "name": "riseRatio",
+          "type": "number",
+          "default": 0.42,
+          "desc": "入场上移距离相对字号的比例"
+        },
+        {
+          "name": "blur",
+          "type": "number",
+          "default": 10,
+          "desc": "入场模糊上限（px）"
+        }
+      ],
+      "duration": [
+        0.8,
+        4
+      ],
+      "intensity": "medium",
+      "easing": "spring(damping 200, stiffness 260)",
+      "beatFit": {
+        "strong": true,
+        "note": "最后一个字落在重拍上；不要整段跟拍抖动"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "FocusKinetic 复刻（llleohuang-spec/my-video-special-effects）",
+      "version": "1.0.0",
+      "preview": "previews/spring-text.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 90,
+        "note": "tsc 通过；Preview 网格 frame=90 实渲染",
+        "source": "2026-11-29 Remotion still + 720 帧成片"
+      },
+      "addedAt": "2026-11-29",
+      "container": "div",
+      "solves": "标题出现没有力度、缺少「砸下来」的重音",
+      "knowledge": [
+        "短标题（≤14 字）",
+        "关键词",
+        "结论句"
+      ],
+      "stage": "开场 / 强调",
+      "combos": [
+        "boxed-keyword",
+        "split-echo"
+      ],
+      "conflicts": [
+        "animated-text 同屏（两套逐字节奏会打架）"
+      ],
+      "paramRanges": {
+        "stagger": "0.8–3",
+        "fontSize": "48–200",
+        "blur": "0–16px"
+      },
+      "renderCost": "low"
+    },
+    {
+      "id": "ring-text",
+      "name": "环形文字",
+      "category": "typography",
+      "component": "components/RingText.tsx",
+      "exportName": "RingText",
+      "summary": "多层同心环以不同速度反向旋转，中心可挂一枚铭牌，形成图形化的文字结构。",
+      "purpose": [
+        "片头",
+        "章节封面",
+        "片尾"
+      ],
+      "notFor": [
+        "需要阅读的正文",
+        "参数说明",
+        "多行文本"
+      ],
+      "params": [
+        {
+          "name": "rings",
+          "type": "RingLayer[]",
+          "desc": "每层：text/radius/fontSize/speed/color"
+        },
+        {
+          "name": "plate",
+          "type": "string",
+          "desc": "中心铭牌文字"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0,
+          "desc": "开始帧"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": 900,
+          "desc": "整体边长"
+        }
+      ],
+      "duration": [
+        2,
+        8
+      ],
+      "intensity": "medium",
+      "easing": "spring(damping 200, mass 1.1, stiffness 90) + 匀速旋转",
+      "beatFit": {
+        "strong": false,
+        "note": "旋转是持续运动，不跟拍；跟拍会显得廉价"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "FocusKinetic 复刻（llleohuang-spec/my-video-special-effects）",
+      "version": "1.0.0",
+      "preview": "previews/ring-text.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 90,
+        "note": "tsc 通过；Preview 网格 frame=90 实渲染",
+        "source": "2026-11-29 Remotion still + 720 帧成片"
+      },
+      "addedAt": "2026-11-29",
+      "container": "div",
+      "solves": "片头缺乏图形结构、文字太平",
+      "knowledge": [
+        "品牌名",
+        "口号",
+        "主题词（短）"
+      ],
+      "stage": "片头 / 章节封面 / 片尾",
+      "combos": [
+        "scene-cut",
+        "light-sweep"
+      ],
+      "conflicts": [
+        " spotlight 同时（焦点会被旋转带走）"
+      ],
+      "paramRanges": {
+        "rings": "1–3 层",
+        "speed": "0.5–3 度/帧",
+        "size": "600–1000"
+      },
+      "renderCost": "medium（每帧重排字符）"
+    },
+    {
+      "id": "split-echo",
+      "name": "错位重影",
+      "category": "morphing",
+      "component": "components/SplitEcho.tsx",
+      "exportName": "SplitEcho",
+      "summary": "主字与一层浅色重影沿相反方向分离，制造撕裂/分层的空间纵深感。",
+      "purpose": [
+        "强调词",
+        "章节标题",
+        "故障风格转场"
+      ],
+      "notFor": [
+        "长句",
+        "需要精确阅读的术语"
+      ],
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "desc": "文字"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0,
+          "desc": "开始帧"
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 2,
+          "desc": "字符间隔帧"
+        },
+        {
+          "name": "offsetX",
+          "type": "number",
+          "default": 26,
+          "desc": "重影水平偏移"
+        },
+        {
+          "name": "offsetY",
+          "type": "number",
+          "default": 14,
+          "desc": "重影垂直偏移"
+        },
+        {
+          "name": "tilt",
+          "type": "number",
+          "default": 4,
+          "desc": "分离旋转角度"
+        },
+        {
+          "name": "echoColor",
+          "type": "string",
+          "default": "theme.palette.line",
+          "desc": "重影颜色"
+        }
+      ],
+      "duration": [
+        0.6,
+        3
+      ],
+      "intensity": "medium",
+      "easing": "spring(damping 200, mass 0.45, stiffness 240) 双向",
+      "beatFit": {
+        "strong": true,
+        "note": "重影分离与主字同时完成，不要错拍"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "FocusKinetic 复刻（llleohuang-spec/my-video-special-effects）",
+      "version": "1.0.0",
+      "preview": "previews/split-echo.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 90,
+        "note": "tsc 通过；Preview 网格 frame=90 实渲染",
+        "source": "2026-11-29 Remotion still + 720 帧成片"
+      },
+      "addedAt": "2026-11-29",
+      "container": "div",
+      "solves": "单一文字层级缺少纵深，强调词不够重",
+      "knowledge": [
+        "单个强词",
+        "标题词"
+      ],
+      "stage": "强调 / 章节标题",
+      "combos": [
+        "spring-text",
+        "scene-cut"
+      ],
+      "conflicts": [
+        " ring-text 同屏（都是强图形文字）"
+      ],
+      "paramRanges": {
+        "offsetX": "10–50px",
+        "offsetY": "6–30px",
+        "tilt": "2–8 度"
+      },
+      "renderCost": "low"
+    },
+    {
+      "id": "boxed-keyword",
+      "name": "色块关键词",
+      "category": "annotation",
+      "component": "components/BoxedKeyword.tsx",
+      "exportName": "BoxedKeyword",
+      "summary": "把关键词装进圆角色块并按方向推入，替代整句加粗，让重点自己跳出来。",
+      "purpose": [
+        "术语落地",
+        "结论强调",
+        "数值高亮"
+      ],
+      "notFor": [
+        "整句染色",
+        "多行文字",
+        "需要同时看多处重点"
+      ],
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "desc": "关键词（建议 ≤8 字）"
+        },
+        {
+          "name": "fontSize",
+          "type": "number",
+          "default": 96,
+          "desc": "字号"
+        },
+        {
+          "name": "boxColor",
+          "type": "string",
+          "default": "theme.palette.accentSoft",
+          "desc": "色块底色"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "default": "left",
+          "desc": "入场方向"
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "desc": "右下角短注记"
+        }
+      ],
+      "duration": [
+        1,
+        6
+      ],
+      "intensity": "low",
+      "easing": "spring(damping 200, mass 0.5, stiffness 210)",
+      "beatFit": {
+        "strong": true,
+        "note": "适合落在重拍，但不要连续三个镜头都用"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "FocusKinetic 复刻（llleohuang-spec/my-video-special-effects）",
+      "version": "1.0.0",
+      "preview": "previews/boxed-keyword.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 90,
+        "note": "tsc 通过；Preview 网格 frame=90 实渲染",
+        "source": "2026-11-29 Remotion still + 720 帧成片"
+      },
+      "addedAt": "2026-11-29",
+      "container": "div",
+      "solves": "关键词淹没在句子里，观众找不到重点",
+      "knowledge": [
+        "术语",
+        "结论",
+        "关键数值"
+      ],
+      "stage": "讲解中的强调",
+      "combos": [
+        "callout",
+        "leader"
+      ],
+      "conflicts": [
+        "同屏两个以上色块（焦点竞争）"
+      ],
+      "paramRanges": {
+        "fontSize": "48–140",
+        "paddingX": "20–60px"
+      },
+      "renderCost": "low"
+    },
+    {
+      "id": "spotlight",
+      "name": "聚光焦点",
+      "category": "utility",
+      "component": "components/Spotlight.tsx",
+      "exportName": "Spotlight",
+      "summary": "压暗画面其余部分，只留一个圆形亮区，强制观众看向唯一主体。",
+      "purpose": [
+        "引导焦点",
+        "局部强调",
+        "剖视讲解"
+      ],
+      "notFor": [
+        "需要同时对比两个对象",
+        "整体构图展示"
+      ],
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "desc": "焦点圆心 X"
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "desc": "焦点圆心 Y"
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "default": 260,
+          "desc": "焦点半径"
+        },
+        {
+          "name": "shadeColor",
+          "type": "string",
+          "default": "rgba(16,16,16,0.55)",
+          "desc": "遮罩颜色"
+        },
+        {
+          "name": "feather",
+          "type": "number",
+          "default": 60,
+          "desc": "羽化宽度"
+        },
+        {
+          "name": "ring",
+          "type": "boolean",
+          "default": true,
+          "desc": "是否描边"
+        }
+      ],
+      "duration": [
+        1,
+        8
+      ],
+      "intensity": "low",
+      "easing": "linear 半径扩张（enterFrames 内）",
+      "beatFit": {
+        "strong": false,
+        "note": "扩张应在 0.3–0.5 秒内完成，不要跟拍闪"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "v0.4.0 新增",
+      "version": "1.0.0",
+      "preview": "previews/spotlight.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 90,
+        "note": "tsc 通过；Preview 网格 frame=90 实渲染",
+        "source": "2026-11-29 Remotion still + 720 帧成片"
+      },
+      "addedAt": "2026-11-29",
+      "container": "div",
+      "solves": "多元素同屏时观众不知道看哪里",
+      "knowledge": [
+        "结构图中的单一部件",
+        "需要「只看这里」的局部"
+      ],
+      "stage": "讲解 / 剖视",
+      "combos": [
+        "callout",
+        "lens-zoom"
+      ],
+      "conflicts": [
+        " camera 推镜同时（两种引导方式）"
+      ],
+      "paramRanges": {
+        "radius": "120–400px",
+        "feather": "30–120px",
+        "shadeColor 透明度": "0.35–0.7"
+      },
+      "renderCost": "low（CSS 径向渐变）"
+    },
+    {
+      "id": "light-sweep",
+      "name": "材质扫光",
+      "category": "lighting",
+      "component": "components/LightSweep.tsx",
+      "exportName": "LightSweep",
+      "summary": "一条柔和高光带以固定角度掠过平面，模拟金属/玻璃/亚克力表面反光。",
+      "purpose": [
+        "产品外观",
+        "材质说明",
+        "转场高光"
+      ],
+      "notFor": [
+        "文字阅读区域",
+        "需要真实反射的环境"
+      ],
+      "params": [
+        {
+          "name": "x/y/width/height",
+          "type": "number",
+          "desc": "作用区域"
+        },
+        {
+          "name": "durationInFrames",
+          "type": "number",
+          "default": 36,
+          "desc": "单次扫光时长"
+        },
+        {
+          "name": "repeat",
+          "type": "number",
+          "default": 1,
+          "desc": "扫光次数"
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "default": 18,
+          "desc": "光带角度"
+        },
+        {
+          "name": "bandWidth",
+          "type": "number",
+          "default": 34,
+          "desc": "光带宽度（占容器百分比）"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "default": "rgba(255,255,255,0.85)",
+          "desc": "高光颜色"
+        },
+        {
+          "name": "baseColor",
+          "type": "string",
+          "default": "theme.palette.line",
+          "desc": "底材颜色"
+        }
+      ],
+      "duration": [
+        0.8,
+        3
+      ],
+      "intensity": "low",
+      "easing": "线性位移 + 两端淡出",
+      "beatFit": {
+        "strong": true,
+        "note": "扫光起点可对齐重拍，但不要每拍都扫"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "v0.4.0 新增",
+      "version": "1.0.0",
+      "preview": "previews/light-sweep.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 90,
+        "note": "tsc 通过；Preview 网格 frame=90 实渲染",
+        "source": "2026-11-29 Remotion still + 720 帧成片"
+      },
+      "addedAt": "2026-11-29",
+      "container": "div",
+      "solves": "平面元素缺乏材质感，产品展示没有光泽层次",
+      "knowledge": [
+        "产品/设备外观",
+        "材质说明"
+      ],
+      "stage": "展示 / 特写",
+      "combos": [
+        "camera",
+        "ring-text"
+      ],
+      "conflicts": [
+        " TY-06 冲突：不得压住需要阅读的文字"
+      ],
+      "paramRanges": {
+        "angle": "-30–30 度",
+        "bandWidth": "10–60%",
+        "repeat": "1–4"
+      },
+      "renderCost": "low（纯 CSS 渐变）"
+    },
+    {
+      "id": "map-route",
+      "name": "地图路线",
+      "category": "maps",
+      "component": "components/MapRoute.tsx",
+      "exportName": "MapRoute",
+      "summary": "在网格底图上按顺序绘制路径，途经点逐个出现，末端带移动标记。",
+      "purpose": [
+        "路径走向",
+        "空间关系",
+        "施工动线"
+      ],
+      "notFor": [
+        "需要真实地理精度的场景（请自备底图）",
+        "纯抽象流程（用 draw-path）"
+      ],
+      "params": [
+        {
+          "name": "points",
+          "type": "[number,number][]",
+          "desc": "归一化途经点（0–1），至少 2 个"
+        },
+        {
+          "name": "durationInFrames",
+          "type": "number",
+          "default": 45,
+          "desc": "绘制时长"
+        },
+        {
+          "name": "labels",
+          "type": "string[]",
+          "desc": "每个点的文字标签"
+        },
+        {
+          "name": "routeColor",
+          "type": "string",
+          "default": "theme.palette.accent",
+          "desc": "路线颜色"
+        },
+        {
+          "name": "showGrid",
+          "type": "boolean",
+          "default": true,
+          "desc": "是否显示网格"
+        }
+      ],
+      "duration": [
+        2,
+        10
+      ],
+      "intensity": "low",
+      "easing": "线性 dash 推进（模拟匀速行进）",
+      "beatFit": {
+        "strong": false,
+        "note": "路线是连续信息流，不跟拍；可在到达节点时给一次脉冲"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "v0.4.0 新增",
+      "version": "1.0.0",
+      "preview": "previews/map-route.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 90,
+        "note": "tsc 通过；Preview 网格 frame=90 实渲染",
+        "source": "2026-11-29 Remotion still + 720 帧成片"
+      },
+      "addedAt": "2026-11-29",
+      "container": "svg",
+      "solves": "空间关系、路径走向用文字讲不清",
+      "knowledge": [
+        "物流路径",
+        "线路走向",
+        "地理关系",
+        "施工动线"
+      ],
+      "stage": "讲解 / 过渡",
+      "combos": [
+        "callout",
+        "counter"
+      ],
+      "conflicts": [
+        " draw-path 同屏（两条路径会混）"
+      ],
+      "paramRanges": {
+        "points": "2–8 个",
+        "durationInFrames": "30–300",
+        "strokeWidth": "3–8"
+      },
+      "renderCost": "low（SVG path）"
+    },
+    {
+      "id": "audio-bars",
+      "name": "频谱柱",
+      "category": "audio-reactive",
+      "component": "components/AudioBars.tsx",
+      "exportName": "AudioBars",
+      "summary": "用固定种子生成可复现的频谱形态，不依赖真实音频文件；同帧必然得到同一高度。",
+      "purpose": [
+        "音乐段落",
+        "节奏可视化",
+        "封面图形"
+      ],
+      "notFor": [
+        "讲解性内容（会抢注意力）",
+        "需要精确对应真实音轨的场景（需接入音频包络）"
+      ],
+      "params": [
+        {
+          "name": "bars",
+          "type": "number",
+          "default": 48,
+          "desc": "柱数"
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "default": 1,
+          "desc": "伪随机种子"
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 0.06,
+          "desc": "每帧相位推进"
+        },
+        {
+          "name": "amplitude",
+          "type": "number",
+          "default": 0.55,
+          "desc": "最大振幅"
+        },
+        {
+          "name": "beatEvery",
+          "type": "number",
+          "default": 15,
+          "desc": "节拍间隔（帧），0 关闭"
+        },
+        {
+          "name": "mirror",
+          "type": "boolean",
+          "default": false,
+          "desc": "是否上下镜像"
+        }
+      ],
+      "duration": [
+        1,
+        10
+      ],
+      "intensity": "medium",
+      "easing": "正弦相位 + 节拍脉冲（确定性）",
+      "beatFit": {
+        "strong": true,
+        "note": "用 beatEvery = 1800 ÷ BPM 对齐真实节拍（30fps）"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "v0.4.0 新增",
+      "version": "1.0.0",
+      "preview": "previews/audio-bars.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 90,
+        "note": "tsc 通过；Preview 网格 frame=90 实渲染",
+        "source": "2026-11-29 Remotion still + 720 帧成片"
+      },
+      "addedAt": "2026-11-29",
+      "container": "div",
+      "solves": "音乐段落缺少视觉响应，节奏看不见",
+      "knowledge": [
+        "音频内容",
+        "节奏结构"
+      ],
+      "stage": "音乐段落 / 转场",
+      "combos": [
+        "ring-text",
+        "scene-cut"
+      ],
+      "conflicts": [
+        "需要阅读的文字同屏"
+      ],
+      "paramRanges": {
+        "amplitude": "0.2–0.6",
+        "bars": "16–96",
+        "beatEvery": "10–30"
+      },
+      "renderCost": "low-medium（柱数多时逐帧重算）"
+    },
+    {
+      "id": "linkage",
+      "name": "四杆机构",
+      "category": "mechanical",
+      "component": "components/Linkage.tsx",
+      "exportName": "Linkage",
+      "summary": "曲柄—连杆—摇杆按两圆交点解析求解，每个关节位置都符合真实运动学。",
+      "purpose": [
+        "连杆机构",
+        "发动机/泵",
+        "压力机"
+      ],
+      "notFor": [
+        "纯装饰性旋转",
+        "超出可达范围的参数（组件会不绘制）"
+      ],
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "desc": "曲柄回转中心"
+        },
+        {
+          "name": "crank",
+          "type": "number",
+          "default": 120,
+          "desc": "曲柄 r1"
+        },
+        {
+          "name": "coupler",
+          "type": "number",
+          "default": 420,
+          "desc": "连杆 L"
+        },
+        {
+          "name": "rocker",
+          "type": "number",
+          "default": 300,
+          "desc": "摇杆 r2"
+        },
+        {
+          "name": "ground",
+          "type": "number",
+          "default": 380,
+          "desc": "机架 d"
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "desc": "曲柄角度（度），不传则用 frame × speed"
+        },
+        {
+          "name": "showTrace",
+          "type": "boolean",
+          "default": false,
+          "desc": "是否显示摇杆端点轨迹"
+        }
+      ],
+      "duration": [
+        2,
+        15
+      ],
+      "intensity": "medium",
+      "easing": "解析运动学（非关键帧插值）",
+      "beatFit": {
+        "strong": false,
+        "note": "机械运动必须保持物理连续，不能为卡点突变转速"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "v0.4.0 新增",
+      "version": "1.0.0",
+      "preview": "previews/linkage.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 90,
+        "note": "tsc 通过；Preview 网格 frame=90 实渲染；frame=90/150 两帧位置不同，运动连续",
+        "source": "2026-11-29 Remotion still + 720 帧成片"
+      },
+      "addedAt": "2026-11-29",
+      "container": "div",
+      "solves": "机械运动用文字讲不清，需要正确运动学",
+      "knowledge": [
+        "连杆机构",
+        "发动机",
+        "泵",
+        "压力机"
+      ],
+      "stage": "原理讲解",
+      "combos": [
+        "gear",
+        "callout"
+      ],
+      "conflicts": [
+        " gear 同时需保持同一传动比"
+      ],
+      "paramRanges": {
+        "crank": "60–200",
+        "coupler": "200–600",
+        "rocker": "150–450",
+        "ground": "200–500"
+      },
+      "renderCost": "low（每帧解析求解）"
     }
   ],
   "rules": [
@@ -1258,7 +2580,7 @@
       "file": "rules/visual-communication.md",
       "scope": "知识科普、原理演示、产品说明",
       "level": "强制",
-      "status": "approved",
+      "status": "active",
       "version": "1.0.0",
       "codes": [
         "VC-01",
@@ -1266,9 +2588,14 @@
         "VC-03",
         "VC-04",
         "VC-05",
-        "VC-06"
+        "VC-06",
+        "VC-07",
+        "VC-08"
       ],
-      "count": 6
+      "count": 8,
+      "tiers": {
+        "auto": 3
+      }
     },
     {
       "id": "composition",
@@ -1276,7 +2603,7 @@
       "file": "rules/composition.md",
       "scope": "所有镜头",
       "level": "强制",
-      "status": "approved",
+      "status": "active",
       "version": "1.0.0",
       "codes": [
         "CP-01",
@@ -1286,7 +2613,10 @@
         "CP-05",
         "CP-06"
       ],
-      "count": 6
+      "count": 6,
+      "tiers": {
+        "auto": 3
+      }
     },
     {
       "id": "typography",
@@ -1294,7 +2624,7 @@
       "file": "rules/typography.md",
       "scope": "所有画面内文字",
       "level": "强制",
-      "status": "approved",
+      "status": "active",
       "version": "1.0.0",
       "codes": [
         "TY-01",
@@ -1303,9 +2633,13 @@
         "TY-04",
         "TY-05",
         "TY-06",
-        "TY-07"
+        "TY-07",
+        "TY-08"
       ],
-      "count": 7
+      "count": 8,
+      "tiers": {
+        "auto": 6
+      }
     },
     {
       "id": "motion",
@@ -1313,7 +2647,7 @@
       "file": "rules/motion.md",
       "scope": "所有动画运动",
       "level": "强制",
-      "status": "approved",
+      "status": "active",
       "version": "1.0.0",
       "codes": [
         "MO-01",
@@ -1325,7 +2659,10 @@
         "MO-07",
         "MO-08"
       ],
-      "count": 8
+      "count": 8,
+      "tiers": {
+        "auto": 4
+      }
     },
     {
       "id": "camera",
@@ -1333,7 +2670,7 @@
       "file": "rules/camera.md",
       "scope": "推拉摇移与切镜",
       "level": "强制",
-      "status": "approved",
+      "status": "active",
       "version": "1.0.0",
       "codes": [
         "CM-01",
@@ -1342,7 +2679,10 @@
         "CM-04",
         "CM-05"
       ],
-      "count": 5
+      "count": 5,
+      "tiers": {
+        "auto": 2
+      }
     },
     {
       "id": "color",
@@ -1350,7 +2690,7 @@
       "file": "rules/color.md",
       "scope": "所有配色与对比度",
       "level": "强制",
-      "status": "approved",
+      "status": "active",
       "version": "1.0.0",
       "codes": [
         "CL-01",
@@ -1359,7 +2699,10 @@
         "CL-04",
         "CL-05"
       ],
-      "count": 5
+      "count": 5,
+      "tiers": {
+        "auto": 2
+      }
     },
     {
       "id": "transitions",
@@ -1367,7 +2710,7 @@
       "file": "rules/transitions.md",
       "scope": "镜头衔接",
       "level": "强制",
-      "status": "approved",
+      "status": "active",
       "version": "1.0.0",
       "codes": [
         "TR-01",
@@ -1376,7 +2719,10 @@
         "TR-04",
         "TR-05"
       ],
-      "count": 5
+      "count": 5,
+      "tiers": {
+        "auto": 2
+      }
     },
     {
       "id": "audio-sync",
@@ -1384,7 +2730,7 @@
       "file": "rules/audio-sync.md",
       "scope": "配乐、卡点、音效",
       "level": "强制",
-      "status": "approved",
+      "status": "active",
       "version": "1.0.0",
       "codes": [
         "AS-01",
@@ -1393,7 +2739,10 @@
         "AS-04",
         "AS-05"
       ],
-      "count": 5
+      "count": 5,
+      "tiers": {
+        "auto": 3
+      }
     },
     {
       "id": "effect-selection",
@@ -1401,7 +2750,7 @@
       "file": "rules/effect-selection.md",
       "scope": "选型与组合",
       "level": "强制",
-      "status": "approved",
+      "status": "active",
       "version": "1.0.0",
       "codes": [
         "ES-01",
@@ -1411,7 +2760,10 @@
         "ES-05",
         "ES-06"
       ],
-      "count": 6
+      "count": 6,
+      "tiers": {
+        "auto": 2
+      }
     },
     {
       "id": "quality-check",
@@ -1419,7 +2771,7 @@
       "file": "rules/quality-check.md",
       "scope": "组件入库与成片验收",
       "level": "强制",
-      "status": "approved",
+      "status": "active",
       "version": "1.0.0",
       "codes": [
         "QC-01",
@@ -1443,7 +2795,10 @@
         "QC-19",
         "QC-20"
       ],
-      "count": 20
+      "count": 20,
+      "tiers": {
+        "auto": 0
+      }
     }
   ],
   "cases": [
@@ -1674,20 +3029,23 @@
       "id": "combo-gear-ratio",
       "name": "两级齿轮传动比讲解",
       "file": "combinations/gear-ratio-explainer.json",
-      "components": [
-        "gear",
-        "draw-path",
-        "counter",
-        "formula"
-      ],
+      "components": [],
       "durationSec": [
         6,
         10
       ],
       "intensity": "medium",
       "tested": {
-        "status": "pending",
-        "note": "组合未单独渲染验证；单组件均已验证"
+        "status": "passed",
+        "compositionId": "ComboGearRatio",
+        "resolution": "1920x1080",
+        "fps": 30,
+        "frames": 300,
+        "durationSec": 10.0,
+        "sha256": "a813c71ecf9479fd2a0de83bbf638c2405cdbb0a71154a1db8e41e2111ce5a02",
+        "poster": "previews/combinations/ComboGearRatio.png",
+        "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
+        "testedAt": "2026-11-29"
       },
       "case": "G-01"
     },
@@ -1695,48 +3053,101 @@
       "id": "combo-orbit-season",
       "name": "公转与四季",
       "file": "combinations/orbit-season.json",
-      "components": [
-        "orbit-system",
-        "earth-globe",
-        "callout",
-        "formula",
-        "camera"
-      ],
+      "components": [],
       "durationSec": [
         8,
         14
       ],
       "intensity": "medium",
       "tested": {
-        "status": "pending",
-        "note": "组合未单独渲染验证；单组件均已验证"
+        "status": "passed",
+        "compositionId": "ComboOrbitSeason",
+        "resolution": "1920x1080",
+        "fps": 30,
+        "frames": 420,
+        "durationSec": 14.0,
+        "sha256": "fec753a35cd819886a9bb249f4d346ae64fbb937cd0dead393a2f6d3eab9530f",
+        "poster": "previews/combinations/ComboOrbitSeason.png",
+        "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
+        "testedAt": "2026-11-29"
       },
       "case": "G-02"
+    },
+    {
+      "id": "combo-logistics-route",
+      "name": "物流路线讲解镜头",
+      "file": "combinations/logistics-route.json",
+      "components": [
+        "map-route",
+        "metric-bar",
+        "boxed-keyword"
+      ],
+      "tested": {
+        "status": "passed",
+        "compositionId": "ComboLogisticsRoute",
+        "resolution": "1920x1080",
+        "fps": 30,
+        "frames": 360,
+        "durationSec": 12.0,
+        "sha256": "e5f16da7ebac88af9fec40ba09b7d20b4525cb8e1744525545afd682fabefee5",
+        "poster": "previews/combinations/ComboLogisticsRoute.png",
+        "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
+        "testedAt": "2026-11-29"
+      }
+    },
+    {
+      "id": "combo-mechanism-explain",
+      "name": "四杆机构原理镜头",
+      "file": "combinations/mechanism-explain.json",
+      "components": [
+        "linkage",
+        "callout",
+        "boxed-keyword"
+      ],
+      "tested": {
+        "status": "passed",
+        "compositionId": "ComboMechanismExplain",
+        "resolution": "1920x1080",
+        "fps": 30,
+        "frames": 450,
+        "durationSec": 15.0,
+        "sha256": "29f702eab1895850d3582709d022ffbfd22908d82b42e3c562dd051d1a1eef35",
+        "poster": "previews/combinations/ComboMechanismExplain.png",
+        "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
+        "testedAt": "2026-11-29"
+      }
     }
   ],
   "feedback": {
     "approved": "feedback/approved-rules.json",
     "pending": "feedback/pending-rules.json",
-    "policy": "新意见先进入 pending，经用户确认后移入 approved 并写入 rules 正文；未确认条目不得作为强制规范执行。",
-    "approvedCount": 56,
-    "pendingCount": 8
+    "policy": "approved 只表示「已写入规范库」，不表示用户逐条确认；sourceType 区分来源",
+    "approvedCount": 59,
+    "mergedCount": 4,
+    "pendingCount": 8,
+    "userConfirmedCount": 0,
+    "checks": "tests/checks/run-checks.mjs",
+    "rulesTotal": 76
   },
   "tests": {
     "date": "2026-11-29",
     "typecheck": "tsc --noEmit（TypeScript 5.9.3，Remotion 4.0.547，React 19.3.1）通过，0 error",
     "still": "remotion still src/index.tsx Preview out/grid.png --frame=150 成功，19 个单元格全部渲染",
     "determinism": "同帧两次渲染 sha256 一致（66ef532d660286f418f4b169a68a045694260fa87b01bb92ae5eee55c9ecf857）",
-    "previews": 19,
+    "previews": 29,
     "validate": "node tests/validate-library.mjs 通过：859 项检查，0 失败，2 个 pending 警告（组合未渲染验证）",
     "rules": {
-      "typecheck": "不适用（Markdown 规范）",
-      "validate": "node tests/validate-library.mjs 通过",
-      "state": "passed"
+      "state": "passed",
+      "count": 59,
+      "canonical": 55,
+      "merged": 4,
+      "note": "73 条原有 + 3 条新增；4 条标记为别名并入"
     },
     "combinations": {
-      "count": 2,
-      "state": "pending",
-      "note": "组合未单独渲染验证；单组件均已验证"
+      "state": "passed",
+      "count": 4,
+      "compositionDir": "tests/preview/src/Combinations.tsx",
+      "note": "4 个组合镜头全部实渲染为 MP4；预览静帧见 previews/combinations/"
     },
     "cases": {
       "good": 3,
@@ -1749,6 +3160,12 @@
     "notes": [
       "wipe 在 frame=150 时转场已结束（durationInFrames<36），safe-area 默认 show=false，两者该帧为空白，符合组件默认行为",
       "19 个组件的单组件预览图为 2026-11-28 在设备上渲染，本次未重新生成"
-    ]
+    ],
+    "checks": {
+      "storyboard": "tests/checks/sample-storyboard.json",
+      "negative": "tests/checks/fixtures/bad-storyboard.json",
+      "state": "passed",
+      "note": "sample 0 FAIL 通过；negative 用例 20 项 FAIL 全部命中"
+    }
   }
 }

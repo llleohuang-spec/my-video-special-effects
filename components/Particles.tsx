@@ -1,5 +1,6 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
+import { theme } from "../theme";
 
 /** 确定性伪随机（mulberry32） */
 export const seededRandom = (seed: number) => {
@@ -35,7 +36,7 @@ export const Particles: React.FC<ParticlesProps> = ({
   seed = 1,
   width,
   height,
-  color = "#23211E",
+  color = theme.palette.ink,
   size = 3,
   speed = 1.2,
   direction = -Math.PI / 2,

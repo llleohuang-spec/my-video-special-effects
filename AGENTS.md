@@ -3,7 +3,7 @@
 > 本文件是给**后续接手的 AI Agent**（OpenCode / Codex / MiniMax Code / Claude Code 等）看的操作说明，不是给人看的宣传文档。
 > 仓库：https://github.com/llleohuang-spec/my-video-special-effects
 > 本地：`D:\AI-Motion-Studio\motion-library`
-> 当前版本：0.3.0（2026-11-29）
+> 当前版本：0.4.0（2026-11-29）
 
 ## 0. 你的角色
 
@@ -133,10 +133,40 @@ pnpm exec remotion still src/index.tsx Preview out/grid.png --frame=150
 7. 不强制推送、不删除未经确认的资源。
 8. 不上传密钥、私人资料、未授权素材。
 
-## 12. 当前待办
+## 12. 组件库现状（0.4.0）
 
-- 真实成片案例（`observed`）待用户提供素材后补充。
-- `lighting`、`maps`、`audio-reactive` 三个分类尚无组件。
-- 组合方案（`combinations/`）尚未单独渲染验证，状态为 `pending`。
-- 工作台若启用严格 schema 校验，需放开新增顶层字段。
-- `components/Gear.tsx`、`components/Particles.tsx` 的默认色值硬编码（违反 `CL-01`），`components/Formula.tsx` 使用 `dangerouslySetInnerHTML`（见 `references/integration-notes.md` §6 K-01/K-02），待单独确认后修复。
+- 29 个组件 / 29 份说明 / 29 张预览；13 个分类全部非空。
+- 新增组件优先补的是能力缺口：连续转场（`SceneCut`）、图形变形与空间转换（`SplitEcho`）、焦点引导（`Spotlight`、`BoxedKeyword`）、三维材质光影（`LightSweep`）、地图与空间关系（`MapRoute`）、音乐卡点与频谱（`AudioBars`）、科学机械（`Linkage`）；组合镜头见 `combinations/`。
+- 不设数量指标：先保证说得出"解决什么表达问题"，再决定要不要加。
+
+## 13. 分镜质量检查（0.4.0 起）
+
+- 自动层：`node tests/checks/run-checks.mjs <storyboard.json>`，实现 CHK-A01~A13。
+- 视觉层：抽帧后交视觉模型描述，**由人确认**（CHK-V01~V04）。
+- 人工层：CHK-H01~H06，逐条打勾。
+- 硬约束：**索引校验通过 ≠ 质量检查通过**；没跑过的检查只能写 `pending`。
+
+## 14. 规则来源分级（不得混用）
+
+| sourceType | 含义 | 能否说"用户已确认" |
+|---|---|---|
+| `user-brief` | 由用户任务书原文推出 | 否 |
+| `user-confirmed` | 用户明确确认 | 是 |
+| `ai-proposal` | AI 自提提案 | 否，只能进 `pending-rules.json` |
+| `video-specific` | 仅适用某视频 | 否，不得写成通用规范 |
+
+当前 `user-confirmed` 为 **0**。
+
+## 15. 当前待办
+
+- **真实成片案例（`observed`）待用户提供素材后补充**：现有 12 个案例全部是 `derived`，不得改标。
+- **规则确认**：76 条编号中 `user-confirmed` 为 0，8 条提案在 `feedback/pending-rules.json` 等用户逐条确认。
+- **主题强调色对比度**：`accent #C4552D` 在 `#F7F5F0` 上为 4.11:1，低于 4.5:1（`CL-02`）。修正方案见 `references/integration-notes.md` §6 K-03，未改 `theme.ts`。
+- **工作台接入**：`registry.json` 新增顶层字段（`solves`/`knowledge`/`stage`/`paramRanges`/`renderCost` 等），严格 schema 校验需放开。
+- **Git**：整合在 `integrate/v0.4.0` 分支，**未推送**；推送需用户明确确认。
+
+## 16. 组件是 SVG 片段还是 HTML（0.4.0 起必读）
+
+`Gear`、`DrawPath`、`OrbitSystem`、`EarthGlobe`、`Callout`、`MetricBar`、`Leader`、`Arrow` 返回的是 **SVG 片段（`<g>`）**，必须放进
+`<svg viewBox="0 0 1920 1080"><g>…</g></svg>` 才可见；直接放进 `<div>` 会退化成页面左上角的裸文字（0.4.0 组合镜头首次渲染即踩到此坑）。
+`MapRoute`、`Linkage`、`AudioBars` 自带 `<svg>`；`SceneCut`、`SpringText`、`RingText`、`SplitEcho`、`BoxedKeyword`、`Spotlight`、`LightSweep`、`Counter`、`Formula` 是 HTML 元素。

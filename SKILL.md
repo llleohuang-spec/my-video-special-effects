@@ -23,6 +23,8 @@ updated: 2026-11-29
 
 ### 2. 读索引，不读全库
 
+`registry.json` 每个动效都带 `solves`（解决什么表达问题）、`knowledge`（适合什么知识）、`stage`（视频阶段）、`notFor`、`combos`、`conflicts`、`paramRanges`、`beatFit`、`renderCost`。先看这几个字段，**不要打开 .tsx 源码**。
+
 读 `registry.json` 中与当前镜头相关的条目（`summary` / `purpose` / `notFor` / `params` / `intensity` / `duration` / `tested`）。
 不要一次性把整个 registry 或所有组件源码发给模型。单次建议 ≤ 8 条索引、≤ 2 个组件源码。
 
@@ -72,6 +74,10 @@ updated: 2026-11-29
 
 ### 9. 验收
 
+1. 有分镜 JSON → 跑 `node tests/checks/run-checks.mjs <file>`，FAIL 必须修。
+2. 没有分镜 → 至少跑 `node tests/validate-library.mjs`，并说明「只做了索引校验」。
+3. 线上一律按 `rules/quality-check.md` 的三层清单打勾；没跑过的写 `pending`。
+
 ```bat
 cd tests/preview
 pnpm exec tsc --noEmit
@@ -108,3 +114,10 @@ node tests\validate-library.mjs
 - `cases/` — 好/坏案例
 - `feedback/` — 规则状态
 - `references/integration-notes.md` — 与工作台的索引契约
+
+## 关于「好看」
+
+- 一个镜头只能有一个知识点（`VC-01`）和一个主动效（`ES-03`）。
+- 文字只写"是什么 / 意义 / 关系"，不写解说（`VC-07`）。
+- 复杂结构必须拆：整体 → 逐个标注 → 放大剖视 → 回到整体（`VC-08`）。
+- 允许不用动效（`ES-04`）。静态构图 + 一次聚焦，比堆三个特效清楚。

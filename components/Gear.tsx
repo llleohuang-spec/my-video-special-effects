@@ -1,4 +1,5 @@
 import React from "react";
+import { theme } from "../theme";
 
 export type GearProps = {
   cx: number;
@@ -37,8 +38,8 @@ export const Gear: React.FC<GearProps> = ({
   radius,
   teeth = 16,
   rotation = 0,
-  fill = "#D9D3C8",
-  stroke = "#23211E",
+  fill = theme.palette.line,
+  stroke = theme.palette.ink,
   strokeWidth = 2,
   holeRadius,
   toothDepth,
@@ -48,7 +49,7 @@ export const Gear: React.FC<GearProps> = ({
   return (
     <g transform={`translate(${cx} ${cy}) rotate(${rotation})`}>
       <path d={gearPath(radius, teeth, depth)} fill={fill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
-      <circle r={hole} fill="#FFFFFF" stroke={stroke} strokeWidth={strokeWidth} />
+      <circle r={hole} fill={theme.palette.surface} stroke={stroke} strokeWidth={strokeWidth} />
       {[0, 90, 180, 270].map((a) => (
         <line
           key={a}

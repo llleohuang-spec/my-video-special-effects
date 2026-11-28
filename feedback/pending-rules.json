@@ -11,7 +11,9 @@
       "trigger": "存在口播字幕的成片。",
       "openQuestion": "是否所有题材都固定字幕位？产品展示类是否允许贴近主体？",
       "status": "pending",
-      "proposedAt": "2026-11-29"
+      "proposedAt": "2026-11-29",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false
     },
     {
       "code": "P-02",
@@ -21,7 +23,9 @@
       "trigger": "时长 > 20 秒的讲解段落。",
       "openQuestion": "6 秒是否合适？慢节奏科普是否允许 10 秒？",
       "status": "pending",
-      "proposedAt": "2026-11-29"
+      "proposedAt": "2026-11-29",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false
     },
     {
       "code": "P-03",
@@ -31,7 +35,9 @@
       "trigger": "出现具体数值、比例、增长率。",
       "openQuestion": "来源标注是否常驻，还是只在首次出现时标注 3 秒？",
       "status": "pending",
-      "proposedAt": "2026-11-29"
+      "proposedAt": "2026-11-29",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false
     },
     {
       "code": "P-04",
@@ -41,7 +47,9 @@
       "trigger": "竖屏版本。",
       "openQuestion": "55% 是否可放宽到 65%？是否需要按题材区分？",
       "status": "pending",
-      "proposedAt": "2026-11-29"
+      "proposedAt": "2026-11-29",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false
     },
     {
       "code": "P-05",
@@ -51,7 +59,9 @@
       "trigger": "系列片、多章节成片。",
       "openQuestion": "是否与 CL-04 的语义色冲突？异常态 `danger` 是否计入？",
       "status": "pending",
-      "proposedAt": "2026-11-29"
+      "proposedAt": "2026-11-29",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false
     },
     {
       "code": "P-06",
@@ -61,7 +71,9 @@
       "trigger": "机械传动类镜头。",
       "openQuestion": "口播是否算数？标注位置是否固定？",
       "status": "pending",
-      "proposedAt": "2026-11-29"
+      "proposedAt": "2026-11-29",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false
     },
     {
       "code": "P-07",
@@ -71,7 +83,9 @@
       "trigger": "整片节奏设计。",
       "openQuestion": "是否需要按视频类型（宣传片 vs 科普）区分？",
       "status": "pending",
-      "proposedAt": "2026-11-29"
+      "proposedAt": "2026-11-29",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false
     },
     {
       "code": "P-08",
@@ -81,7 +95,9 @@
       "trigger": "电商、社交媒体投放。",
       "openQuestion": "是否确实需要 4:5？是否有平台明确要求？",
       "status": "pending",
-      "proposedAt": "2026-11-29"
+      "proposedAt": "2026-11-29",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false
     }
   ]
 }

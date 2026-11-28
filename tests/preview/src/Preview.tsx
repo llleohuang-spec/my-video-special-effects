@@ -19,12 +19,23 @@ import { Gear } from "../../../components/Gear";
 import { OrbitSystem } from "../../../components/OrbitSystem";
 import { EarthGlobe } from "../../../components/EarthGlobe";
 import { BeamInset } from "../../../components/BeamInset";
+import { SceneCut } from "../../../components/SceneCut";
+import { SpringText } from "../../../components/SpringText";
+import { RingText } from "../../../components/RingText";
+import { SplitEcho } from "../../../components/SplitEcho";
+import { BoxedKeyword } from "../../../components/BoxedKeyword";
+import { Spotlight } from "../../../components/Spotlight";
+import { LightSweep } from "../../../components/LightSweep";
+import { MapRoute } from "../../../components/MapRoute";
+import { AudioBars } from "../../../components/AudioBars";
+import { Linkage } from "../../../components/Linkage";
+
 import { earthAt } from "../../../data/astronomy";
 import { theme } from "../../../theme";
 
-const CELL_W = 377;
-const CELL_H = 265;
-const COLS = 5;
+const CELL_W = 314;
+const CELL_H = 214;
+const COLS = 6;
 
 const Cell: React.FC<{ label: string; id: string; children: React.ReactNode }> = ({ label, id, children }) => (
   <div
@@ -229,6 +240,26 @@ export const Preview: React.FC = () => {
         </svg>
       ),
     },
+    {
+      label: "镜头转场",
+      id: "scene-cut",
+      node: (
+        <SceneCut durationInFrames={200}>
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: theme.palette.surface, fontSize: 96, color: theme.palette.ink, fontFamily: theme.fonts.sans }}>
+            推入 + 失焦
+          </div>
+        </SceneCut>
+      ),
+    },
+    { label: "弹簧逐字", id: "spring-text", node: <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}><SpringText text="先看见，再解释" fontSize={130} stagger={1.2} /></div> },
+    { label: "环形文字", id: "ring-text", node: <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}><RingText rings={[{ text: "KINETIC·TYPOGRAPHY·", radius: 300, fontSize: 38, speed: 0.9 }, { text: "FOCUS·ON·THE·GOOD·STUFF·", radius: 215, fontSize: 26, speed: -1.4, color: theme.palette.muted }]} plate="motion-library" size={720} /></div> },
+    { label: "错位重影", id: "split-echo", node: <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}><SplitEcho text="错位重影" fontSize={190} /></div> },
+    { label: "色块关键词", id: "boxed-keyword", node: <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%" }}><BoxedKeyword text="转速比 i = 2" fontSize={86} note="z₂ / z₁" /></div> },
+    { label: "聚光焦点", id: "spotlight", node: <div style={{ position: "absolute", inset: 0, background: theme.palette.background }}><div style={{ position: "absolute", left: 760, top: 440, width: 400, height: 200, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64, color: theme.palette.ink, fontFamily: theme.fonts.sans }}>主体</div><Spotlight x={960} y={540} radius={240} /></div> },
+    { label: "材质扫光", id: "light-sweep", node: <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ position: "relative", width: 900, height: 420 }}><LightSweep x={0} y={0} width={900} height={420} durationInFrames={60} repeat={3} baseColor={theme.palette.secondary} /></div></div> },
+    { label: "地图路线", id: "map-route", node: <MapRoute width={1920} height={1080} points={[[0.12, 0.75], [0.32, 0.45], [0.52, 0.62], [0.72, 0.3], [0.9, 0.42]]} labels={["起点", "A", "B", "C", "终点"]} durationInFrames={200} /> },
+    { label: "频谱柱", id: "audio-bars", node: <AudioBars x={160} y={340} width={1600} height={400} bars={64} seed={7} /> },
+    { label: "四杆机构", id: "linkage", node: <Linkage x={780} y={720} crank={120} coupler={420} rocker={300} ground={380} showTrace /> },
     {
       label: "光束面板",
       id: "beam-inset",

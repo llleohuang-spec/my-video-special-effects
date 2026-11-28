@@ -79,6 +79,12 @@ for (const [i, e] of (reg.effects ?? []).entries()) {
   const doc = `effects/${e.category}/${e.id}.md`;
   ok(existsSync(join(ROOT, doc)), `${at} 说明文档不存在：${doc}`);
   if (e.preview) ok(existsSync(join(ROOT, e.preview)), `${at} 预览图不存在：${e.preview}`);
+  for (const k of ["solves", "knowledge", "stage", "paramRanges", "renderCost"]) {
+    ok(e[k] !== undefined && e[k] !== null && e[k] !== "", `${at} 缺少检索字段 ${k}`);
+  }
+  ok(Array.isArray(e.combos), `${at} combos 应为数组`);
+  ok(Array.isArray(e.conflicts), `${at} conflicts 应为数组`);
+  ok(["none", "low", "medium", "high"].includes(e.intensity), `${at} intensity 非法：${e.intensity}`);
 }
 
 // ---------- rules ----------
@@ -89,7 +95,8 @@ for (const [i, r] of (reg.rules ?? []).entries()) {
   ok(!!r.id, `${at} 缺少 id`);
   ok(typeof r.file === "string" && existsSync(join(ROOT, r.file)), `${at} 规范文件不存在：${r.file}`);
   ok(["强制", "建议"].includes(r.level), `${at} level 应为 强制/建议`);
-  ok(["approved", "pending", "deprecated"].includes(r.status), `${at} status 非法`);
+  ok(["active", "merged", "pending", "deprecated"].includes(r.status), `${at} status 非法（应为 active/merged/pending/deprecated）`);
+  if (r.status === "merged") ok(!!r.mergedInto, `${at} merged 规则缺少 mergedInto`);
   ok(Array.isArray(r.codes) && r.codes.length > 0, `${at} codes 不能为空`);
   if (!Array.isArray(r.codes)) continue;
   ok(r.count === r.codes.length, `${at} count(${r.count}) 与 codes 数量(${r.codes.length}) 不一致`);
@@ -138,7 +145,10 @@ const pending = readJson(reg.feedback?.pending ?? "feedback/pending-rules.json")
 if (approved) {
   for (const r of approved.rules ?? []) {
     ok(ruleCodes.has(r.code), `approved-rules 中的 ${r.code} 未在 rules/ 正文出现`);
-    ok(r.status === "approved", `approved-rules 中 ${r.code} 状态应为 approved`);
+    ok(["active", "merged"].includes(r.status), `approved-rules 中 ${r.code} 状态应为 active/merged`);
+    ok(["user-brief", "user-confirmed", "ai-proposal", "video-specific"].includes(r.sourceType), `approved-rules 中 ${r.code} 的 sourceType 非法`);
+    if (r.sourceType === "user-confirmed") ok(r.confirmedByUser === true, `${r.code} 标为 user-confirmed 但 confirmedByUser 不为 true`);
+    if (r.status === "merged") ok(ruleCodes.has(r.mergedInto) && r.mergedInto !== r.code, `${r.code} 的 mergedInto 指向不存在的编号`);
   }
   warn((approved.rules ?? []).length === reg.feedback?.approvedCount, `approvedCount(${reg.feedback?.approvedCount}) 与实际(${(approved.rules ?? []).length}) 不一致`);
 }

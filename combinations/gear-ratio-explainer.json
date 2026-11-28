@@ -4,15 +4,70 @@
   "file": "combinations/gear-ratio-explainer.json",
   "case": "cases/good/gear-ratio-explainer.md",
   "purpose": "解释传动比 i = z₂/z₁ 的来源",
-  "durationSec": [6, 10],
+  "durationSec": [
+    6,
+    10
+  ],
   "intensity": "medium",
   "layers": [
-    { "role": "primary", "effect": "gear", "params": { "teeth": 16, "radius": 120 }, "note": "主动轮，先单独入场" },
-    { "role": "primary", "effect": "gear", "params": { "teeth": 32, "radius": 240 }, "note": "从动轮，rotation = -rotation1 * 16/32" },
-    { "role": "support", "effect": "draw-path", "params": { "durationInFrames": 24 }, "note": "齿顶描边，仅入场时使用" },
-    { "role": "support", "effect": "counter", "params": { "decimals": 0, "suffix": " 圈" }, "note": "圈数比，佐证减速" },
-    { "role": "support", "effect": "formula", "params": { "fontSize": 40 }, "note": "分段显影，现象之后再出现" }
+    {
+      "role": "primary",
+      "effect": "gear",
+      "params": {
+        "teeth": 16,
+        "radius": 120
+      },
+      "note": "主动轮，先单独入场"
+    },
+    {
+      "role": "primary",
+      "effect": "gear",
+      "params": {
+        "teeth": 32,
+        "radius": 240
+      },
+      "note": "从动轮，rotation = -rotation1 * 16/32"
+    },
+    {
+      "role": "support",
+      "effect": "draw-path",
+      "params": {
+        "durationInFrames": 24
+      },
+      "note": "齿顶描边，仅入场时使用"
+    },
+    {
+      "role": "support",
+      "effect": "counter",
+      "params": {
+        "decimals": 0,
+        "suffix": " 圈"
+      },
+      "note": "圈数比，佐证减速"
+    },
+    {
+      "role": "support",
+      "effect": "formula",
+      "params": {
+        "fontSize": 40
+      },
+      "note": "分段显影，现象之后再出现"
+    }
   ],
-  "rules": ["VC-01", "VC-03", "MO-02", "MO-05", "TY-05", "ES-05"],
-  "tested": { "status": "pending", "note": "组合未单独渲染验证；单组件均已验证" }
+  "rules": [
+    "VC-01",
+    "VC-03",
+    "MO-02",
+    "MO-05",
+    "TY-05",
+    "ES-05"
+  ],
+  "tested": {
+    "status": "passed",
+    "compositionId": "ComboGearRatio",
+    "frames": 300,
+    "sha256": "a813c71ecf9479fd2a0de83bbf638c2405cdbb0a71154a1db8e41e2111ce5a02",
+    "poster": "previews/combinations/ComboGearRatio.png",
+    "note": "实际渲染 300 帧 10.0 秒，1920x1080/30fps"
+  }
 }
