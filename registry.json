@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "name": "AI Motion Studio 个人动效库",
-  "version": "0.2.1",
-  "updatedAt": "2026-11-28T15:12:35.238Z",
+  "version": "0.3.0",
+  "updatedAt": "2026-11-29T02:49:00.000Z",
   "repository": "https://github.com/llleohuang-spec/my-video-special-effects",
   "licensePolicy": "只收录本项目原创或许可证明确的资源；来源不明的一律不入库。",
   "categories": {
@@ -19,6 +19,20 @@
     "maps": "地图",
     "audio-reactive": "音频响应",
     "utility": "工具"
+  },
+  "indices": {
+    "effects": "effects/",
+    "components": "components/",
+    "rules": "rules/",
+    "cases": [
+      "cases/good/",
+      "cases/bad/"
+    ],
+    "combinations": "combinations/",
+    "feedback": "feedback/",
+    "references": "references/",
+    "previews": "previews/",
+    "tests": "tests/"
   },
   "effects": [
     {
@@ -1237,9 +1251,504 @@
       "usageNote": "<BeamInset> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
     }
   ],
+  "rules": [
+    {
+      "id": "visual-communication",
+      "title": "视觉知识表达规范",
+      "file": "rules/visual-communication.md",
+      "scope": "知识科普、原理演示、产品说明",
+      "level": "强制",
+      "status": "approved",
+      "version": "1.0.0",
+      "codes": [
+        "VC-01",
+        "VC-02",
+        "VC-03",
+        "VC-04",
+        "VC-05",
+        "VC-06"
+      ],
+      "count": 6
+    },
+    {
+      "id": "composition",
+      "title": "画面构图规范",
+      "file": "rules/composition.md",
+      "scope": "所有镜头",
+      "level": "强制",
+      "status": "approved",
+      "version": "1.0.0",
+      "codes": [
+        "CP-01",
+        "CP-02",
+        "CP-03",
+        "CP-04",
+        "CP-05",
+        "CP-06"
+      ],
+      "count": 6
+    },
+    {
+      "id": "typography",
+      "title": "文字与排版规范",
+      "file": "rules/typography.md",
+      "scope": "所有画面内文字",
+      "level": "强制",
+      "status": "approved",
+      "version": "1.0.0",
+      "codes": [
+        "TY-01",
+        "TY-02",
+        "TY-03",
+        "TY-04",
+        "TY-05",
+        "TY-06",
+        "TY-07"
+      ],
+      "count": 7
+    },
+    {
+      "id": "motion",
+      "title": "运动与动画规范",
+      "file": "rules/motion.md",
+      "scope": "所有动画运动",
+      "level": "强制",
+      "status": "approved",
+      "version": "1.0.0",
+      "codes": [
+        "MO-01",
+        "MO-02",
+        "MO-03",
+        "MO-04",
+        "MO-05",
+        "MO-06",
+        "MO-07",
+        "MO-08"
+      ],
+      "count": 8
+    },
+    {
+      "id": "camera",
+      "title": "镜头语言规范",
+      "file": "rules/camera.md",
+      "scope": "推拉摇移与切镜",
+      "level": "强制",
+      "status": "approved",
+      "version": "1.0.0",
+      "codes": [
+        "CM-01",
+        "CM-02",
+        "CM-03",
+        "CM-04",
+        "CM-05"
+      ],
+      "count": 5
+    },
+    {
+      "id": "color",
+      "title": "色彩规范",
+      "file": "rules/color.md",
+      "scope": "所有配色与对比度",
+      "level": "强制",
+      "status": "approved",
+      "version": "1.0.0",
+      "codes": [
+        "CL-01",
+        "CL-02",
+        "CL-03",
+        "CL-04",
+        "CL-05"
+      ],
+      "count": 5
+    },
+    {
+      "id": "transitions",
+      "title": "转场规范",
+      "file": "rules/transitions.md",
+      "scope": "镜头衔接",
+      "level": "强制",
+      "status": "approved",
+      "version": "1.0.0",
+      "codes": [
+        "TR-01",
+        "TR-02",
+        "TR-03",
+        "TR-04",
+        "TR-05"
+      ],
+      "count": 5
+    },
+    {
+      "id": "audio-sync",
+      "title": "音乐与音效同步规范",
+      "file": "rules/audio-sync.md",
+      "scope": "配乐、卡点、音效",
+      "level": "强制",
+      "status": "approved",
+      "version": "1.0.0",
+      "codes": [
+        "AS-01",
+        "AS-02",
+        "AS-03",
+        "AS-04",
+        "AS-05"
+      ],
+      "count": 5
+    },
+    {
+      "id": "effect-selection",
+      "title": "智能动效选择规范",
+      "file": "rules/effect-selection.md",
+      "scope": "选型与组合",
+      "level": "强制",
+      "status": "approved",
+      "version": "1.0.0",
+      "codes": [
+        "ES-01",
+        "ES-02",
+        "ES-03",
+        "ES-04",
+        "ES-05",
+        "ES-06"
+      ],
+      "count": 6
+    },
+    {
+      "id": "quality-check",
+      "title": "质量检查与验收规范",
+      "file": "rules/quality-check.md",
+      "scope": "组件入库与成片验收",
+      "level": "强制",
+      "status": "approved",
+      "version": "1.0.0",
+      "codes": [
+        "QC-01",
+        "QC-02",
+        "QC-03",
+        "QC-04",
+        "QC-05",
+        "QC-06",
+        "QC-07",
+        "QC-08",
+        "QC-09",
+        "QC-10",
+        "QC-11",
+        "QC-12",
+        "QC-13",
+        "QC-14",
+        "QC-15",
+        "QC-16",
+        "QC-17",
+        "QC-18",
+        "QC-19",
+        "QC-20"
+      ],
+      "count": 20
+    }
+  ],
+  "cases": [
+    {
+      "id": "G-01",
+      "type": "good",
+      "title": "齿轮传动比：让比值自己转出来",
+      "file": "cases/good/gear-ratio-explainer.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "VC-01",
+        "VC-03",
+        "MO-02",
+        "MO-05",
+        "TY-05",
+        "ES-05"
+      ],
+      "components": [
+        "gear",
+        "counter",
+        "formula",
+        "draw-path"
+      ]
+    },
+    {
+      "id": "G-02",
+      "type": "good",
+      "title": "公转与四季：先有方位，再有结论",
+      "file": "cases/good/orbit-season-explainer.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "VC-01",
+        "VC-03",
+        "VC-06",
+        "CM-01",
+        "MO-08"
+      ],
+      "components": [
+        "orbit-system",
+        "earth-globe",
+        "callout",
+        "formula"
+      ]
+    },
+    {
+      "id": "G-03",
+      "type": "good",
+      "title": "图形匹配转场：让两个镜头共用一个形状",
+      "file": "cases/good/graphic-match-transition.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "TR-01",
+        "TR-03",
+        "TR-04",
+        "TR-05",
+        "VC-03",
+        "MO-03"
+      ],
+      "components": [
+        "morph-shape",
+        "camera",
+        "callout"
+      ]
+    },
+    {
+      "id": "B-01",
+      "type": "bad",
+      "title": "一个镜头塞进三个结论",
+      "file": "cases/bad/information-overload.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "VC-01",
+        "VC-02",
+        "TY-01",
+        "TY-04",
+        "ES-03"
+      ],
+      "components": [
+        "formula",
+        "counter",
+        "lens-zoom"
+      ]
+    },
+    {
+      "id": "B-02",
+      "type": "bad",
+      "title": "两个焦点同时抢注意力",
+      "file": "cases/bad/competing-focus.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "VC-02",
+        "CP-01",
+        "CP-04",
+        "CL-03",
+        "TY-04"
+      ],
+      "components": [
+        "animated-text",
+        "camera",
+        "particles"
+      ]
+    },
+    {
+      "id": "B-03",
+      "type": "bad",
+      "title": "一屏放下一整段技术说明",
+      "file": "cases/bad/text-density.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "TY-01",
+        "TY-02",
+        "TY-06",
+        "CP-02"
+      ],
+      "components": [
+        "metric-bar",
+        "counter",
+        "callout"
+      ]
+    },
+    {
+      "id": "B-04",
+      "type": "bad",
+      "title": "整页平移 + 统一淡入：把 MG 做成 PPT",
+      "file": "cases/bad/ppt-style-motion.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "MO-03",
+        "MO-06",
+        "VC-05",
+        "CM-01",
+        "CM-02"
+      ],
+      "components": [
+        "draw-path",
+        "morph-shape",
+        "camera",
+        "animated-text"
+      ]
+    },
+    {
+      "id": "B-05",
+      "type": "bad",
+      "title": "三个特效同时开：看着热闹，什么也没讲清",
+      "file": "cases/bad/effect-stacking.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "MO-07",
+        "ES-02",
+        "ES-03",
+        "ES-05",
+        "TR-04",
+        "TY-02"
+      ],
+      "components": [
+        "counter",
+        "particles",
+        "metric-bar"
+      ]
+    },
+    {
+      "id": "B-06",
+      "type": "bad",
+      "title": "切镜之后主体跳了位",
+      "file": "cases/bad/discontinuous-motion.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "MO-03",
+        "CM-04"
+      ],
+      "components": [
+        "camera",
+        "gear"
+      ]
+    },
+    {
+      "id": "B-07",
+      "type": "bad",
+      "title": "齿轮同向转、连杆穿模：原理讲错了",
+      "file": "cases/bad/misleading-mechanical-motion.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "MO-05",
+        "VC-06",
+        "QC-15"
+      ],
+      "components": [
+        "gear",
+        "counter",
+        "formula"
+      ]
+    },
+    {
+      "id": "B-08",
+      "type": "bad",
+      "title": "为了踩点，把一句话切碎",
+      "file": "cases/bad/beat-over-logic.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "AS-02",
+        "AS-03",
+        "MO-03"
+      ],
+      "components": [
+        "wipe",
+        "particles",
+        "counter"
+      ]
+    },
+    {
+      "id": "B-09",
+      "type": "bad",
+      "title": "同一个片子出现三套配色与字号",
+      "file": "cases/bad/inconsistent-style.md",
+      "sourceType": "derived",
+      "relatedRules": [
+        "CL-01",
+        "CL-04",
+        "TY-03"
+      ],
+      "components": [
+        "animated-text"
+      ]
+    }
+  ],
+  "combinations": [
+    {
+      "id": "combo-gear-ratio",
+      "name": "两级齿轮传动比讲解",
+      "file": "combinations/gear-ratio-explainer.json",
+      "components": [
+        "gear",
+        "draw-path",
+        "counter",
+        "formula"
+      ],
+      "durationSec": [
+        6,
+        10
+      ],
+      "intensity": "medium",
+      "tested": {
+        "status": "pending",
+        "note": "组合未单独渲染验证；单组件均已验证"
+      },
+      "case": "G-01"
+    },
+    {
+      "id": "combo-orbit-season",
+      "name": "公转与四季",
+      "file": "combinations/orbit-season.json",
+      "components": [
+        "orbit-system",
+        "earth-globe",
+        "callout",
+        "formula",
+        "camera"
+      ],
+      "durationSec": [
+        8,
+        14
+      ],
+      "intensity": "medium",
+      "tested": {
+        "status": "pending",
+        "note": "组合未单独渲染验证；单组件均已验证"
+      },
+      "case": "G-02"
+    }
+  ],
+  "feedback": {
+    "approved": "feedback/approved-rules.json",
+    "pending": "feedback/pending-rules.json",
+    "policy": "新意见先进入 pending，经用户确认后移入 approved 并写入 rules 正文；未确认条目不得作为强制规范执行。",
+    "approvedCount": 56,
+    "pendingCount": 8
+  },
   "tests": {
-    "typecheck": "pnpm exec tsc --noEmit（motion-library/tests/preview）通过",
-    "still": "pnpm exec remotion still src/index.tsx Preview out/grid.png --frame=150 成功，19/19 组件可见",
-    "previews": 19
+    "date": "2026-11-29",
+    "typecheck": "tsc --noEmit（TypeScript 5.9.3，Remotion 4.0.547，React 19.3.1）通过，0 error",
+    "still": "remotion still src/index.tsx Preview out/grid.png --frame=150 成功，19 个单元格全部渲染",
+    "determinism": "同帧两次渲染 sha256 一致（66ef532d660286f418f4b169a68a045694260fa87b01bb92ae5eee55c9ecf857）",
+    "previews": 19,
+    "validate": "node tests/validate-library.mjs 通过：859 项检查，0 失败，2 个 pending 警告（组合未渲染验证）",
+    "rules": {
+      "typecheck": "不适用（Markdown 规范）",
+      "validate": "node tests/validate-library.mjs 通过",
+      "state": "passed"
+    },
+    "combinations": {
+      "count": 2,
+      "state": "pending",
+      "note": "组合未单独渲染验证；单组件均已验证"
+    },
+    "cases": {
+      "good": 3,
+      "bad": 9,
+      "sourceTypes": [
+        "derived"
+      ],
+      "note": "尚无用户提供的真实成片素材"
+    },
+    "notes": [
+      "wipe 在 frame=150 时转场已结束（durationInFrames<36），safe-area 默认 show=false，两者该帧为空白，符合组件默认行为",
+      "19 个组件的单组件预览图为 2026-11-28 在设备上渲染，本次未重新生成"
+    ]
   }
 }

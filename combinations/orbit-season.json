@@ -1,0 +1,18 @@
+{
+  "id": "combo-orbit-season",
+  "name": "公转与四季",
+  "file": "combinations/orbit-season.json",
+  "case": "cases/good/orbit-season-explainer.md",
+  "purpose": "说明四季由地轴倾角与公转位置共同决定",
+  "durationSec": [8, 14],
+  "intensity": "medium",
+  "layers": [
+    { "role": "primary", "effect": "orbit-system", "params": {}, "note": "传 frame，内部按 astronomy.ts 计算" },
+    { "role": "primary", "effect": "earth-globe", "params": { "showSubsolar": true, "showAxis": true }, "note": "晨昏线与地轴" },
+    { "role": "support", "effect": "callout", "params": { "fontSize": 24 }, "note": "四季节位置标注，side 左右交替" },
+    { "role": "support", "effect": "formula", "params": { "fontSize": 40 }, "note": "太阳高度角公式，现象之后" },
+    { "role": "support", "effect": "camera", "params": { "zoom": 1.4 }, "note": "局部方位 → 全局关系" }
+  ],
+  "rules": ["VC-01", "VC-03", "VC-06", "CM-01", "MO-08"],
+  "tested": { "status": "pending", "note": "组合未单独渲染验证；单组件均已验证" }
+}
