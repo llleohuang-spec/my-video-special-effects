@@ -68,6 +68,7 @@
 - `components/Gear.tsx`：三处硬编码色值改为 `theme.palette.*`（`CL-01`）。
 - `components/Particles.tsx`：默认色值改为 `theme.palette.ink`。
 - `components/Formula.tsx`：显式写出 `trust: false`、`maxExpand: 1000`，KaTeX 输出未变。
+- `theme.ts`：新增 `accentInk: "#A8481F"`（5.34:1）专用于浅底文字，`accent #C4552D`（4.11:1）保留给色块、描边与图形；`OrbitSystem` 季节标注文字改用 `accentInk`（22px，原 4.11:1 不达 4.5:1）。
 
 ### 仓库
 
@@ -85,7 +86,7 @@
 
 - 组合镜头只做了静帧目视 + 成片渲染，未逐帧审阅起止极值。
 - 视觉模型层与人工审核层未执行，标 `pending`。
-- `accent #C4552D` 对比度 4.11:1 低于 4.5:1，未改全局主题（方案见 `references/integration-notes.md` K-03）。
+- `accent #C4552D` 作文字色为 4.11:1，已通过新增 `accentInk` 解决；`accent` 本身未改，画风不变。
 
 ## [0.3.0] - 2026-11-29
 

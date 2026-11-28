@@ -161,7 +161,7 @@ pnpm exec remotion still src/index.tsx Preview out/grid.png --frame=150
 
 - **真实成片案例（`observed`）待用户提供素材后补充**：现有 12 个案例全部是 `derived`，不得改标。
 - **规则确认**：76 条编号中 `user-confirmed` 为 0，8 条提案在 `feedback/pending-rules.json` 等用户逐条确认。
-- **主题强调色对比度**：`accent #C4552D` 在 `#F7F5F0` 上为 4.11:1，低于 4.5:1（`CL-02`）。修正方案见 `references/integration-notes.md` §6 K-03，未改 `theme.ts`。
+- **主题强调色对比度（已关闭）**：`accent` 4.11:1 不用于文字，浅底文字改用 `accentInk #A8481F`（5.34:1）；`accent` 原值保留给色块与图形。
 - **工作台接入**：`registry.json` 新增顶层字段（`solves`/`knowledge`/`stage`/`paramRanges`/`renderCost` 等），严格 schema 校验需放开。
 - **Git**：整合在 `integrate/v0.4.0` 分支，**未推送**；推送需用户明确确认。
 

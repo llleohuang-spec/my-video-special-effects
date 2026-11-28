@@ -126,7 +126,7 @@ export const OrbitSystem: React.FC<OrbitSystemProps> = ({ frame }) => {
               x={lx}
               y={ly}
               textAnchor={anchor}
-              fill={active ? theme.palette.accent : theme.palette.ink}
+              fill={active ? theme.palette.accentInk : theme.palette.ink}
               fontFamily={theme.fonts.sans}
               fontSize={22}
               fontWeight={active ? 700 : 500}

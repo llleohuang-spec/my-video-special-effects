@@ -9,6 +9,8 @@ export const theme = {
     muted: "#8C857B",
     line: "#D9D3C8",
     accent: "#C4552D",
+    /** 浅底上的文字专用（5.34:1）；accent 只用于色块/描边/图形 */
+    accentInk: "#A8481F",
     accentSoft: "#E8B39C",
     secondary: "#2F5D62",
     highlight: "#E9C46A",

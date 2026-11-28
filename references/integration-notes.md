@@ -58,7 +58,7 @@ POST /api/motion/feedback                            # 新增：提交 pending �
 |---|---|---|---|---|
 | K-01 | `components/Gear.tsx:40,41,51`、`components/Particles.tsx:38` | 默认参数里硬编码了 `#D9D3C8`、`#23211E`、`#FFFFFF`，与 `theme.palette.line/ink/surface` 取值相同 | 违反 `CL-01`；若将来改主题色，这几处不会跟随 | 改为 `theme.palette.*` 引用（视觉输出完全一致，属安全改动） |
 | K-03 | `theme.ts` `accent: #C4552D` | 强调色在浅底 `#F7F5F0` 上对比度 **4.11:1**，低于 WCAG AA 的 4.5:1 | 用 accent 做正文色时不合格（做色块底、描边、图形不受影响） | 正文用 `ink`，accent 只做图形与色块；需要橙色文字时改用更深一档 |
-| K-03 修正方案 | `theme.ts` | 正文用 accent 时对比度 4.11:1 不足 | 建议新增 `accentInk: "#A8481F"`（5.34:1）专用于文字，`accent` 保持原值用于色块/描边/图形，**不改现有画风**；`muted #8C857B` 为 3.35:1，只可用于 ≥24px 的次要标签 | 待用户确认后改 `theme.ts` 一处，不影响已渲染组件 |
+| K-03 | `theme.ts` palette | accent 作文字色 4.11:1 低于 4.5:1 | **已修复（0.4.0）**：新增 `accentInk #A8481F`（5.34:1）专用于浅底文字，`accent` 仅用于色块/描边/图形动效，画风未变；`muted #8C857B` 3.35:1 仅限 ≥24px | 已回归：tsc 0 error、1362 项校验 0 失败、网格与组合镜头复渲正常 |
 | K-02 | `components/Formula.tsx:38` | 使用 `dangerouslySetInnerHTML` 注入 KaTeX `renderToString` 结果 | 当前 `latex` 由开发者提供，风险低；若 `latex` 来自不可信输入，存在 XSS 面 | 保持现状，但在调用侧限制 `latex` 来源；或在 `trust:false` 下使用 KaTeX 默认转义 |
 
 两项均为**只读检查发现**，本次未改动组件源码。需要修复时单独提一次变更（K-01 是零风险替换，K-02 需评估 KaTeX 输出）。
