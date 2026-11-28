@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "AI Motion Studio 个人动效库",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "updatedAt": "2026-11-29",
   "repository": "https://github.com/llleohuang-spec/my-video-special-effects",
   "licensePolicy": "只收录本项目原创或许可证明确的资源；来源不明的一律不入库。",
@@ -2731,15 +2731,20 @@
       "scope": "配乐、卡点、音效",
       "level": "强制",
       "status": "active",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "codes": [
         "AS-01",
         "AS-02",
         "AS-03",
         "AS-04",
-        "AS-05"
+        "AS-05",
+        "AS-06",
+        "AS-07",
+        "AS-08",
+        "AS-09",
+        "AS-10"
       ],
-      "count": 5,
+      "count": 10,
       "tiers": {
         "auto": 3
       }
@@ -3047,7 +3052,8 @@
         "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
         "testedAt": "2026-11-29"
       },
-      "case": "G-01"
+      "case": "G-01",
+      "scope": "specific"
     },
     {
       "id": "combo-orbit-season",
@@ -3071,7 +3077,8 @@
         "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
         "testedAt": "2026-11-29"
       },
-      "case": "G-02"
+      "case": "G-02",
+      "scope": "specific"
     },
     {
       "id": "combo-logistics-route",
@@ -3093,7 +3100,8 @@
         "poster": "previews/combinations/ComboLogisticsRoute.png",
         "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
         "testedAt": "2026-11-29"
-      }
+      },
+      "scope": "general"
     },
     {
       "id": "combo-mechanism-explain",
@@ -3115,19 +3123,21 @@
         "poster": "previews/combinations/ComboMechanismExplain.png",
         "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
         "testedAt": "2026-11-29"
-      }
+      },
+      "scope": "general"
     }
   ],
   "feedback": {
     "approved": "feedback/approved-rules.json",
     "pending": "feedback/pending-rules.json",
     "policy": "approved 只表示「已写入规范库」，不表示用户逐条确认；sourceType 区分来源",
-    "approvedCount": 59,
+    "approvedCount": 64,
     "mergedCount": 4,
     "pendingCount": 8,
     "userConfirmedCount": 0,
     "checks": "tests/checks/run-checks.mjs",
-    "rulesTotal": 76
+    "rulesTotal": 81,
+    "note": "AS-06~AS-10 于 2026-11-29 写入正文，用户明确要求暂留 ai-proposal 状态；AS-07 已按用户口径改为默认目标、可调。"
   },
   "tests": {
     "date": "2026-11-29",
@@ -3135,13 +3145,13 @@
     "still": "remotion still src/index.tsx Preview out/grid.png --frame=150 成功，19 个单元格全部渲染",
     "determinism": "同帧两次渲染 sha256 一致（66ef532d660286f418f4b169a68a045694260fa87b01bb92ae5eee55c9ecf857）",
     "previews": 29,
-    "validate": "node tests/validate-library.mjs 通过：859 项检查，0 失败，2 个 pending 警告（组合未渲染验证）",
+    "validate": "node tests/validate-library.mjs 通过：1429 项检查，0 失败，0 警告（含 0.5.0 音频段与交接文档存在性）",
     "rules": {
       "state": "passed",
-      "count": 59,
-      "canonical": 55,
+      "count": 81,
+      "canonical": 77,
       "merged": 4,
-      "note": "73 条原有 + 3 条新增；4 条标记为别名并入"
+      "note": "81 条编号（原 76 + AS-06~AS-10）；4 条为别名"
     },
     "combinations": {
       "state": "passed",
@@ -3166,6 +3176,60 @@
       "negative": "tests/checks/fixtures/bad-storyboard.json",
       "state": "passed",
       "note": "sample 0 FAIL 通过；negative 用例 20 项 FAIL 全部命中"
+    },
+    "audio": {
+      "state": "ready",
+      "checks": "tests/checks/validate-audio.mjs",
+      "assets": 0,
+      "links": 29,
+      "combinations": 4,
+      "note": "工具链已用 120 BPM 点击轨与 440 Hz 正弦验证：BPM 误差 ≤1、无节奏素材返回 null、响度/峰值可解析"
+    },
+    "audioValidate": "node tests/checks/validate-audio.mjs 通过：292 项检查，0 失败，5 条真实警告（音频库为空、4 个音画组合尚无实测音频）",
+    "audioAnalyzer": "tests/audio/analyze.mjs 用合成素材验证：120 BPM 点击轨 → BPM 119.2（误差 0.7%）；440 Hz 正弦 → bpm=null（rhythmProminence 0.001）",
+    "previewTotal": 33
+  },
+  "audio": {
+    "index": "audio/index.json",
+    "schema": "audio/schema.json",
+    "links": "audio/links.json",
+    "combinations": "audio/combinations.json",
+    "count": 0,
+    "categories": [
+      "transition",
+      "mechanical",
+      "impact",
+      "tech",
+      "particle",
+      "ui-prompt",
+      "ambience",
+      "music",
+      "sync-design"
+    ],
+    "status": "empty",
+    "statusNote": "索引、Schema 与分析工具已就绪，尚未收到可入库音频；assets=[] 是真实状态",
+    "standard": "AS-06 ~ AS-10（入库、响度、循环、许可证、音画偏移）",
+    "tooling": {
+      "analyze": "tests/audio/analyze.mjs",
+      "ingest": "tests/audio/ingest.mjs",
+      "validate": "tests/checks/validate-audio.mjs"
+    },
+    "loudnessAdjustable": true
+  },
+  "combinationScope": {
+    "policy": "组合分两层：general 优先（可跨主题复用的表达方法），specific 是特定学科/题材的专项方案。",
+    "general": [
+      "combo-logistics-route",
+      "combo-mechanism-explain"
+    ],
+    "specific": [
+      "combo-gear-ratio",
+      "combo-orbit-season"
+    ],
+    "counts": {
+      "general": 2,
+      "specific": 2,
+      "total": 4
     }
   }
 }

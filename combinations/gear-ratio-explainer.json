@@ -1,6 +1,8 @@
 {
   "id": "combo-gear-ratio",
   "name": "两级齿轮传动比讲解",
+  "scope": "specific",
+  "scopeNote": "机械原理专项：齿轮传动比讲解",
   "file": "combinations/gear-ratio-explainer.json",
   "case": "cases/good/gear-ratio-explainer.md",
   "purpose": "解释传动比 i = z₂/z₁ 的来源",

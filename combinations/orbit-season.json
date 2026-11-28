@@ -1,6 +1,8 @@
 {
   "id": "combo-orbit-season",
   "name": "公转与四季",
+  "scope": "specific",
+  "scopeNote": "天文科学专项：公转与四季",
   "file": "combinations/orbit-season.json",
   "case": "cases/good/orbit-season-explainer.md",
   "purpose": "说明四季由地轴倾角与公转位置共同决定",

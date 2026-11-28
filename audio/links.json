@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "version": "0.5.0",
+  "updatedAt": "2026-11-29",
+  "summary": "动效 ↔ 音频推荐关系。category 指向 audio/index.json 的分类；offsetFrames 为相对画面事件的建议偏移（负=提前）。audioId 全部为 null，因为尚未收到可用音频。",
+  "conventions": {
+    "offset": "以画面事件关键帧为 0，负值表示声音提前",
+    "gain": "未填 gainDb 时取该分类 defaultGainDb",
+    "priority": "同一镜头只允许一个主动效发声；第二个及以后默认 -6 dB 或静音",
+    "silence": "silence:true 表示**默认不加声音**（结论，不是缺省遗漏）；允许按实际动画内容选择性添加短音效，但不要把它写成常规推荐。"
+  },
+  "items": [
+    {
+      "effectId": "animated-text",
+      "effectName": "逐字标题",
+      "recommend": [
+        {
+          "category": "ui-prompt",
+          "offsetMs": -66.6,
+          "offsetFrames": -2,
+          "gainDb": null,
+          "why": "字符逐个出现时用极轻的点击声，每 3–5 字一次即可；不要每字都响"
+        }
+      ],
+      "silence": false,
+      "why": "字符逐个出现时用极轻的点击声，每 3–5 字一次即可；不要每字都响",
+      "conditions": "信息型标题优先静音，只有需要节奏感时才加",
+      "avoid": []
+    },
+    {
+      "effectId": "formula",
+      "effectName": "公式",
+      "recommend": [
+        {
+          "category": "ui-prompt",
+          "offsetMs": -66.6,
+          "offsetFrames": -2,
+          "gainDb": null,
+          "why": "公式显影可配极轻的笔触/翻页声，强调推导完成"
+        }
+      ],
+      "silence": false,
+      "why": "公式显影可配极轻的笔触/翻页声，强调推导完成",
+      "conditions": "推导过程优先静音，避免干扰阅读",
+      "avoid": []
+    },
+    {
+      "effectId": "callout",
+      "effectName": "引线标注",
+      "recommend": [
+        {
+          "category": "ui-prompt",
+          "offsetMs": -33.3,
+          "offsetFrames": -1,
+          "gainDb": null,
+          "why": "引线端点落定时给一个短提示音，帮助观众视线跟到标注点"
+        }
+      ],
+      "silence": false,
+      "why": "引线端点落定时给一个短提示音，帮助观众视线跟到标注点",
+      "conditions": "同一镜头内标注超过 3 处时只在第一处发声",
+      "avoid": []
+    },
+    {
+      "effectId": "arrow",
+      "effectName": "方向箭头",
+      "recommend": [
+        {
+          "category": "tech",
+          "offsetMs": -66.6,
+          "offsetFrames": -2,
+          "gainDb": null,
+          "why": "箭头生长配高频短 whoosh，强化方向与流向"
+        }
+      ],
+      "silence": false,
+      "why": "箭头生长配高频短 whoosh，强化方向与流向",
+      "conditions": "同一画面多箭头时只用一次声音",
+      "avoid": []
+    },
+    {
+      "effectId": "leader",
+      "effectName": "跟随引线",
+      "recommend": [
+        {
+          "category": "ui-prompt",
+          "offsetMs": -33.3,
+          "offsetFrames": -1,
+          "gainDb": null,
+          "why": "跟随型引线在落定帧发声，运动过程中不发声"
+        }
+      ],
+      "silence": false,
+      "why": "跟随型引线在落定帧发声，运动过程中不发声",
+      "conditions": "连续跟随时用一次，不要每帧触发",
+      "avoid": []
+    },
+    {
+      "effectId": "draw-path",
+      "effectName": "路径绘制",
+      "recommend": [
+        {
+          "category": "tech",
+          "offsetMs": -133.2,
+          "offsetFrames": -4,
+          "gainDb": null,
+          "why": "路径逐段绘制配连续的高频纹理，长度与绘制时长对齐"
+        }
+      ],
+      "silence": false,
+      "why": "路径逐段绘制配连续的高频纹理，长度与绘制时长对齐",
+      "conditions": "路线很长时把声音切成 2–3 段，避免糊成噪音",
+      "avoid": []
+    },
+    {
+      "effectId": "camera",
+      "effectName": "镜头运动",
+      "recommend": [
+        {
+          "category": "transition",
+          "offsetMs": -266.4,
+          "offsetFrames": -8,
+          "gainDb": null,
+          "why": "推入/拉出配低频抬升，让镜头运动有重量"
+        }
+      ],
+      "silence": false,
+      "why": "推入/拉出配低频抬升，让镜头运动有重量",
+      "conditions": "小幅平移不加声音",
+      "avoid": []
+    },
+    {
+      "effectId": "lens-zoom",
+      "effectName": "局部放大镜",
+      "recommend": [
+        {
+          "category": "tech",
+          "offsetMs": -99.89999999999999,
+          "offsetFrames": -3,
+          "gainDb": null,
+          "why": "放大镜落位给一个上滑音，强调'看清细节'"
+        }
+      ],
+      "silence": false,
+      "why": "放大镜落位给一个上滑音，强调'看清细节'",
+      "conditions": "连续放大时不要叠加多次",
+      "avoid": []
+    },
+    {
+      "effectId": "morph-shape",
+      "effectName": "图形变形",
+      "recommend": [
+        {
+          "category": "transition",
+          "offsetMs": -99.89999999999999,
+          "offsetFrames": -3,
+          "gainDb": null,
+          "why": "形变过程配形变类音效（拉伸/液化），长度匹配变形帧数"
+        }
+      ],
+      "silence": false,
+      "why": "形变过程配形变类音效（拉伸/液化），长度匹配变形帧数",
+      "conditions": "形变后立刻切镜时不要与转场音效叠加",
+      "avoid": []
+    },
+    {
+      "effectId": "particles",
+      "effectName": "确定性粒子",
+      "recommend": [
+        {
+          "category": "particle",
+          "offsetMs": -199.79999999999998,
+          "offsetFrames": -6,
+          "gainDb": null,
+          "why": "聚合用反向吸音，扩散用正向气流；峰值对齐粒子最密集帧"
+        }
+      ],
+      "silence": false,
+      "why": "聚合用反向吸音，扩散用正向气流；峰值对齐粒子最密集帧",
+      "conditions": "粒子作为背景纹理时降低 6 dB 或静音",
+      "avoid": []
+    },
+    {
+      "effectId": "counter",
+      "effectName": "数字滚动",
+      "recommend": [
+        {
+          "category": "tech",
+          "offsetMs": -66.6,
+          "offsetFrames": -2,
+          "gainDb": null,
+          "why": "数字滚动配密集滴答，结束帧给一个落定重音"
+        }
+      ],
+      "silence": false,
+      "why": "数字滚动配密集滴答，结束帧给一个落定重音",
+      "conditions": "数字变化快于每帧时改用单次滑音",
+      "avoid": []
+    },
+    {
+      "effectId": "line-chart",
+      "effectName": "折线图",
+      "recommend": [
+        {
+          "category": "tech",
+          "offsetMs": -99.89999999999999,
+          "offsetFrames": -3,
+          "gainDb": null,
+          "why": "折线逐段绘制配轻纹理，数据点落位给短点击"
+        }
+      ],
+      "silence": false,
+      "why": "折线逐段绘制配轻纹理，数据点落位给短点击",
+      "conditions": "数据点超过 8 个时只在关键点发声",
+      "avoid": []
+    },
+    {
+      "effectId": "metric-bar",
+      "effectName": "读数条",
+      "recommend": [
+        {
+          "category": "tech",
+          "offsetMs": -99.89999999999999,
+          "offsetFrames": -3,
+          "gainDb": null,
+          "why": "读数条增长配持续上滑音，到顶时收尾"
+        }
+      ],
+      "silence": false,
+      "why": "读数条增长配持续上滑音，到顶时收尾",
+      "conditions": "同时出现多条读数条时只给主条发声",
+      "avoid": []
+    },
+    {
+      "effectId": "wipe",
+      "effectName": "擦拭转场",
+      "recommend": [
+        {
+          "category": "transition",
+          "offsetMs": -133.2,
+          "offsetFrames": -4,
+          "gainDb": null,
+          "why": "擦拭转场配扫过音效，声音走向与擦拭方向一致"
+        }
+      ],
+      "silence": false,
+      "why": "擦拭转场配扫过音效，声音走向与擦拭方向一致",
+      "conditions": "擦拭作为次要动作、已有主动效声音时省略",
+      "avoid": []
+    },
+    {
+      "effectId": "safe-area",
+      "effectName": "安全区",
+      "recommend": [],
+      "silence": true,
+      "why": "开发期辅助元素，交付前关闭，任何情况下不发声",
+      "conditions": "",
+      "silenceNote": "默认静音；如实际动画需要（例如聚光落定、面板切换强调），可临时从 impact/ui-prompt 分类选一条短音效，用完即走，不改本结论。",
+      "allowOptional": true
+    },
+    {
+      "effectId": "gear",
+      "effectName": "二维齿轮",
+      "recommend": [
+        {
+          "category": "mechanical",
+          "offsetMs": -199.79999999999998,
+          "offsetFrames": -6,
+          "gainDb": null,
+          "why": "齿轮用持续机械摩擦声，转速与 rotation 变化率成正比；啮合点给轻微咔哒"
+        }
+      ],
+      "silence": false,
+      "why": "齿轮用持续机械摩擦声，转速与 rotation 变化率成正比；啮合点给轻微咔哒",
+      "conditions": "讲解需要听清人声时压到 -18 dB 或静音",
+      "avoid": [
+        {
+          "category": "transition",
+          "why": "讲解需要连续思考时，转场音效会打断语义"
+        }
+      ]
+    },
+    {
+      "effectId": "orbit-system",
+      "effectName": "公转系统",
+      "recommend": [
+        {
+          "category": "ambience",
+          "offsetMs": -466.19999999999993,
+          "offsetFrames": -14,
+          "gainDb": null,
+          "why": "公转镜头配低频空间垫音，强调尺度与时间跨度"
+        }
+      ],
+      "silence": false,
+      "why": "公转镜头配低频空间垫音，强调尺度与时间跨度",
+      "conditions": "四季讲解需要留白时省略",
+      "avoid": []
+    },
+    {
+      "effectId": "earth-globe",
+      "effectName": "倾斜地球",
+      "recommend": [
+        {
+          "category": "ambience",
+          "offsetMs": -466.19999999999993,
+          "offsetFrames": -14,
+          "gainDb": null,
+          "why": "地球特写配稀疏环境音，避免与旁白抢频段"
+        }
+      ],
+      "silence": false,
+      "why": "地球特写配稀疏环境音，避免与旁白抢频段",
+      "conditions": "画面已有大量文字时省略",
+      "avoid": []
+    },
+    {
+      "effectId": "beam-inset",
+      "effectName": "光束面板",
+      "recommend": [],
+      "silence": true,
+      "why": "信息面板以阅读为主，默认静音",
+      "conditions": "",
+      "silenceNote": "默认静音；如实际动画需要（例如聚光落定、面板切换强调），可临时从 impact/ui-prompt 分类选一条短音效，用完即走，不改本结论。",
+      "allowOptional": true
+    },
+    {
+      "effectId": "scene-cut",
+      "effectName": "镜头转场",
+      "recommend": [
+        {
+          "category": "transition",
+          "offsetMs": -199.79999999999998,
+          "offsetFrames": -6,
+          "gainDb": null,
+          "why": "切点配 whoosh，峰值落在推入最快的那一帧（通常切点后 2–4 帧）"
+        }
+      ],
+      "silence": false,
+      "why": "切点配 whoosh，峰值落在推入最快的那一帧（通常切点后 2–4 帧）",
+      "conditions": "连续快切时每 2–3 个切点响一次，避免机械重复",
+      "avoid": [
+        {
+          "category": "transition",
+          "why": "讲解需要连续思考时，转场音效会打断语义"
+        }
+      ]
+    },
+    {
+      "effectId": "spring-text",
+      "effectName": "弹簧逐字",
+      "recommend": [
+        {
+          "category": "impact",
+          "offsetMs": -199.79999999999998,
+          "offsetFrames": -6,
+          "gainDb": null,
+          "why": "字符落定配极轻碰击，弹簧回弹可以补一个更轻的二次音"
+        }
+      ],
+      "silence": false,
+      "why": "字符落定配极轻碰击，弹簧回弹可以补一个更轻的二次音",
+      "conditions": "字号大、数量多时只给首字和末字发声",
+      "avoid": []
+    },
+    {
+      "effectId": "ring-text",
+      "effectName": "环形文字",
+      "recommend": [
+        {
+          "category": "tech",
+          "offsetMs": -166.5,
+          "offsetFrames": -5,
+          "gainDb": null,
+          "why": "环形旋转配旋转纹理音，速度与角速度相关"
+        }
+      ],
+      "silence": false,
+      "why": "环形旋转配旋转纹理音，速度与角速度相关",
+      "conditions": "慢速装饰性旋转省略声音",
+      "avoid": []
+    },
+    {
+      "effectId": "split-echo",
+      "effectName": "错位重影",
+      "recommend": [
+        {
+          "category": "tech",
+          "offsetMs": -133.2,
+          "offsetFrames": -4,
+          "gainDb": null,
+          "why": "分离瞬间给撕裂音，重影归位时收尾"
+        }
+      ],
+      "silence": false,
+      "why": "分离瞬间给撕裂音，重影归位时收尾",
+      "conditions": "重影幅度小于 20px 时不发声",
+      "avoid": []
+    },
+    {
+      "effectId": "boxed-keyword",
+      "effectName": "色块关键词",
+      "recommend": [
+        {
+          "category": "impact",
+          "offsetMs": -133.2,
+          "offsetFrames": -4,
+          "gainDb": null,
+          "why": "色块推入落位配盖章感重音，是全集里最该有声音的动作之一"
+        }
+      ],
+      "silence": false,
+      "why": "色块推入落位配盖章感重音，是全集里最该有声音的动作之一",
+      "conditions": "同一镜头两个关键词时第二个降低 3 dB",
+      "avoid": [
+        {
+          "category": "transition",
+          "why": "讲解需要连续思考时，转场音效会打断语义"
+        }
+      ]
+    },
+    {
+      "effectId": "spotlight",
+      "effectName": "聚光焦点",
+      "recommend": [
+        {
+          "category": "impact",
+          "offsetMs": -166.5,
+          "offsetFrames": -5,
+          "gainDb": null,
+          "why": "聚光落定配低频击中，配合压暗制造注意力收束"
+        }
+      ],
+      "silence": false,
+      "why": "聚光落定配低频击中，配合压暗制造注意力收束",
+      "conditions": "连续聚光切换时只保留第一次",
+      "avoid": []
+    },
+    {
+      "effectId": "light-sweep",
+      "effectName": "材质扫光",
+      "recommend": [
+        {
+          "category": "transition",
+          "offsetMs": -166.5,
+          "offsetFrames": -5,
+          "gainDb": null,
+          "why": "扫光配高频滑过音，方向与光带角度一致"
+        }
+      ],
+      "silence": false,
+      "why": "扫光配高频滑过音，方向与光带角度一致",
+      "conditions": "扫光作为背景质感时不发声",
+      "avoid": []
+    },
+    {
+      "effectId": "map-route",
+      "effectName": "地图路线",
+      "recommend": [
+        {
+          "category": "ui-prompt",
+          "offsetMs": -99.89999999999999,
+          "offsetFrames": -3,
+          "gainDb": null,
+          "why": "途经点逐个出现配短提示音，终点用更重的落定音"
+        }
+      ],
+      "silence": false,
+      "why": "途经点逐个出现配短提示音，终点用更重的落定音",
+      "conditions": "途经点超过 5 个时只在起点、中点、终点发声",
+      "avoid": []
+    },
+    {
+      "effectId": "audio-bars",
+      "effectName": "频谱柱",
+      "recommend": [
+        {
+          "category": "music",
+          "offsetMs": -266.4,
+          "offsetFrames": -8,
+          "gainDb": null,
+          "why": "频谱柱本身是音乐可视化，直接跟随 BGM 节拍，不再叠音效"
+        }
+      ],
+      "silence": false,
+      "why": "频谱柱本身是音乐可视化，直接跟随 BGM 节拍，不再叠音效",
+      "conditions": "没有真实音频时静音，不要用假节拍",
+      "avoid": []
+    },
+    {
+      "effectId": "linkage",
+      "effectName": "四杆机构",
+      "recommend": [
+        {
+          "category": "mechanical",
+          "offsetMs": -233.09999999999997,
+          "offsetFrames": -7,
+          "gainDb": null,
+          "why": "连杆运动配周期性机械声，周期与曲柄角速度一致；死点位置给轻微顿挫"
+        }
+      ],
+      "silence": false,
+      "why": "连杆运动配周期性机械声，周期与曲柄角速度一致；死点位置给轻微顿挫",
+      "conditions": "讲解关节受力时降低到 -20 dB 保留人声",
+      "avoid": []
+    }
+  ],
+  "counts": {
+    "effects": 29,
+    "withAudioRecommendation": 27,
+    "silenceByDefault": 2
+  }
+}

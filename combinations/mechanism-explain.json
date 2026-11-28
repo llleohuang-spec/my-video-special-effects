@@ -1,6 +1,8 @@
 {
   "id": "combo-mechanism-explain",
   "name": "四杆机构原理镜头",
+  "scope": "general",
+  "scopeNote": "通用方法：整体 → 逐个标注 → 剖视 → 回到整体，可迁移到任何结构讲解",
   "summary": "先给出四杆机构的整体运动，再用引线标注曲柄与摇杆，最后用色块给出结论。",
   "durationInFrames": 450,
   "fps": 30,

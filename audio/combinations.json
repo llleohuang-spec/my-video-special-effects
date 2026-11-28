@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "version": "0.5.0",
+  "updatedAt": "2026-11-29",
+  "summary": "音画组合蓝图：组件 + 音频 + 偏移 + 混音参数。auditStatus=spec 表示只有设计规范，没有实测音频；收到音频后按同一结构补 audioId 与实测值。",
+  "items": [
+    {
+      "id": "avc-scenecut-whoosh",
+      "name": "切点 whoosh 音画组合",
+      "components": [
+        "scene-cut"
+      ],
+      "audio": {
+        "audioId": null,
+        "category": "transition",
+        "durationHintMs": [
+          250,
+          500
+        ],
+        "offsetFrames": 2
+      },
+      "keyAction": "推入最快的一帧（切点后第 2 帧）",
+      "mix": {
+        "gainDb": -6,
+        "duckingUnderVoiceDb": -12,
+        "reverb": "短尾 0.6s",
+        "fadeOutMs": 80
+      },
+      "useFor": [
+        "连续切镜",
+        "章节切换",
+        "同一场景内视角跳转"
+      ],
+      "notFor": [
+        "慢速溶解",
+        "需要安静的知识陈述段"
+      ],
+      "rules": [
+        "AS-01",
+        "AS-02",
+        "AS-06"
+      ],
+      "auditStatus": "spec",
+      "scope": "general",
+      "scopeNote": "任何切镜都能用"
+    },
+    {
+      "id": "avc-gear-loop",
+      "name": "齿轮运转声画组合",
+      "components": [
+        "gear"
+      ],
+      "audio": {
+        "audioId": null,
+        "category": "mechanical",
+        "durationHintMs": [
+          1000,
+          4000
+        ],
+        "offsetFrames": 0
+      },
+      "keyAction": "啮合点（两轮节圆切点）每经过一次给一个咔哒；周期 = 360° / (转速比 × 帧率)",
+      "mix": {
+        "gainDb": -8,
+        "duckingUnderVoiceDb": -16,
+        "loopable": true,
+        "fadeInMs": 120,
+        "fadeOutMs": 200
+      },
+      "useFor": [
+        "传动比讲解",
+        "机械原理开场",
+        "产品内部结构"
+      ],
+      "notFor": [
+        "高速旋转（>2 圈/秒）会产生噪声墙",
+        "人声密集段"
+      ],
+      "rules": [
+        "AS-01",
+        "AS-06",
+        "MO-05"
+      ],
+      "auditStatus": "spec",
+      "scope": "specific",
+      "scopeNote": "机械原理"
+    },
+    {
+      "id": "avc-boxed-keyword-stamp",
+      "name": "色块关键词盖章声画组合",
+      "components": [
+        "boxed-keyword"
+      ],
+      "audio": {
+        "audioId": null,
+        "category": "impact",
+        "durationHintMs": [
+          80,
+          200
+        ],
+        "offsetFrames": 0
+      },
+      "keyAction": "色块完全落位的那一帧",
+      "mix": {
+        "gainDb": -4,
+        "duckingUnderVoiceDb": -10,
+        "fadeOutMs": 40
+      },
+      "useFor": [
+        "结论强调",
+        "知识点标题",
+        "数据结论"
+      ],
+      "notFor": [
+        "同一镜头第二个关键词（降至 -7 dB 或省略）",
+        "需要克制的学术场景"
+      ],
+      "rules": [
+        "AS-01",
+        "AS-04"
+      ],
+      "auditStatus": "spec",
+      "scope": "general",
+      "scopeNote": "结论强调通用"
+    },
+    {
+      "id": "avc-bgm-beat-grid",
+      "name": "BGM 卡点网格组合",
+      "components": [
+        "audio-bars",
+        "animated-text",
+        "morph-shape"
+      ],
+      "audio": {
+        "audioId": null,
+        "category": "music",
+        "durationHintMs": [
+          15000,
+          120000
+        ],
+        "offsetFrames": 0
+      },
+      "keyAction": "重拍落点（analysis.beats 的每 4 拍）对齐关键动作；文字入场只用弱拍",
+      "mix": {
+        "gainDb": -14,
+        "duckingUnderVoiceDb": -26,
+        "sidechainAttackMs": 20,
+        "sidechainReleaseMs": 250
+      },
+      "useFor": [
+        "片头",
+        "转场蒙太奇",
+        "无旁白的节奏段落"
+      ],
+      "notFor": [
+        "有旁白讲解的段落（BGM 需压到 -26 LUFS 以下）",
+        "需要精确阅读公式的镜头"
+      ],
+      "rules": [
+        "AS-02",
+        "AS-03",
+        "AS-05"
+      ],
+      "auditStatus": "spec",
+      "scope": "general",
+      "scopeNote": "片头与蒙太奇通用"
+    }
+  ],
+  "counts": {
+    "total": 4,
+    "spec": 4,
+    "verified": 0,
+    "general": 3,
+    "specific": 1
+  },
+  "layerPolicy": "组合分两层：general（可跨主题复用的表达方法，优先积累）与 specific（特定学科/题材的专项方案）。新增组合先判断能否抽象成 general，抽象不了再标 specific。"
+}

@@ -161,6 +161,54 @@ if (pending) {
   warn((pending.rules ?? []).length === reg.feedback?.pendingCount, `pendingCount(${reg.feedback?.pendingCount}) 与实际(${(pending.rules ?? []).length}) 不一致`);
 }
 
+const realEffectsCount = (reg.effects ?? []).length;
+
+// ---------- 组合分层（通用 / 专项） ----------
+for (const [i, cb] of (reg.combinations ?? []).entries()) {
+  ok(["general", "specific"].includes(cb.scope), `combinations[${i}](${cb.id}) scope 必须是 general|specific`);
+}
+if (reg.combinationScope) {
+  const gc = (reg.combinations ?? []).filter((c) => c.scope === "general").length;
+  const sc = (reg.combinations ?? []).filter((c) => c.scope === "specific").length;
+  ok(reg.combinationScope.counts?.general === gc, `combinationScope.counts.general(${reg.combinationScope.counts?.general}) 与实际(${gc}) 不一致`);
+  ok(reg.combinationScope.counts?.specific === sc, `combinationScope.counts.specific(${reg.combinationScope.counts?.specific}) 与实际(${sc}) 不一致`);
+  for (const id of reg.combinationScope.general ?? []) ok((reg.combinations ?? []).some((c) => c.id === id && c.scope === "general"), `combinationScope.general 列出的 ${id} 不是 general`);
+  for (const id of reg.combinationScope.specific ?? []) ok((reg.combinations ?? []).some((c) => c.id === id && c.scope === "specific"), `combinationScope.specific 列出的 ${id} 不是 specific`);
+}
+
+// ---------- audio / 交接文档 ----------
+ok(!!reg.audio, "registry.json 缺少 audio 段（0.5.0 起）");
+if (reg.audio) {
+  const audioIndex = readJson(reg.audio.index ?? "audio/index.json");
+  const audioLinks = readJson(reg.audio.links ?? "audio/links.json");
+  const audioCombos = readJson(reg.audio.combinations ?? "audio/combinations.json");
+  ok(existsSync(join(ROOT, reg.audio.schema ?? "audio/schema.json")), "缺少 audio/schema.json");
+  ok(existsSync(join(ROOT, "audio/README.md")), "缺少 audio/README.md");
+  if (audioIndex) {
+    ok(audioIndex.schemaVersion === 1, "audio/index.json: schemaVersion 必须为 1");
+    ok((audioIndex.categories ?? []).length === 9, `音频分类应为 9 个，实际 ${(audioIndex.categories ?? []).length}`);
+    ok(reg.audio.count === (audioIndex.assets ?? []).length, `registry.audio.count(${reg.audio.count}) 与音频条数(${(audioIndex.assets ?? []).length}) 不一致`);
+    ok((audioIndex.assets ?? []).length === 0 || audioIndex.status !== "empty", "音频库状态与条数矛盾");
+    for (const a of audioIndex.assets ?? []) {
+      ok((audioIndex.categories ?? []).some((c) => c.id === a.category), `音频 ${a.id} 分类非法`);
+      ok(/^[a-f0-9]{64}$/.test(a.checksum?.value ?? ""), `音频 ${a.id} 缺少 sha256`);
+    }
+  }
+  if (audioLinks) {
+    ok((audioLinks.items ?? []).length === realEffectsCount, `links 应覆盖全部 ${realEffectsCount} 个动效，实际 ${(audioLinks.items ?? []).length}`);
+    const linkEffectIds = new Set((audioLinks.items ?? []).map((i) => i.effectId));
+    for (const e of reg.effects ?? []) ok(linkEffectIds.has(e.id), `动效 ${e.id} 缺少音频推荐结论`);
+  }
+  if (audioCombos) {
+    ok((audioCombos.items ?? []).length === (reg.audio.combinationsCount ?? (audioCombos.items ?? []).length), "音画组合数量与 registry 不一致");
+    for (const c of audioCombos.items ?? []) {
+      for (const r of c.rules ?? []) ok(ruleCodes.has(r), `音画组合 ${c.id} 引用不存在的规则 ${r}`);
+      for (const comp of c.components ?? []) ok((reg.effects ?? []).some((e) => e.id === comp), `音画组合 ${c.id} 引用不存在的组件 ${comp}`);
+    }
+  }
+}
+for (const f of ["HANDOVER.md", "PROGRESS.md"]) ok(existsSync(join(ROOT, f)), `缺少交接文档：${f}（跨 AI 迁移要求）`);
+
 // ---------- 计数一致性 ----------
 const realEffects = (reg.effects ?? []).length;
 ok(realEffects > 0, "动效数量为 0");
@@ -171,7 +219,7 @@ ok((reg.tests?.cases?.bad ?? 0) === (reg.cases ?? []).filter((c) => c.type === "
 // ---------- 输出 ----------
 console.log("=".repeat(60));
 console.log(`动效库校验：${ROOT}`);
-console.log(`动效 ${realEffects} · 规则 ${ruleCodeCount} 条（${(reg.rules ?? []).length} 文件）· 案例 ${(reg.cases ?? []).length} · 组合 ${(reg.combinations ?? []).length}`);
+console.log(`动效 ${realEffects} · 规则 ${ruleCodeCount} 条（${(reg.rules ?? []).length} 文件）· 案例 ${(reg.cases ?? []).length} · 组合 ${(reg.combinations ?? []).length} · 音频 ${reg.audio?.count ?? 0} 条`);
 console.log(`检查项 ${checks} 个，失败 ${errors.length}，警告 ${warnings.length}`);
 console.log("=".repeat(60));
 for (const w of warnings) console.log(`WARN  ${w}`);

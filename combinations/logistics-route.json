@@ -1,6 +1,8 @@
 {
   "id": "combo-logistics-route",
   "name": "物流路线讲解镜头",
+  "scope": "general",
+  "scopeNote": "通用方法：路径 + 途经点 + 终点标记，可迁移到流程、供应链、网络拓扑",
   "summary": "网格地图上绘制运输路线，到达节点时用读数条强调里程，最后用色块关键词收尾。",
   "durationInFrames": 360,
   "fps": 30,

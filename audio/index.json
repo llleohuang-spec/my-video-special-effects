@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "name": "AI Motion Studio 音频资源库",
+  "version": "0.5.0",
+  "updatedAt": "2026-11-29",
+  "status": "empty",
+  "statusNote": "索引与工具链已就绪，尚未收入任何真实音频文件；assets 为空是真实状态，不得用占位音频充数。",
+  "categories": [
+    {
+      "id": "transition",
+      "name": "转场音效",
+      "desc": "推、拉、擦除、形变、故障转场",
+      "typicalMs": [
+        150,
+        900
+      ],
+      "defaultGainDb": -6
+    },
+    {
+      "id": "mechanical",
+      "name": "机械音效",
+      "desc": "齿轮、连杆、伺服、液压、棘轮",
+      "typicalMs": [
+        200,
+        3000
+      ],
+      "defaultGainDb": -8
+    },
+    {
+      "id": "impact",
+      "name": "碰撞与接触",
+      "desc": "落点、撞击、摩擦、扣合",
+      "typicalMs": [
+        60,
+        600
+      ],
+      "defaultGainDb": -5
+    },
+    {
+      "id": "tech",
+      "name": "科技音效",
+      "desc": "扫描、数据流、能量充能、UI 电子音",
+      "typicalMs": [
+        100,
+        1500
+      ],
+      "defaultGainDb": -7
+    },
+    {
+      "id": "particle",
+      "name": "粒子与空间",
+      "desc": "聚合、扩散、气流、混响尾",
+      "typicalMs": [
+        300,
+        4000
+      ],
+      "defaultGainDb": -9
+    },
+    {
+      "id": "ui-prompt",
+      "name": "提示音",
+      "desc": "强调、正确、警告、翻页",
+      "typicalMs": [
+        40,
+        400
+      ],
+      "defaultGainDb": -8
+    },
+    {
+      "id": "ambience",
+      "name": "环境音",
+      "desc": "房间底噪、城市、自然、机房",
+      "typicalMs": [
+        3000,
+        60000
+      ],
+      "defaultGainDb": -18
+    },
+    {
+      "id": "music",
+      "name": "背景音乐",
+      "desc": "有 BPM 与段落结构，需保存节拍分析",
+      "typicalMs": [
+        15000,
+        300000
+      ],
+      "defaultGainDb": -14
+    },
+    {
+      "id": "sync-design",
+      "name": "音画组合资源",
+      "desc": "组件 + 音效 + 偏移 + 混音参数的成套方案",
+      "typicalMs": [
+        0,
+        0
+      ],
+      "defaultGainDb": 0
+    }
+  ],
+  "loudnessStandard": {
+    "integratedLufs": -16,
+    "truePeakDbtp": -1,
+    "sfxPeakDbfs": -6,
+    "mandatory": false,
+    "adjustable": true,
+    "adjustNote": "默认目标而非强制固定值；按视频类型、音乐风格与实际听感调整，前提是不削波、不盖住关键信息。偏离时在音频条目或成片元数据里写明理由。",
+    "voiceover": {
+      "status": "reserved",
+      "note": "当前不制作人声配音；引入旁白后再启用 voiceLufs -16 与 bgmUnderVoiceLufs -26（侧链 20/250）"
+    },
+    "voiceLufs": -16,
+    "bgmUnderVoiceLufs": -26,
+    "sidechain": {
+      "attackMs": 20,
+      "releaseMs": 250
+    },
+    "note": "参考 EBU R128 与流媒体常见口径；短音效以峰值控制为准，音乐以整体 LUFS 为准。"
+  },
+  "naming": {
+    "sfx": "sfx-<category>-<character>-<variant>，如 sfx-transition-whoosh-01",
+    "music": "bgm-<mood>-<bpm>-<variant>，如 bgm-tense-120-main",
+    "rule": "同一素材不同长度用 -short/-long 后缀；同素材不同调性用 -dark/-bright；不复用旧编号"
+  },
+  "assets": [],
+  "counts": {
+    "total": 0,
+    "byCategory": {},
+    "redistributable": 0,
+    "localOnly": 0
+  },
+  "pipeline": {
+    "ingest": "tests/audio/ingest.mjs <file> --category <id> --license <type> 生成条目草稿",
+    "analyze": "tests/audio/analyze.mjs <file> --json 输出格式、响度、峰值、BPM、拍点、段落",
+    "validate": "node tests/checks/validate-audio.mjs",
+    "hash": "sha256"
+  },
+  "notes": [
+    "assets 为空 = 尚未收到可用音频，不是遗漏。",
+    "受限音频（redistributable:false）只保留索引与使用说明，path 为 null，文件不进仓库。",
+    "背景音乐的 BPM/拍点/段落由 analyze.mjs 生成后写入 analysis 字段，不手填。"
+  ],
+  "categoriesNote": "9 个分类保持稳定，后续按实际素材在分类内扩展变体；新增分类需同步 registry.audio.categories 与校验脚本。"
+}

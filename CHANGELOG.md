@@ -4,6 +4,56 @@
 
 > 说明：0.3.0 之前的版本没有单独的 CHANGELOG 文件。下面的 0.2.x 条目是 2026-11-29 依据 `registry.json` 的 `version`/`updatedAt` 与文件时间戳**追溯补记**的，只记录当时可核实的状态，不补写未记录的过程。
 
+## [0.5.0] - 2026-11-29
+
+音频资源库、参考视频复刻规范、跨 AI 交接文档。
+
+### 新增
+
+- `audio/`：`index.json`（9 分类 + 响度标准 + 命名规则）、`schema.json`、`_template.json`、`README.md`
+- `audio/links.json`：29 个动效逐个给出音频推荐（27 条有推荐、2 条结论为静音 `safe-area` / `beam-inset`）
+- `audio/combinations.json`：4 个音画组合蓝图（切点 whoosh、齿轮运转、色块盖章、BGM 卡点），`auditStatus: spec`
+- `tests/audio/analyze.mjs`：容器/时长/采样率/声道/比特率/峰值/RMS/LUFS/真峰值/BPM/拍点/静音段/能量段落
+- `tests/audio/ingest.mjs`：dry-run 生成条目，`--write` 写索引（sha256 去重、编号冲突拦截、未知分类拒绝）
+- `tests/audio/make-fixture.mjs`：生成 120 BPM 点击轨与 440 Hz 正弦，用于验证分析工具
+- `tests/checks/validate-audio.mjs`：292 项静态校验
+- `references/video-replication.md`：参考视频动效复刻规范（抽帧、切分、分析维度、实现约束、SSIM 比对、诚实边界）
+- `references/audio-library.md`：音频库字段说明、分析算法与限制、响度标准、动效关联用法
+- `HANDOVER.md`：跨 AI 交接说明（职责、必读顺序、环境、命令、入库流程、质量门、Git 规范、禁止事项、跨工具兼容）
+- `PROGRESS.md`：版本、已完成、进行中、未完成、待测试、待确认、实测记录、下一步
+
+### 变更
+
+- `rules/audio-sync.md` 新增 **AS-06 ~ AS-10**：音频入库标准、响度与真峰值、循环与淡入淡出、许可证与可再分发、音画关联与偏移（规则编号 76 → **81**）
+- `registry.json` 升至 0.5.0：新增 `audio` 段（索引路径、9 分类、工具链）、`tests.audio`、规则计数更新
+- `tests/validate-library.mjs` 增加音频段、links 覆盖、音画组合引用、交接文档存在性校验
+- `AGENTS.md` 新增 §17 音频资源维护、§18 视频动效复刻、§19 跨 AI 交接、§20 工具矩阵
+- `SKILL.md` 新增「音频：什么时候加声音」「视频：复刻参考片段」「交接与进度」三节
+- `references/workbench-integration.md` 增加音频接入与复刻接入说明
+- `README.md` 同步 0.5.0 计数与音频/交接入口；修正组合 `tested.status` 描述（4 个均为 `passed`）
+
+### 测试
+
+- `node tests/validate-library.mjs` → 见提交说明（含音频段）
+- `node tests/checks/validate-audio.mjs` → **292 项检查 / 0 失败 / 5 条真实警告 / RESULT: PASS**
+- 音频分析工具用合成素材验证：120 BPM 点击轨 → BPM 119.2（误差 0.7%，±1 内）；440 Hz 正弦 → 判定「无节奏」（`rhythmProminence 0.001`）
+- 已知限制：BPM 由 onset 自相关估计，自由速度/弱鼓点置信度低；LUFS 对 < 1 秒音效不稳定，以峰值为准
+
+### 确认（2026-11-29 用户拍板）
+
+- 音频 9 个分类保留，后续按素材在分类内扩展变体
+- 响度 **-16 LUFS / ≤ -1 dBTP / 音效 -6 dBFS 改为「默认目标、可调」**，不作强制固定值（`AS-07` 等级由「强制」改为「默认目标（可调）」）
+- 旁白与「旁白下 BGM -26 LUFS」标为 `reserved`，当前不启用
+- `safe-area` / `beam-inset` 默认静音的结论保留，新增 `allowOptional` 允许按实际动画选择性加短音效
+- AS-06 ~ AS-10 保持 `ai-proposal` 状态（`feedback/approved-rules.json` 追加 5 条，`userConfirmed` 仍为 0）
+- 组合分层：`combinations/*.json` 与 `audio/combinations.json` 增加 `scope: general|specific`（组合 2 通用 + 2 专项；音画 3 通用 + 1 专项），`registry.combinationScope` 记录分层
+- 音频空库、复刻 0 个、视觉/人工审核 `pending` 如实保留，不生成虚假资源
+
+### 未完成
+
+- 音频库 `assets` 为空（无素材）、参考视频复刻 0 个（无素材）
+- 0.5.0 未推送 GitHub，等用户确认
+
 ## [0.4.0] - 2026-11-29
 
 ### 新增
@@ -35,6 +85,16 @@
 - `remotion render`：720 帧 / 1920×1080 / 30fps 成片实渲染，两次哈希一致（帧确定性）。
 - `tests/validate-library.mjs`：1346 项检查，0 失败。
 - `tests/checks/run-checks.mjs`：正例 0 FAIL；负例 20 项 FAIL 全部命中。
+
+### 确认（2026-11-29 用户拍板）
+
+- 音频 9 个分类保留，后续按素材在分类内扩展变体
+- 响度 **-16 LUFS / ≤ -1 dBTP / 音效 -6 dBFS 改为「默认目标、可调」**，不作强制固定值（`AS-07` 等级由「强制」改为「默认目标（可调）」）
+- 旁白与「旁白下 BGM -26 LUFS」标为 `reserved`，当前不启用
+- `safe-area` / `beam-inset` 默认静音的结论保留，新增 `allowOptional` 允许按实际动画选择性加短音效
+- AS-06 ~ AS-10 保持 `ai-proposal` 状态（`feedback/approved-rules.json` 追加 5 条，`userConfirmed` 仍为 0）
+- 组合分层：`combinations/*.json` 与 `audio/combinations.json` 增加 `scope: general|specific`（组合 2 通用 + 2 专项；音画 3 通用 + 1 专项），`registry.combinationScope` 记录分层
+- 音频空库、复刻 0 个、视觉/人工审核 `pending` 如实保留，不生成虚假资源
 
 ### 未完成
 

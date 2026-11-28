@@ -773,13 +773,84 @@
       "sourceType": "user-brief",
       "confirmedByUser": false,
       "confirmedAt": null
+    },
+    {
+      "code": "AS-06",
+      "title": "音频资源入库标准",
+      "file": "rules/audio-sync.md",
+      "level": "强制",
+      "status": "active",
+      "version": "1.0.0",
+      "approvedAt": "2026-11-29",
+      "source": "0.5.0 音频库维护（格式/采样率/时长/命名/去重）",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false,
+      "confirmedAt": null,
+      "note": "用户 2026-11-29 明确要求暂时保留 ai-proposal 状态，待结合真实视频效果再确认；AS-07 已按用户口径改为默认目标、可调。"
+    },
+    {
+      "code": "AS-07",
+      "title": "响度与真峰值",
+      "file": "rules/audio-sync.md",
+      "level": "默认目标",
+      "status": "active",
+      "version": "1.0.0",
+      "approvedAt": "2026-11-29",
+      "source": "0.5.0 音频库维护（默认目标 -16 LUFS / ≤ -1 dBTP / 音效 -6 dBFS，可调；旁白参数预留）",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false,
+      "confirmedAt": null,
+      "note": "用户 2026-11-29 明确要求暂时保留 ai-proposal 状态，待结合真实视频效果再确认；AS-07 已按用户口径改为默认目标、可调。"
+    },
+    {
+      "code": "AS-08",
+      "title": "循环与淡入淡出",
+      "file": "rules/audio-sync.md",
+      "level": "建议",
+      "status": "active",
+      "version": "1.0.0",
+      "approvedAt": "2026-11-29",
+      "source": "0.5.0 音频库维护（过零点循环、淡入淡出、整数小节）",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false,
+      "confirmedAt": null,
+      "note": "用户 2026-11-29 明确要求暂时保留 ai-proposal 状态，待结合真实视频效果再确认；AS-07 已按用户口径改为默认目标、可调。"
+    },
+    {
+      "code": "AS-09",
+      "title": "许可证与可再分发",
+      "file": "rules/audio-sync.md",
+      "level": "强制",
+      "status": "active",
+      "version": "1.0.0",
+      "approvedAt": "2026-11-29",
+      "source": "0.5.0 音频库维护（受限资源只留索引；CC-BY 需署名）",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false,
+      "confirmedAt": null,
+      "note": "用户 2026-11-29 明确要求暂时保留 ai-proposal 状态，待结合真实视频效果再确认；AS-07 已按用户口径改为默认目标、可调。"
+    },
+    {
+      "code": "AS-10",
+      "title": "音画关联与偏移",
+      "file": "rules/audio-sync.md",
+      "level": "建议",
+      "status": "active",
+      "version": "1.0.0",
+      "approvedAt": "2026-11-29",
+      "source": "0.5.0 音频库维护（以画面关键帧为 0 的偏移口径与单主动效原则）",
+      "sourceType": "ai-proposal",
+      "confirmedByUser": false,
+      "confirmedAt": null,
+      "note": "用户 2026-11-29 明确要求暂时保留 ai-proposal 状态，待结合真实视频效果再确认；AS-07 已按用户口径改为默认目标、可调。"
     }
   ],
   "counts": {
-    "total": 59,
+    "total": 64,
     "active": 55,
     "merged": 4,
     "userConfirmed": 0,
-    "pendingProposals": 8
+    "pendingProposals": 8,
+    "aiProposal": 22
   }
 }

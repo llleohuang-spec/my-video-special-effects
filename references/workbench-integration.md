@@ -120,7 +120,7 @@ const picked = registry.effects
  "checks":{"auto":"passed","vision":"pending","human":"pending"}}
 ```
 
-Git：整合在 `integrate/v0.4.0`，**未推送**；推送需用户确认。
+Git：0.4.0 已推送 `main`（`9edcc79`）；0.5.0 本地已提交、**未推送**，等用户确认。
 
 ## 9. Token 成本
 
@@ -130,3 +130,57 @@ Git：整合在 `integrate/v0.4.0`，**未推送**；推送需用户确认。
 | `notFor` 先排除 | 少读 3–5 份文档 |
 | 复用已测组件 | 不重写动画代码 |
 | 允许不用动效 | 省整段实现与调试 |
+
+## 10. 音频资源接入（0.5.0）
+
+### 10.1 读什么
+
+| 需求 | 文件 | 字段 |
+|---|---|---|
+| 这个动效该不该有声音 | `audio/links.json` | `items[].silence`、`items[].why` |
+| 用哪类音频、提前几帧 | `audio/links.json` | `items[].recommend[].category`、`offsetFrames` |
+| 已有哪些音频文件 | `audio/index.json` | `assets[]`（`path`、`durationSec`、`gain`、`loop`、`license`） |
+| 音乐节拍与段落 | `audio/index.json` | `assets[].analysis.{bpm,beats,sections}` |
+| 现成音画组合 | `audio/combinations.json` | `items[].{components,audio,mix,rules}` |
+
+### 10.2 调用示例
+
+```js
+const links = require("./audio/links.json");
+const index = require("./audio/index.json");
+
+function pickAudio(effectId) {
+  const rec = links.items.find((i) => i.effectId === effectId);
+  if (!rec || rec.silence) return null;                 // 结论：不加声音
+  const cat = rec.recommend[0].category;
+  const pool = index.assets.filter((a) => a.category === cat);
+  if (!pool.length) return { pending: true, category: cat };  // 尚无素材，不得编造
+  const a = pool[0];
+  return { path: a.path, offsetFrames: rec.recommend[0].offsetFrames, gainDb: a.gain.recommendedDb };
+}
+```
+
+### 10.3 混音口径
+
+综合 -16 LUFS、真峰值 ≤ -1 dBTP、音效峰值 -6 dBFS、旁白下 BGM -26 LUFS（侧链 20 ms / 250 ms，规则 `AS-07`）。同一镜头只允许一个主动效发声。
+
+### 10.4 状态语义
+
+- `audio/index.json.status = "empty"` 且 `assets = []`：**真实状态**，表示还没有素材，不是错误。
+- `audio/combinations.json.items[].auditStatus = "spec"`：只有设计规范，没有实测音频。
+- 宁可返回 `{pending: true}`，不要用假文件路径或占位音频。
+
+## 11. 参考视频复刻接入（0.5.0）
+
+复刻流程与产物清单见 `references/video-replication.md`。接入方只需要知道：
+
+- 每个复刻产物都是标准组件（`components/<Name>.tsx`）+ `effects/<id>.md` + `registry.json` 条目，调用方式与现有 29 个组件一致。
+- 复刻结果带 `tested.status`：`pending`（未渲染）/ `passed`（渲染 + 比对通过）；**没有 `verified-visual` 这种自造状态**。
+- 与参考片的差异写在 `effects/<id>.md` 的「已知差异」小节，不要假设逐帧一致。
+
+## 12. 交接（0.5.0）
+
+- `HANDOVER.md`：接手第一个读（职责、环境、命令、入库流程、质量门、Git 规范、禁止事项、跨工具兼容）。
+- `PROGRESS.md`：当前版本、已完成、进行中、未完成、待测试、待确认、实测记录、下一步。
+- 兼容 OpenCode / Codex / Claude Code / MiniMax Code：只依赖文件与 `node` / `git` / `ffmpeg` 标准命令，不绑定模型供应商。
+- 交接文件里**不得**出现 API 密钥或认证信息。

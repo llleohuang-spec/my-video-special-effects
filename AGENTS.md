@@ -3,7 +3,7 @@
 > 本文件是给**后续接手的 AI Agent**（OpenCode / Codex / MiniMax Code / Claude Code 等）看的操作说明，不是给人看的宣传文档。
 > 仓库：https://github.com/llleohuang-spec/my-video-special-effects
 > 本地：`D:\AI-Motion-Studio\motion-library`
-> 当前版本：0.4.0（2026-11-29）
+> 当前版本：0.5.0（2026-11-29）｜ 交接与进度见 `HANDOVER.md`、`PROGRESS.md`
 
 ## 0. 你的角色
 
@@ -15,6 +15,7 @@
 
 按这个顺序，够用就停：
 
+0. `HANDOVER.md`（职责与环境）→ `PROGRESS.md`（做到哪一步）；换 AI 接手时这是唯一入口。
 1. `registry.json` 顶层：`effects[].summary/purpose/notFor/params/intensity/duration/tested`。
 2. 需要规则时：`rules/effect-selection.md` → 再读具体规则文件。
 3. 需要案例时：`cases/<good|bad>/<file>.md`。
@@ -35,7 +36,10 @@
 | `combinations/` | 多组件组合方案（JSON） | 单组件说明 |
 | `references/` | 来源、许可证、集成说明 | 可运行代码 |
 | `previews/` | 真实渲染的预览图 | 参考视频截图 |
-| `tests/` | 校验脚本与独立预览工程 | 业务代码 |
+| `tests/` | 校验脚本与独立预览工程（含 `tests/audio/` 分析工具） | 业务代码 |
+| `audio/` | 音效与音乐资源、索引、音画关联、组合蓝图 | 无授权音频、成片音轨 |
+| `HANDOVER.md` | 跨 AI 交接说明（职责、环境、流程、禁止事项） | 密钥、私密信息 |
+| `PROGRESS.md` | 版本、已完成、未完成、待测试、待确认 | 与 `registry.json` 冲突的版本号 |
 
 ## 3. 输入 → 归属判定（核心工作流）
 
@@ -49,6 +53,9 @@
 | "这版不好看/字太多" | 判断是单条修改还是通用经验 | 单条：只改当前项目；通用：写 `feedback/pending-rules.json` 待确认 |
 | "加一个 XX 效果" | 查重 → 查 `notFor` → 判断是否已有近似 | 有：复用并说明；无：按第 4 节建组件 |
 | 一条创作意见 | 归类为"仅本次 / 同类型 / 通用" | 通用经验 → pending 规则 → 用户确认后进 `approved-rules.json` |
+| 音频文件（MP3/WAV/FLAC/M4A/OGG） | 分析（格式/响度/BPM/拍点）→ 去重（sha256）→ 分类 | `audio/index.json` 条目 + 文件（受限资源 `path: null`），见第 17 节 |
+| 参考视频 / 动效片段 | 抽帧 → 镜头切分 → 运动分析 → 查重 → 复刻 | 新组件 + `effects/*.md` + 预览 + `registry.json`，见第 18 节 |
+| "这段音乐什么节拍" | `tests/audio/analyze.mjs` 出 BPM/拍点/段落 | `audio/music/<id>.analysis.json` 或资产条目的 `analysis` 字段 |
 
 **不要**把所有临时修改意见自动升级为全局规则。
 
@@ -133,9 +140,10 @@ pnpm exec remotion still src/index.tsx Preview out/grid.png --frame=150
 7. 不强制推送、不删除未经确认的资源。
 8. 不上传密钥、私人资料、未授权素材。
 
-## 12. 组件库现状（0.4.0）
+## 12. 组件库现状（0.5.0）
 
-- 29 个组件 / 29 份说明 / 29 张预览；13 个分类全部非空。
+- 29 个组件 / 29 份说明 / 29 张预览 / 4 个组合镜头；13 个分类全部非空。
+- 规则 **81 条**（10 个文件，含 4 条别名）；案例 12 个（全部 `derived`）；画面检查 13 项；音频库 9 分类、29 个动效的音频推荐、4 个音画组合蓝图。
 - 新增组件优先补的是能力缺口：连续转场（`SceneCut`）、图形变形与空间转换（`SplitEcho`）、焦点引导（`Spotlight`、`BoxedKeyword`）、三维材质光影（`LightSweep`）、地图与空间关系（`MapRoute`）、音乐卡点与频谱（`AudioBars`）、科学机械（`Linkage`）；组合镜头见 `combinations/`。
 - 不设数量指标：先保证说得出"解决什么表达问题"，再决定要不要加。
 
@@ -157,16 +165,84 @@ pnpm exec remotion still src/index.tsx Preview out/grid.png --frame=150
 
 当前 `user-confirmed` 为 **0**。
 
-## 15. 当前待办
+## 15. 当前待办（0.5.0）
 
-- **真实成片案例（`observed`）待用户提供素材后补充**：现有 12 个案例全部是 `derived`，不得改标。
-- **规则确认**：76 条编号中 `user-confirmed` 为 0，8 条提案在 `feedback/pending-rules.json` 等用户逐条确认。
-- **主题强调色对比度（已关闭）**：`accent` 4.11:1 不用于文字，浅底文字改用 `accentInk #A8481F`（5.34:1）；`accent` 原值保留给色块与图形。
-- **工作台接入**：`registry.json` 新增顶层字段（`solves`/`knowledge`/`stage`/`paramRanges`/`renderCost` 等），严格 schema 校验需放开。
-- **Git**：整合在 `integrate/v0.4.0` 分支，**未推送**；推送需用户明确确认。
+- **推送待确认**：0.4.0 已推送（`9edcc79`）；0.5.0 本地已提交，**未推送**，等用户确认。
+- **音频库为空**：`audio/assets = []` 是真实状态，尚无素材；工具链已用合成素材验证，不要为了"看起来完整"编造条目。
+- **真实成片案例（`observed`）待素材**：现有 12 个案例全部 `derived`，不得改标。
+- **规则确认**：81 条编号中 `user-confirmed` 为 0；AS-06 ~ AS-10 与 8 条提案在 `feedback/pending-rules.json` 等用户逐条确认。
+- **主题强调色对比度（已关闭）**：`accent` 4.11:1 不用于文字，浅底文字用 `accentInk #A8481F`（5.34:1）。
+- **工作台接入**：`registry.json` 新增顶层字段（`solves`/`knowledge`/`stage`/`paramRanges`/`renderCost`/`audio`），严格 schema 校验需放开。
 
 ## 16. 组件是 SVG 片段还是 HTML（0.4.0 起必读）
 
 `Gear`、`DrawPath`、`OrbitSystem`、`EarthGlobe`、`Callout`、`MetricBar`、`Leader`、`Arrow` 返回的是 **SVG 片段（`<g>`）**，必须放进
 `<svg viewBox="0 0 1920 1080"><g>…</g></svg>` 才可见；直接放进 `<div>` 会退化成页面左上角的裸文字（0.4.0 组合镜头首次渲染即踩到此坑）。
 `MapRoute`、`Linkage`、`AudioBars` 自带 `<svg>`；`SceneCut`、`SpringText`、`RingText`、`SplitEcho`、`BoxedKeyword`、`Spotlight`、`LightSweep`、`Counter`、`Formula` 是 HTML 元素。
+
+## 17. 音频资源维护（0.5.0 起）
+
+### 17.1 收到音频时
+
+1. **分析**：`node tests/audio/analyze.mjs <file> --json` —— 拿格式、采样率、声道、峰值、RMS、LUFS、BPM、拍点、静音段、能量段落。
+2. **查重**：`audio/index.json` 里 `checksum.value` 相同即重复，拒绝再登记。
+3. **分类**：9 类之一（`transition` / `mechanical` / `impact` / `tech` / `particle` / `ui-prompt` / `ambience` / `music` / `sync-design`）。
+4. **入库**：`node tests/audio/ingest.mjs <file> --category <id> --license <type>` 先 dry-run，补 `useFor`/`notFor`/`sync.targetComponents` 后加 `--write`。
+5. **校验**：`node tests/checks/validate-audio.mjs`（必要时 `--decode`）。
+
+### 17.2 硬性口径
+
+- 综合响度 **-16 LUFS**、真峰值 **≤ -1 dBTP**、音效峰值 **-6 dBFS** 是**默认目标，不是强制固定值**（规则 `AS-07`，2026-11-29 用户确认）：按视频类型、音乐风格与实际听感调整，只要不削波、不盖住关键信息；偏离时写明理由。
+- 旁白相关参数（旁白 -16 LUFS、旁白下 BGM -26 LUFS、侧链 20/250 ms）**当前不启用**，仅作未来引入人声配音时预留。
+- 编号 `sfx-<分类>-<特征>-<变体>` / `bgm-<情绪>-<bpm>-<变体>`；**改名不改编号**。
+- 受限资源 `path: null` + `redistributable: false`，文件只留本地（`AS-09`）。
+- 混合音轨（人声+音乐+音效）**不得**拆成独立音效（`AS-06`）。
+- BPM 置信度低（`rhythmProminence < 0.15`）时返回 `null`，**不要编数字**。
+
+### 17.3 音画关联
+
+- 29 个动效的推荐音频分类写在 `audio/links.json`；`silence: true` 是结论（`safe-area`、`beam-inset` 默认静音）。
+- 组合蓝图写在 `audio/combinations.json`，`auditStatus: spec` 表示只有规范、无实测音频（`AS-10`）。
+
+## 18. 视频动效复刻（0.5.0 起）
+
+完整流程见 `references/video-replication.md`，要点：
+
+1. `ffprobe` 拿真实参数 → `ffmpeg select='gt(scene,0.3)'` 切镜头 → `fps=5` 抽运动帧。
+2. 逐项记录：图形、配色、路径、缓动、时长、镜头、材质、转场、节奏。
+3. **先查 `registry.json` 是否已有**；能复用不新写，部分重叠就做组合。
+4. 组件只用 `useCurrentFrame()`，颜色取 `theme.ts`，参数全外置，横竖屏都能跑。
+5. 渲染后用 SSIM / 帧差比对，**差异写进 `effects/<id>.md`**；没比对就写 `pending`。
+6. 参考视频不进仓库，只留抽帧图与索引。
+
+## 19. 跨 AI 交接（0.5.0 起）
+
+- `HANDOVER.md`：职责、必读顺序、环境、命令、入库流程、质量门、Git 规范、禁止事项、跨工具兼容。
+- `PROGRESS.md`：版本、已完成、进行中、未完成、待测试、待确认、实测记录、下一步。
+- 每次维护完成后**同时**更新：`registry.json`（版本/计数）、`CHANGELOG.md`、`PROGRESS.md`、必要时的 `HANDOVER.md`。
+- 中断时保留：已完成的代码、分析结果、测试数据、待处理事项 —— 让下一个 AI 不用重复分析。
+- 兼容 OpenCode / Codex / Claude Code / MiniMax Code：只依赖文件 + `node`/`git`/`ffmpeg` 标准命令，不绑定模型供应商。
+- **任何交接文件、索引、注释里都不得出现 API 密钥或认证信息。**
+
+## 20. 工具矩阵（0.5.0）
+
+| 目的 | 命令 |
+|---|---|
+| 全库静态校验 | `node tests/validate-library.mjs` |
+| 音频库校验 | `node tests/checks/validate-audio.mjs [--decode]` |
+| 画面 13 项检查 | `node tests/checks/run-checks.mjs tests/checks/sample-storyboard.json` |
+| 音频分析 | `node tests/audio/analyze.mjs <file> --json` |
+| 音频入库 | `node tests/audio/ingest.mjs <file> --category <id> --license <type> [--write]` |
+| 测试音频生成 | `node tests/audio/make-fixture.mjs <dir>` |
+| 类型检查 | `cd tests/preview && node .\node_modules\typescript\bin\tsc --noEmit -p tsconfig.json` |
+| 渲染 | `remotion still|render src/index.tsx <Comp> <out> --bundle-cache=false` |
+
+## 21. 组合分层：通用 / 专项（0.5.0 起）
+
+- `combinations/*.json` 与 `audio/combinations.json` 的每个条目都必须有 `scope`：
+  - `general` —— 可跨主题复用的**表达方法**（例：`combo-mechanism-explain` 的"整体 → 逐个标注 → 剖视 → 回到整体"、`combo-logistics-route` 的"路径 + 途经点 + 终点标记"）。
+  - `specific` —— 特定学科/题材的专项方案（例：`combo-gear-ratio` 的传动比讲解、`combo-orbit-season` 的公转与四季）。
+- **优先积累 `general`**：新增组合先问"能不能抽象成任何题材都能用的方法"，抽象不了再标 `specific`。
+- 计数写在 `registry.combinationScope` 与 `audio/combinations.json.counts`，`tests/validate-library.mjs` 与 `tests/checks/validate-audio.mjs` 会校验 scope 取值与加总一致。
+- 分类与规则口径的"可调"部分：音频 9 个分类保持稳定、按素材在分类内扩展变体；响度默认目标可调；`safe-area` / `beam-inset` 默认静音但允许按实际动画选择性加短音效（`links.json` 的 `allowOptional`）。
+- AS-06 ~ AS-10 暂时保持 `ai-proposal` 状态（用户 2026-11-29 明确要求），待结合真实视频效果再确认。

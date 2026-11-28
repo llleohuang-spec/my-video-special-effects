@@ -1,0 +1,21 @@
+{
+  "id": "sfx-transition-whoosh-01",
+  "name": "轻质掠过的转场风声",
+  "category": "transition",
+  "path": "audio/sfx/transition/sfx-transition-whoosh-01.wav",
+  "format": "wav",
+  "durationSec": 0.6,
+  "sampleRate": 48000,
+  "channels": 2,
+  "bitrateKbps": 1536,
+  "tags": { "mood": ["轻快", "顺滑"], "character": ["高频扫过", "短尾混响", "宽立体声"] },
+  "useFor": ["图形擦除转场", "镜头推入", "色块横向划过"],
+  "notFor": ["需要重量感的撞击", "安静讲解段"],
+  "sync": { "targetComponents": ["scene-cut", "wipe"], "offsetMs": -40, "peakTimes": [0.28] },
+  "gain": { "recommendedDb": -6, "peakDbfs": -6.2, "lufsIntegrated": -19.4 },
+  "loop": { "loopable": false, "loopStartSec": null, "loopEndSec": null, "fadeMs": 15 },
+  "analysis": null,
+  "license": { "type": "自有", "author": "HH", "source": null, "redistributable": true, "evidence": "自录音" },
+  "checksum": { "algorithm": "sha256", "value": "0000000000000000000000000000000000000000000000000000000000000000" },
+  "tested": { "status": "pending", "note": "模板示例，未入库；复制后必须替换 checksum 与实测值", "date": "2026-11-29" }
+}

@@ -1,7 +1,7 @@
 ---
 name: motion-library
-description: 从个人动效库中选择、组合、应用并验收已验证的 Remotion 组件与设计规范，避免随机堆叠特效；含规则库、案例库与规则升级流程。
-version: 0.3.0
+description: 从个人动效库中选择、组合、应用并验收已验证的 Remotion 组件与设计规范，避免随机堆叠特效；含规则库、案例库、音效与背景音乐资源、参考视频复刻流程与规则升级流程。
+version: 0.5.0
 updated: 2026-11-29
 ---
 
@@ -14,6 +14,9 @@ updated: 2026-11-29
 - 需要判断某个动效是否适合当前知识点。
 - 需要检查成片是否违反文字密度、构图、连续性等设计规范。
 - 需要把一条新的创作意见沉淀为可执行规范。
+- 需要给动效配音效、背景音乐，或查"这个动作该不该有声音"。
+- 需要从参考视频里复刻一个动效入库。
+- 换了一个 AI 接手，需要知道现在做到哪、下一步做什么。
 
 ## 步骤
 
@@ -91,6 +94,35 @@ node tests\validate-library.mjs
 
 未跑过的项目在 `tested` 里写 `pending` 并说明原因，**不得**写 `passed`。
 
+## 音频：什么时候加声音
+
+1. 先查 `audio/links.json` 里该动效的 `silence`。**`silence: true` 就是结论**（`safe-area`、`beam-inset` 默认静音），不要再找音效。
+2. 有推荐时，`recommend[0].category` 给出音频分类，`offsetFrames` 是相对画面关键帧的偏移（负 = 提前）。
+3. 从 `audio/index.json` 的 `assets` 里按分类取文件；**`assets` 为空表示还没有素材**，此时只能写"待补音频"，不能编造文件名。
+4. 响度按 `AS-07`：**-16 LUFS / ≤ -1 dBTP / 音效 -6 dBFS 是默认目标，可调**（按视频类型与听感调整，不削波、不盖住关键信息）；旁白相关参数当前不启用。
+5. 同一镜头只允许一个主动效发声；第二个起 -6 dB 或静音。
+6. 已登记的音频编号**不得复用**；新素材先 `node tests/audio/analyze.mjs <file> --json` 再入库。
+
+组合方案（组件 + 音频 + 偏移 + 混音）见 `audio/combinations.json`；`auditStatus: spec` 表示只有规范、没有实测音频。
+
+**组合分层**：每个组合带 `scope`。`general` 是可跨主题复用的表达方法，**优先用、优先积累**；`specific` 是特定学科专项。选型时先看有没有 `general` 能覆盖。
+
+## 视频：复刻参考片段
+
+1. `ffprobe` 拿真实参数，`ffmpeg select='gt(scene,0.3)'` 切镜头、`fps=5` 抽运动帧。
+2. 先查 `registry.json` 有没有相同/相似组件——**能复用不新写**。
+3. 逐项记录图形、配色、路径、缓动、时长、镜头、材质、转场、节奏，参数全部外置。
+4. 组件只用 `useCurrentFrame()`，颜色取 `theme.ts`，横屏 1920×1080 与竖屏 1080×1920 都要能跑。
+5. 渲染后用 SSIM / 帧差与原片比对，差异写进 `effects/<id>.md`；没比对写 `pending`。
+6. 完整流程见 `references/video-replication.md`。
+
+## 交接与进度
+
+- 换 AI 接手：先读 `HANDOVER.md`（职责、环境、命令、禁止事项），再读 `PROGRESS.md`（版本、已完成、未完成、待测试、待确认）。
+- 每次维护完成后**同时**更新 `registry.json`、`CHANGELOG.md`、`PROGRESS.md`。
+- 中断时保留代码、分析结果、测试数据与待办，别让下一个 AI 重新分析。
+- 兼容 OpenCode / Codex / Claude Code / MiniMax Code：只依赖文件与 `node`/`git`/`ffmpeg`，不绑定模型供应商。
+
 ## 规则升级（当用户提出修改意见时）
 
 1. 判断属于：仅本次修改 / 同类型经验 / 通用规范。
@@ -106,14 +138,24 @@ node tests\validate-library.mjs
 - 不要在没有许可证说明的情况下把外部素材加入 `components/`。
 - 不要为了卡点让机械运动突变转速或反向。
 - 不要硬编码颜色、字号、绝对路径。
+- 不要在 `audio/assets` 为空时编造音频条目或文件名。
+- 不要上传无权再分发的音乐、影视原声、平台音效。
+- 不要在交接文件、索引、注释里写 API 密钥或认证信息。
+- 不要把混合音轨（人声+音乐+音效）拆成"独立音效"登记。
 
 ## 相关文件
 
+- `HANDOVER.md` — 跨 AI 交接说明（接手第一个读）
+- `PROGRESS.md` — 版本、进度、待测试、待确认
 - `AGENTS.md` — 长期维护契约（必读）
-- `rules/` — 10 份设计规范
-- `cases/` — 好/坏案例
+- `rules/` — 10 份设计规范、81 条编号（含 `audio-sync.md` AS-01 ~ AS-10）
+- `cases/` — 好/坏案例（全部 `derived`）
+- `audio/` — 音频索引、动效音频推荐、音画组合、分析与入库工具
 - `feedback/` — 规则状态
 - `references/integration-notes.md` — 与工作台的索引契约
+- `references/workbench-integration.md` — 一页版接入说明
+- `references/video-replication.md` — 参考视频复刻规范
+- `references/audio-library.md` — 音频库字段与工具说明
 
 ## 关于「好看」
 
