@@ -190,3 +190,6 @@ remotion.config.ts         渲染配置
 - 输出目录 `out/`、依赖目录 `node_modules/` 已被 `.gitignore` 忽略。
 - 无任何私有凭证或签名链接写入仓库。
 >>>>>>> origin/main
+
+> 远程仓库原有内容（Focus kinetic typography 复刻工程）保留在本目录根下，说明见 [README.remote.md](README.remote.md)。
+
