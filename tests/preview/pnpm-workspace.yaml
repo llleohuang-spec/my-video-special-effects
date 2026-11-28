@@ -1,0 +1,4 @@
+allowBuilds:
+  esbuild: true
+storeDir: D:\AI-Motion-Studio\packages\pnpm-store
+cacheDir: D:\AI-Motion-Studio\cache\pnpm

@@ -1,0 +1,1245 @@
+{
+  "schemaVersion": 1,
+  "name": "AI Motion Studio 个人动效库",
+  "version": "0.2.1",
+  "updatedAt": "2026-11-28T15:12:35.238Z",
+  "repository": "https://github.com/llleohuang-spec/my-video-special-effects",
+  "licensePolicy": "只收录本项目原创或许可证明确的资源；来源不明的一律不入库。",
+  "categories": {
+    "typography": "文字与公式",
+    "annotation": "标注与引导",
+    "morphing": "变形与路径",
+    "transitions": "转场",
+    "particles": "粒子",
+    "camera": "镜头",
+    "lighting": "光影",
+    "mechanical": "机械",
+    "scientific": "科学示意",
+    "data": "数据",
+    "maps": "地图",
+    "audio-reactive": "音频响应",
+    "utility": "工具"
+  },
+  "effects": [
+    {
+      "id": "animated-text",
+      "name": "逐字标题",
+      "category": "typography",
+      "component": "components/AnimatedText.tsx",
+      "exportName": "AnimatedText",
+      "summary": "中文友好的逐字出现标题，可高亮关键词；每个字符由帧驱动。",
+      "purpose": [
+        "开场标题",
+        "结论强调",
+        "画面内解释文字"
+      ],
+      "notFor": [
+        "大段正文",
+        "需要逐行阅读的段落",
+        "底部字幕"
+      ],
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "标题",
+          "desc": "支持 \\n 换行"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0,
+          "desc": "开始帧"
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 2,
+          "desc": "字符间隔帧"
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "desc": "需要高亮的连续词组"
+        },
+        {
+          "name": "fontSize",
+          "type": "number",
+          "default": 64
+        },
+        {
+          "name": "fadeOnly",
+          "type": "boolean",
+          "default": false,
+          "desc": "只淡入，不上移"
+        }
+      ],
+      "duration": [
+        1.2,
+        8
+      ],
+      "intensity": "low",
+      "easing": "spring(damping 200)",
+      "beatFit": {
+        "strong": false,
+        "note": "适合在重拍处完成最后一个字，而不是整段跟着节拍抖动"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1 · 四季项目修正版",
+      "version": "1.1.0",
+      "preview": "previews/animated-text.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "div"
+    },
+    {
+      "id": "formula",
+      "name": "公式",
+      "category": "typography",
+      "component": "components/Formula.tsx",
+      "exportName": "Formula",
+      "summary": "KaTeX 公式排版，可随帧显影；用于数学推导与技术参数。",
+      "purpose": [
+        "数学公式",
+        "物理关系",
+        "工程参数"
+      ],
+      "notFor": [
+        "装饰性符号",
+        "无依据的公式堆砌"
+      ],
+      "params": [
+        {
+          "name": "latex",
+          "type": "string",
+          "desc": "KaTeX 表达式"
+        },
+        {
+          "name": "fontSize",
+          "type": "number",
+          "default": 40
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0
+        }
+      ],
+      "duration": [
+        1.5,
+        10
+      ],
+      "intensity": "low",
+      "easing": "opacity",
+      "beatFit": {
+        "strong": false,
+        "note": "公式需要阅读时间，不跟随快节奏"
+      },
+      "deps": [
+        "remotion",
+        "react",
+        "katex"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/formula.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "div"
+    },
+    {
+      "id": "callout",
+      "name": "引线标注",
+      "category": "annotation",
+      "component": "components/Callout.tsx",
+      "exportName": "Callout",
+      "summary": "折线引线 + 端点 + 纸底文字，把解释文字钉在对象上。",
+      "purpose": [
+        "零件命名",
+        "结构说明",
+        "参数标注"
+      ],
+      "notFor": [
+        "同时标注超过 5 个对象",
+        "文字与对象无固定关系时"
+      ],
+      "params": [
+        {
+          "name": "x/y",
+          "type": "number",
+          "desc": "指向对象的世界坐标"
+        },
+        {
+          "name": "tx/ty",
+          "type": "number",
+          "desc": "文字锚点"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "elbow",
+          "type": "number",
+          "desc": "折点偏移"
+        }
+      ],
+      "duration": [
+        0.6,
+        12
+      ],
+      "intensity": "low",
+      "easing": "draw + fade",
+      "beatFit": {
+        "strong": false,
+        "note": "可在重拍时出现，但不要闪烁"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/callout.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "svg",
+      "usageNote": "<Callout> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+    },
+    {
+      "id": "arrow",
+      "name": "方向箭头",
+      "category": "annotation",
+      "component": "components/Arrow.tsx",
+      "exportName": "Arrow",
+      "summary": "可弯曲箭头，表达力、流向、因果关系。",
+      "purpose": [
+        "运动方向",
+        "力与能量流向",
+        "因果指向"
+      ],
+      "notFor": [
+        "替代真实运动",
+        "无明确方向的装饰"
+      ],
+      "params": [
+        {
+          "name": "from/to",
+          "type": "point"
+        },
+        {
+          "name": "bend",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0
+        }
+      ],
+      "duration": [
+        0.4,
+        6
+      ],
+      "intensity": "low",
+      "easing": "draw",
+      "beatFit": {
+        "strong": true,
+        "note": "箭头端点可对齐重拍"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/arrow.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "svg",
+      "usageNote": "<Arrow> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+    },
+    {
+      "id": "leader",
+      "name": "跟随引线",
+      "category": "annotation",
+      "component": "components/Leader.tsx",
+      "exportName": "Leader",
+      "summary": "不读取时钟的引线标注，适合在世界层跟随运动物体。",
+      "purpose": [
+        "跟随运动物体",
+        "实时读数",
+        "空间关系说明"
+      ],
+      "notFor": [
+        "静态页面",
+        "文字与对象距离过远"
+      ],
+      "params": [
+        {
+          "name": "x/y",
+          "type": "number",
+          "desc": "对象点"
+        },
+        {
+          "name": "tx/ty",
+          "type": "number",
+          "desc": "文字点"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "p",
+          "type": "number",
+          "desc": "0–1 出现进度"
+        }
+      ],
+      "duration": [
+        0.6,
+        20
+      ],
+      "intensity": "low",
+      "easing": "draw + fade",
+      "beatFit": {
+        "strong": false,
+        "note": "跟随物体，不跟随节拍"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1 · 四季项目",
+      "version": "1.0.0",
+      "preview": "previews/leader.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "svg",
+      "usageNote": "<Leader> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+    },
+    {
+      "id": "draw-path",
+      "name": "路径绘制",
+      "category": "morphing",
+      "component": "components/DrawPath.tsx",
+      "exportName": "DrawPath",
+      "summary": "SVG 路径按帧逐段绘制，用于轮廓、轨道、路线与辅助线。",
+      "purpose": [
+        "轮廓生成",
+        "轨道/路线",
+        "公式辅助线"
+      ],
+      "notFor": [
+        "需要填充渐变的复杂插画",
+        "静态边框"
+      ],
+      "params": [
+        {
+          "name": "d",
+          "type": "string",
+          "desc": "SVG path"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "durationInFrames",
+          "type": "number",
+          "default": 30
+        },
+        {
+          "name": "stroke",
+          "type": "string"
+        }
+      ],
+      "duration": [
+        0.5,
+        4
+      ],
+      "intensity": "medium",
+      "easing": "linear draw",
+      "beatFit": {
+        "strong": true,
+        "note": "绘制完成点可对齐重拍"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/draw-path.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "svg",
+      "usageNote": "<DrawPath> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+    },
+    {
+      "id": "camera",
+      "name": "镜头运动",
+      "category": "camera",
+      "component": "components/Camera.tsx",
+      "exportName": "Camera",
+      "summary": "缩放、旋转、平移的确定性镜头包装器。",
+      "purpose": [
+        "推近细节",
+        "拉远全局",
+        "空间转场"
+      ],
+      "notFor": [
+        "每个镜头都推拉",
+        "无信息增量的运动"
+      ],
+      "params": [
+        {
+          "name": "focus",
+          "type": "point",
+          "desc": "镜头中心"
+        },
+        {
+          "name": "zoom",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "rotate",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "offset",
+          "type": "point"
+        }
+      ],
+      "duration": [
+        0.8,
+        20
+      ],
+      "intensity": "medium",
+      "easing": "interpolate + clamp",
+      "beatFit": {
+        "strong": true,
+        "note": "镜头落位可卡重拍，避免每拍都切"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/camera.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "div"
+    },
+    {
+      "id": "lens-zoom",
+      "name": "局部放大镜",
+      "category": "camera",
+      "component": "components/LensZoom.tsx",
+      "exportName": "LensZoom",
+      "summary": "圆形局部放大，保持上下文的同时看清细节。",
+      "purpose": [
+        "小零件",
+        "文字细节",
+        "结构局部"
+      ],
+      "notFor": [
+        "放大后仍然看不清的低分辨率素材"
+      ],
+      "params": [
+        {
+          "name": "focus",
+          "type": "point"
+        },
+        {
+          "name": "center",
+          "type": "point"
+        },
+        {
+          "name": "radius",
+          "type": "number"
+        },
+        {
+          "name": "scale",
+          "type": "number",
+          "default": 2
+        }
+      ],
+      "duration": [
+        0.8,
+        8
+      ],
+      "intensity": "medium",
+      "easing": "spring",
+      "beatFit": {
+        "strong": false,
+        "note": "放大过程需要连续，不宜硬切"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/lens-zoom.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "div"
+    },
+    {
+      "id": "morph-shape",
+      "name": "图形变形",
+      "category": "morphing",
+      "component": "components/MorphShape.tsx",
+      "exportName": "MorphShape",
+      "summary": "顶点插值的连续变形，用于概念转换与状态变化。",
+      "purpose": [
+        "状态变化",
+        "概念转换",
+        "图形对比"
+      ],
+      "notFor": [
+        "拓扑差异过大的两个形状（会自交）"
+      ],
+      "params": [
+        {
+          "name": "from/to",
+          "type": "points"
+        },
+        {
+          "name": "progress",
+          "type": "number",
+          "desc": "0–1"
+        },
+        {
+          "name": "fill/stroke",
+          "type": "string"
+        }
+      ],
+      "duration": [
+        0.6,
+        4
+      ],
+      "intensity": "medium",
+      "easing": "spring / interpolate",
+      "beatFit": {
+        "strong": true,
+        "note": "变形完成点适合卡重拍"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/morph-shape.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "div"
+    },
+    {
+      "id": "particles",
+      "name": "确定性粒子",
+      "category": "particles",
+      "component": "components/Particles.tsx",
+      "exportName": "Particles",
+      "summary": "固定种子的粒子场，可表达物质、能量、聚合与扩散。",
+      "purpose": [
+        "物质流动",
+        "能量传播",
+        "聚合/扩散"
+      ],
+      "notFor": [
+        "纯装饰背景",
+        "与知识表达无关的氛围"
+      ],
+      "params": [
+        {
+          "name": "count",
+          "type": "number",
+          "default": 60
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "direction",
+          "type": "string"
+        }
+      ],
+      "duration": [
+        1,
+        20
+      ],
+      "intensity": "medium",
+      "easing": "deterministic",
+      "beatFit": {
+        "strong": true,
+        "note": "粒子爆发可对齐重拍，但要避免全屏闪烁"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/particles.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "svg",
+      "usageNote": "<Particles> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+    },
+    {
+      "id": "counter",
+      "name": "数字滚动",
+      "category": "data",
+      "component": "components/Counter.tsx",
+      "exportName": "Counter",
+      "summary": "按帧滚动的数值，可带前后缀与小数位。",
+      "purpose": [
+        "参数变化",
+        "读数",
+        "比例结果"
+      ],
+      "notFor": [
+        "需要精确阅读的长数字",
+        "没有数据来源的装饰数字"
+      ],
+      "params": [
+        {
+          "name": "from/to",
+          "type": "number"
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "prefix/suffix",
+          "type": "string"
+        },
+        {
+          "name": "startFrame",
+          "type": "number"
+        }
+      ],
+      "duration": [
+        0.6,
+        3
+      ],
+      "intensity": "low",
+      "easing": "interpolate",
+      "beatFit": {
+        "strong": true,
+        "note": "数字落定可对齐重拍"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/counter.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "div"
+    },
+    {
+      "id": "line-chart",
+      "name": "折线图",
+      "category": "data",
+      "component": "components/LineChart.tsx",
+      "exportName": "LineChart",
+      "summary": "逐段绘制的折线图，带坐标与数据点。",
+      "purpose": [
+        "趋势",
+        "对比",
+        "实验数据"
+      ],
+      "notFor": [
+        "少于 3 个点的数据",
+        "没有坐标含义的曲线"
+      ],
+      "params": [
+        {
+          "name": "data",
+          "type": "array"
+        },
+        {
+          "name": "x/y/width/height",
+          "type": "number"
+        },
+        {
+          "name": "startFrame",
+          "type": "number"
+        }
+      ],
+      "duration": [
+        1,
+        10
+      ],
+      "intensity": "medium",
+      "easing": "linear draw",
+      "beatFit": {
+        "strong": false,
+        "note": "数据阅读优先，不强行卡点"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/line-chart.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "svg",
+      "usageNote": "<LineChart> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+    },
+    {
+      "id": "metric-bar",
+      "name": "读数条",
+      "category": "data",
+      "component": "components/MetricBar.tsx",
+      "exportName": "MetricBar",
+      "summary": "画面内横向读数条，随帧增长/收缩，用于面积、长度、效率对比。",
+      "purpose": [
+        "比例对比",
+        "效率对比",
+        "实时读数"
+      ],
+      "notFor": [
+        "超过 6 条同屏",
+        "没有统一基准的数值"
+      ],
+      "params": [
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "value/max",
+          "type": "number"
+        },
+        {
+          "name": "active",
+          "type": "boolean"
+        },
+        {
+          "name": "startFrame/durationInFrames",
+          "type": "number"
+        }
+      ],
+      "duration": [
+        0.8,
+        6
+      ],
+      "intensity": "low",
+      "easing": "interpolate",
+      "beatFit": {
+        "strong": true,
+        "note": "条形到达终值时可卡重拍"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1 · 蜂巢项目",
+      "version": "1.0.0",
+      "preview": "previews/metric-bar.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "svg",
+      "usageNote": "<MetricBar> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+    },
+    {
+      "id": "wipe",
+      "name": "擦拭转场",
+      "category": "transitions",
+      "component": "components/Wipe.tsx",
+      "exportName": "Wipe",
+      "summary": "方向性擦拭转场，作为镜头衔接的辅助，不替代运动。",
+      "purpose": [
+        "镜头衔接",
+        "章节切换"
+      ],
+      "notFor": [
+        "主要叙事手段",
+        "高频闪烁"
+      ],
+      "params": [
+        {
+          "name": "startFrame",
+          "type": "number"
+        },
+        {
+          "name": "direction",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "type": "string"
+        }
+      ],
+      "duration": [
+        0.3,
+        1.2
+      ],
+      "intensity": "medium",
+      "easing": "ease",
+      "beatFit": {
+        "strong": true,
+        "note": "适合卡在段落重拍"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/wipe.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "div"
+    },
+    {
+      "id": "safe-area",
+      "name": "安全区",
+      "category": "utility",
+      "component": "components/SafeArea.tsx",
+      "exportName": "SafeArea",
+      "summary": "开发期安全区参考线，交付前关闭。",
+      "purpose": [
+        "排版检查",
+        "开发辅助"
+      ],
+      "notFor": [
+        "正式成片"
+      ],
+      "params": [
+        {
+          "name": "show",
+          "type": "boolean"
+        },
+        {
+          "name": "margin",
+          "type": "number",
+          "default": 96
+        }
+      ],
+      "duration": [
+        0,
+        1
+      ],
+      "intensity": "none",
+      "easing": "none",
+      "beatFit": {
+        "strong": false,
+        "note": "非视觉动效"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/safe-area.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "div"
+    },
+    {
+      "id": "gear",
+      "name": "二维齿轮",
+      "category": "mechanical",
+      "component": "components/Gear.tsx",
+      "exportName": "Gear",
+      "summary": "可指定齿数与旋转角的齿轮，传动比需由调用方按 r1ω1=r2ω2 计算。",
+      "purpose": [
+        "机械传动",
+        "转速比",
+        "结构示意"
+      ],
+      "notFor": [
+        "需要真实渐开线啮合的三维特写（用 GearWorld/Three.js）"
+      ],
+      "params": [
+        {
+          "name": "cx/cy/radius",
+          "type": "number"
+        },
+        {
+          "name": "teeth",
+          "type": "number",
+          "default": 16
+        },
+        {
+          "name": "rotation",
+          "type": "number",
+          "desc": "角度，由帧计算"
+        },
+        {
+          "name": "toothDepth",
+          "type": "number"
+        }
+      ],
+      "duration": [
+        1,
+        30
+      ],
+      "intensity": "medium",
+      "easing": "linear rotation",
+      "beatFit": {
+        "strong": false,
+        "note": "机械运动必须保持物理连续，不能为卡点突变转速"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1",
+      "version": "1.0.0",
+      "preview": "previews/gear.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "div"
+    },
+    {
+      "id": "orbit-system",
+      "name": "公转系统",
+      "category": "scientific",
+      "component": "components/OrbitSystem.tsx",
+      "exportName": "OrbitSystem",
+      "summary": "太阳、椭圆轨道、四季位置、平行光束与地球的连续公转世界层。",
+      "purpose": [
+        "公转/轨道",
+        "季节成因",
+        "空间关系"
+      ],
+      "notFor": [
+        "与天文无关的主题",
+        "需要真实星历精度的场景（这是示意模型）"
+      ],
+      "params": [
+        {
+          "name": "frame",
+          "type": "number",
+          "desc": "全局帧"
+        }
+      ],
+      "duration": [
+        4,
+        60
+      ],
+      "intensity": "medium",
+      "easing": "continuous orbit",
+      "beatFit": {
+        "strong": false,
+        "note": "公转速度由知识节奏决定，不随音乐突变"
+      },
+      "deps": [
+        "remotion",
+        "react",
+        "data/astronomy.ts"
+      ],
+      "license": "MIT · 本项目原创；天文参数为教学示意",
+      "source": "AI Motion Studio v0.1 · 四季项目",
+      "version": "1.0.0",
+      "preview": "previews/orbit-system.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "svg",
+      "notes": "必须在 <svg> 内使用；依赖 data/astronomy.ts 的相机轨迹，单独预览需取 frame=150 这类全景帧。",
+      "usageNote": "<OrbitSystem> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+    },
+    {
+      "id": "earth-globe",
+      "name": "倾斜地球",
+      "category": "scientific",
+      "component": "components/EarthGlobe.tsx",
+      "exportName": "EarthGlobe",
+      "summary": "带 23.5° 地轴、赤道、回归线、晨昏线与直射点的地球球体。",
+      "purpose": [
+        "地轴倾角",
+        "直射点",
+        "昼夜与季节"
+      ],
+      "notFor": [
+        "需要真实地形纹理",
+        "非天文主题"
+      ],
+      "params": [
+        {
+          "name": "earth",
+          "type": "EarthState",
+          "desc": "来自 earthAt(frame)"
+        },
+        {
+          "name": "r",
+          "type": "number"
+        },
+        {
+          "name": "showAxis/showLatitudes/showSubsolar",
+          "type": "boolean"
+        }
+      ],
+      "duration": [
+        2,
+        40
+      ],
+      "intensity": "low",
+      "easing": "frame-driven",
+      "beatFit": {
+        "strong": false,
+        "note": "科学示意优先"
+      },
+      "deps": [
+        "remotion",
+        "react",
+        "data/astronomy.ts"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1 · 四季项目",
+      "version": "1.0.1",
+      "preview": "previews/earth-globe.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "svg",
+      "changelog": "修复多个实例共用 gradient/clipPath id 导致的错误裁剪（改用 React useId）",
+      "usageNote": "<EarthGlobe> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+    },
+    {
+      "id": "beam-inset",
+      "name": "光束面板",
+      "category": "scientific",
+      "component": "components/BeamInset.tsx",
+      "exportName": "BeamInset",
+      "summary": "独立实底信息面板，对比平行光宽度与相对能量。",
+      "purpose": [
+        "光照强度对比",
+        "能量密度",
+        "参数面板"
+      ],
+      "notFor": [
+        "没有对比基准的场景",
+        "叠在主体上造成遮挡"
+      ],
+      "params": [
+        {
+          "name": "x/y",
+          "type": "number"
+        },
+        {
+          "name": "ratio",
+          "type": "number",
+          "desc": "相对宽度，如 1.0 / 2.1"
+        },
+        {
+          "name": "energyLabel",
+          "type": "string"
+        }
+      ],
+      "duration": [
+        1,
+        12
+      ],
+      "intensity": "low",
+      "easing": "fade + width",
+      "beatFit": {
+        "strong": false,
+        "note": "面板出现可卡重拍，数值变化保持连续"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "MIT · 本项目原创",
+      "source": "AI Motion Studio v0.1 · 四季项目",
+      "version": "1.0.0",
+      "preview": "previews/beam-inset.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 150,
+        "note": "motion-library/tests/preview 真实渲染 out/grid.png，并裁切为单组件预览",
+        "source": "v0.1 三个成片中已实际使用；v0.2 重新跑过 tsc 与 Remotion still"
+      },
+      "addedAt": "2026-11-28",
+      "container": "svg",
+      "usageNote": "<BeamInset> 返回 SVG 片段，必须放在 <svg width height> 容器内。"
+    }
+  ],
+  "tests": {
+    "typecheck": "pnpm exec tsc --noEmit（motion-library/tests/preview）通过",
+    "still": "pnpm exec remotion still src/index.tsx Preview out/grid.png --frame=150 成功，19/19 组件可见",
+    "previews": 19
+  }
+}

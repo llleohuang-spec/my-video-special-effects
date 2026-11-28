@@ -1,0 +1,6 @@
+node_modules/
+tests/preview/node_modules/
+tests/preview/out/
+previews/usage/
+*.log
+.DS_Store
