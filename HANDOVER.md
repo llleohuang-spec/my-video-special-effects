@@ -1,7 +1,7 @@
 # 交接说明（HANDOVER）
 
 > 给**下一个接手这个知识库的 AI**。读完这一份 + `PROGRESS.md` + `AGENTS.md`，你就能直接干活，不需要旧对话。
-> 版本：0.6.0 ｜ 更新：2026-11-29 ｜ 语言：中文（代码标识、专有名词保留英文）
+> 版本：0.6.1 ｜ 更新：2026-11-29 ｜ 语言：中文（代码标识、专有名词保留英文）
 
 ---
 
@@ -190,3 +190,12 @@ C:\ziwei-tools\node\node.exe tests\checks\validate-audio.mjs
 
 全部通过 → 打开 `PROGRESS.md` 的「下一步」，从第一条未完成项开始。
 有失败 → 先修失败项，不要往上叠新功能。
+
+
+## 工作台兼容与发布门禁（0.6.1）
+
+- 契约文档：`D:\AI-Motion-Studio\docs\KNOWLEDGE-COMPAT.md` v1.1；本库实现：`schemas/registry.schema.json` + `tests/checks/validate-compat.mjs`。
+- 发布前必跑 `npm run check`（`validate-library` + `validate-compat`），双 PASS 才能提交/推送；缺 `ajv` 时 compat 以退出码 `2` 报红（`skipped` 不算通过）。
+- 统计数字自动生成：`reports/library-latest.json`、`reports/compat-latest.json`（gitignore）。
+- 分工：正式库只由知识库维护 AI 写；工作台只读，新动效先进 `staging/`，审核后才入库。
+- `schemaVersion` 保持 `1`；现有 13 个字符串分类不动，新增分类统一 `{ name, desc }`。

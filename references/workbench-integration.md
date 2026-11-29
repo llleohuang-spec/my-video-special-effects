@@ -184,3 +184,194 @@ function pickAudio(effectId) {
 - `PROGRESS.md`：当前版本、已完成、进行中、未完成、待测试、待确认、实测记录、下一步。
 - 兼容 OpenCode / Codex / Claude Code / MiniMax Code：只依赖文件与 `node` / `git` / `ffmpeg` 标准命令，不绑定模型供应商。
 - 交接文件里**不得**出现 API 密钥或认证信息。
+
+## 13. 兼容层与自动检查（0.6.0）
+
+### 13.1 三层分工
+
+| 层 | 位置 | 职责 |
+|---|---|---|
+| 契约文档 | `D:\AI-Motion-Studio\docs\KNOWLEDGE-COMPAT.md` v1.0 | 人读的规则源（字段形式、接口保证、升级流程） |
+| 结构定义 | `schemas/registry.schema.json` | JSON Schema 2020-12，描述工作台能消费的结构 |
+| 自动检查 | `tests/checks/validate-compat.mjs` | 按契约逐项检查 + 统计漂移 + （可选）ajv 全量校验 |
+
+知识库内部完整性仍由 `tests/validate-library.mjs` 负责，两者不重复：compat 管“工作台能否渲染”，library 管“库自身是否自洽”。
+
+### 13.2 工作台实际读取的字段（源码依据 `server/src/motion.js`）
+
+| 归一化函数 | 取值顺序 |
+|---|---|
+| `toText` | 字符串/数字/布尔 → 原值；数组 → 逐项后 `；` 连接；对象 → `name → title → label → text → desc → note → summary → file → value` |
+| `normalizeParam` | `name / type（缺省 any）/ desc`；`default` 为对象或数组时丢弃 |
+| `normalizePreview` | 字符串直接用；对象取 `file → path → src → name → preview` |
+| `normalizeEffect` | `beatFit` 固定为 `{strong: boolean, note: string}` |
+| `listEffects` | 依赖 `categoryName`、`purpose/notFor/deps` 数组 |
+| `contextFor` | 规则/案例/组合必须有 `file` 且文件存在，否则被过滤 |
+| `getEffect` | 拼 `effects/<category>/<id>.md` 与 `component` 源码 |
+| `libraryInfo` | 暴露 `schema: { schemaVersion, compat: 1 }`、组件数、`previews/*.png` 数 |
+
+### 13.3 检查项编码
+
+| 编码 | 含义 |
+|---|---|
+| CMP-01 / 02 | `schemaVersion` 与版本号、日期格式 |
+| CMP-03 / 03b | 分类字典形式（03b = 对象形式，WARN） |
+| CMP-04 / 05 | 动效文本字段 / 列表字段形式 |
+| CMP-06 | 参数默认值不能是对象或数组 |
+| CMP-07 | 预览图路径可解析且文件存在 |
+| CMP-08 / 09 / 10 | `tested` 形式 / `duration` 区间 / `intensity` 枚举 |
+| CMP-11 / 12 / 13 / 14 | 规则、案例、组合、分层计数 |
+| CMP-15 / 16 | 音频子库计数与统计漂移 |
+| CMP-17 | 详情页文档路径约定 |
+| CMP-18 | `PROGRESS.md` / `SKILL.md` 版本号漂移 |
+| CMP-19 | JSON Schema 全量校验（需安装 ajv，未装则跳过） |
+
+### 13.4 本次核查发现的问题（2026-11-29）
+
+已修复（均属统计漂移，不改字段类型）：
+
+1. `registry.audio.status` 为 `"empty"`，但 `audio/index.json` 已有 2 条受限资源 → 改为 `"partial"`。
+2. `registry.audio.soundPolicy.withAudioRecommendation` 为 29，实际 `audio/links.json` 已覆盖 34 个动效 → 改为 34。
+3. `registry.feedback.rulesTotal` 为 81，实际规则编号 89 条 → 改为 89。
+
+待确认（未擅自修改）：
+
+1. `categories.paper` 用对象形式，其它分类是字符串——建议下一轮与工作台同步改为字符串，或在 §2 明确“允许混合”并补一条 `desc` 字段规范。
+2. 工作台 `POST /api/motion/sync` 会写 `registry.json`（`writeRegistry`），与 KNOWLEDGE-COMPAT §1.2「原始 registry.json 只读」矛盾；且生成的草稿会因 `intensity: "unknown"`、空 `purpose/notFor`、缺 `effects/<category>/<id>.md` 而无法通过 `validate-library.mjs`。
+3. `registry.tests.validate` 里的历史数字（1429 项检查）已过期，现为 1684 项；建议改为“见 `tests.compat` 实测记录”，不写死数字。
+
+### 13.5 待工作台配合（不阻断当前使用）
+
+- 若后续把 `categories` 统一为字符串，需要 `normalizeCategories` 同步（当前已兼容两种形式，可直接切）。
+- 若希望 `sync` 生成的草稿直接可用，建议工作台在写入时同时生成 `effects/<category>/<id>.md` 占位文件，或在 UI 上标注“草稿需补全”。
+- 推荐在 `/api/motion/registry-check` 的返回里复用本库的 CMP 编码，便于两边对账。
+
+## 13. 兼容层与自动检查（0.6.0）
+
+### 13.1 三层分工
+
+| 层 | 位置 | 职责 |
+|---|---|---|
+| 契约文档 | `D:\AI-Motion-Studio\docs\KNOWLEDGE-COMPAT.md` v1.0 | 人读的规则源（字段形式、接口保证、升级流程） |
+| 结构定义 | `schemas/registry.schema.json` | JSON Schema 2020-12，描述工作台能消费的结构 |
+| 自动检查 | `tests/checks/validate-compat.mjs` | 按契约逐项检查 + 统计漂移 + （可选）ajv 全量校验 |
+
+知识库内部完整性仍由 `tests/validate-library.mjs` 负责，两者不重复：compat 管“工作台能否渲染”，library 管“库自身是否自洽”。
+
+### 13.2 工作台实际读取的字段（源码依据 `server/src/motion.js`）
+
+| 归一化函数 | 取值顺序 |
+|---|---|
+| `toText` | 字符串/数字/布尔 → 原值；数组 → 逐项后 `；` 连接；对象 → `name → title → label → text → desc → note → summary → file → value` |
+| `normalizeParam` | `name / type（缺省 any）/ desc`；`default` 为对象或数组时丢弃 |
+| `normalizePreview` | 字符串直接用；对象取 `file → path → src → name → preview` |
+| `normalizeEffect` | `beatFit` 固定为 `{strong: boolean, note: string}` |
+| `listEffects` | 依赖 `categoryName`、`purpose/notFor/deps` 数组 |
+| `contextFor` | 规则/案例/组合必须有 `file` 且文件存在，否则被过滤 |
+| `getEffect` | 拼 `effects/<category>/<id>.md` 与 `component` 源码 |
+| `libraryInfo` | 暴露 `schema: { schemaVersion, compat: 1 }`、组件数、`previews/*.png` 数 |
+
+### 13.3 检查项编码
+
+| 编码 | 含义 |
+|---|---|
+| CMP-01 / 02 | `schemaVersion` 与版本号、日期格式 |
+| CMP-03 / 03b | 分类字典形式（03b = 对象形式，WARN） |
+| CMP-04 / 05 | 动效文本字段 / 列表字段形式 |
+| CMP-06 | 参数默认值不能是对象或数组 |
+| CMP-07 | 预览图路径可解析且文件存在 |
+| CMP-08 / 09 / 10 | `tested` 形式 / `duration` 区间 / `intensity` 枚举 |
+| CMP-11 / 12 / 13 / 14 | 规则、案例、组合、分层计数 |
+| CMP-15 / 16 | 音频子库计数与统计漂移 |
+| CMP-17 | 详情页文档路径约定 |
+| CMP-18 | `PROGRESS.md` / `SKILL.md` 版本号漂移 |
+| CMP-19 | JSON Schema 全量校验（需安装 ajv，未装则跳过） |
+
+### 13.4 本次核查发现的问题（2026-11-29）
+
+已修复（均属统计漂移，不改字段类型）：
+
+1. `registry.audio.status` 为 `"empty"`，但 `audio/index.json` 已有 2 条受限资源 → 改为 `"partial"`。
+2. `registry.audio.soundPolicy.withAudioRecommendation` 为 29，实际 `audio/links.json` 已覆盖 34 个动效 → 改为 34。
+3. `registry.feedback.rulesTotal` 为 81，实际规则编号 89 条 → 改为 89。
+
+待确认（未擅自修改）：
+
+1. `categories.paper` 用对象形式，其它分类是字符串——建议下一轮与工作台同步改为字符串，或在 §2 明确“允许混合”并补一条 `desc` 字段规范。
+2. 工作台 `POST /api/motion/sync` 会写 `registry.json`（`writeRegistry`），与 KNOWLEDGE-COMPAT §1.2「原始 registry.json 只读」矛盾；且生成的草稿会因 `intensity: "unknown"`、空 `purpose/notFor`、缺 `effects/<category>/<id>.md` 而无法通过 `validate-library.mjs`。
+3. `registry.tests.validate` 里的历史数字（1429 项检查）已过期，现为 1684 项；建议改为“见 `tests.compat` 实测记录”，不写死数字。
+
+### 13.5 待工作台配合（不阻断当前使用）
+
+- 若后续把 `categories` 统一为字符串，需要 `normalizeCategories` 同步（当前已兼容两种形式，可直接切）。
+- 若希望 `sync` 生成的草稿直接可用，建议工作台在写入时同时生成 `effects/<category>/<id>.md` 占位文件，或在 UI 上标注“草稿需补全”。
+- 推荐在 `/api/motion/registry-check` 的返回里复用本库的 CMP 编码，便于两边对账。
+
+## 13. 兼容层与自动检查（0.6.0）
+
+### 13.1 三层分工
+
+| 层 | 位置 | 职责 |
+|---|---|---|
+| 契约文档 | `D:\AI-Motion-Studio\docs\KNOWLEDGE-COMPAT.md` v1.0 | 人读的规则源（字段形式、接口保证、升级流程） |
+| 结构定义 | `schemas/registry.schema.json` | JSON Schema 2020-12，描述工作台能消费的结构 |
+| 自动检查 | `tests/checks/validate-compat.mjs` | 按契约逐项检查 + 统计漂移 + （可选）ajv 全量校验 |
+
+知识库内部完整性仍由 `tests/validate-library.mjs` 负责，两者不重复：compat 管“工作台能否渲染”，library 管“库自身是否自洽”。
+
+### 13.2 工作台实际读取的字段（源码依据 `server/src/motion.js`）
+
+| 归一化函数 | 取值顺序 |
+|---|---|
+| `toText` | 字符串/数字/布尔 → 原值；数组 → 逐项后 `；` 连接；对象 → `name → title → label → text → desc → note → summary → file → value` |
+| `normalizeParam` | `name / type（缺省 any）/ desc`；`default` 为对象或数组时丢弃 |
+| `normalizePreview` | 字符串直接用；对象取 `file → path → src → name → preview` |
+| `normalizeEffect` | `beatFit` 固定为 `{strong: boolean, note: string}` |
+| `listEffects` | 依赖 `categoryName`、`purpose/notFor/deps` 数组 |
+| `contextFor` | 规则/案例/组合必须有 `file` 且文件存在，否则被过滤 |
+| `getEffect` | 拼 `effects/<category>/<id>.md` 与 `component` 源码 |
+| `libraryInfo` | 暴露 `schema: { schemaVersion, compat: 1 }`、组件数、`previews/*.png` 数 |
+
+### 13.3 检查项编码
+
+| 编码 | 含义 |
+|---|---|
+| CMP-01 / 02 | `schemaVersion` 与版本号、日期格式 |
+| CMP-03 / 03b | 分类字典形式（03b = 对象形式，WARN） |
+| CMP-04 / 05 | 动效文本字段 / 列表字段形式 |
+| CMP-06 | 参数默认值不能是对象或数组 |
+| CMP-07 | 预览图路径可解析且文件存在 |
+| CMP-08 / 09 / 10 | `tested` 形式 / `duration` 区间 / `intensity` 枚举 |
+| CMP-11 / 12 / 13 / 14 | 规则、案例、组合、分层计数 |
+| CMP-15 / 16 | 音频子库计数与统计漂移 |
+| CMP-17 | 详情页文档路径约定 |
+| CMP-18 | `PROGRESS.md` / `SKILL.md` 版本号漂移 |
+| CMP-19 | JSON Schema 全量校验（需安装 ajv，未装则跳过） |
+
+### 13.4 本次核查发现的问题（2026-11-29）
+
+已修复（均属统计漂移，不改字段类型）：
+
+1. `registry.audio.status` 为 `"empty"`，但 `audio/index.json` 已有 2 条受限资源 → 改为 `"partial"`。
+2. `registry.audio.soundPolicy.withAudioRecommendation` 为 29，实际 `audio/links.json` 已覆盖 34 个动效 → 改为 34。
+3. `registry.feedback.rulesTotal` 为 81，实际规则编号 89 条 → 改为 89。
+
+待确认（未擅自修改）：
+
+1. `categories.paper` 用对象形式，其它分类是字符串——建议下一轮与工作台同步改为字符串，或在 §2 明确“允许混合”并补一条 `desc` 字段规范。
+2. 工作台 `POST /api/motion/sync` 会写 `registry.json`（`writeRegistry`），与 KNOWLEDGE-COMPAT §1.2「原始 registry.json 只读」矛盾；且生成的草稿会因 `intensity: "unknown"`、空 `purpose/notFor`、缺 `effects/<category>/<id>.md` 而无法通过 `validate-library.mjs`。
+3. `registry.tests.validate` 里的历史数字（1429 项检查）已过期，现为 1684 项；建议改为“见 `tests.compat` 实测记录”，不写死数字。
+
+### 13.5 待工作台配合（不阻断当前使用）
+
+- 若后续把 `categories` 统一为字符串，需要 `normalizeCategories` 同步（当前已兼容两种形式，可直接切）。
+- 若希望 `sync` 生成的草稿直接可用，建议工作台在写入时同时生成 `effects/<category>/<id>.md` 占位文件，或在 UI 上标注“草稿需补全”。
+- 推荐在 `/api/motion/registry-check` 的返回里复用本库的 CMP 编码，便于两边对账。
+
+
+### 13.6 分工与门禁（0.6.1）
+
+- 正式库写权在知识库维护 AI；工作台只读，工作台新动效进 `staging/`（CMP-20 保证不混入正式条目）。
+- 发布门禁：`npm run check` 双 PASS，且必须实际跑完整 JSON Schema 校验——缺 `ajv` 时脚本以退出码 `2` 报告失败，不再出现 `skipped`。
+- 统计数字自动生成到 `reports/library-latest.json` / `reports/compat-latest.json`。
+- 分类：现有字符串保持；**新分类统一 `{ name, desc }`**；`schemaVersion` 保持 `1`。

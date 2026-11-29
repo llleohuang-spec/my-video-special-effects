@@ -7,7 +7,7 @@
  * 只做静态校验（文件存在、JSON 可解析、id 唯一、交叉引用有效、计数一致）。
  * 不渲染、不联网、不改文件。
  */
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -216,6 +216,37 @@ warn((reg.tests?.previews ?? 0) === realEffects, `tests.previews(${reg.tests?.pr
 ok((reg.tests?.cases?.good ?? 0) === (reg.cases ?? []).filter((c) => c.type === "good").length, "tests.cases.good 与案例数不一致");
 ok((reg.tests?.cases?.bad ?? 0) === (reg.cases ?? []).filter((c) => c.type === "bad").length, "tests.cases.bad 与案例数不一致");
 
+// ---------- 报告（自动生成，供文档引用，避免写死检查数量） ----------
+// 用户 2026-11-29：测试数量等易过期统计信息改为自动生成，文档不再写死数字。
+try {
+  mkdirSync(join(ROOT, "reports"), { recursive: true });
+  writeFileSync(
+    join(ROOT, "reports/library-latest.json"),
+    JSON.stringify(
+      {
+        generatedAt: new Date().toISOString(),
+        version: reg.version,
+        schemaVersion: reg.schemaVersion,
+        checks,
+        errors: errors.length,
+        warnings: warnings.length,
+        ok: errors.length === 0,
+        effects: (reg.effects ?? []).length,
+        ruleFiles: (reg.rules ?? []).length,
+        ruleCodes: ruleCodeCount,
+        cases: (reg.cases ?? []).length,
+        combinations: (reg.combinations ?? []).length,
+        audioAssets: reg.audio?.count ?? 0,
+      },
+      null,
+      2,
+    ) + "\n",
+    "utf8",
+  );
+} catch (e) {
+  warnings.push(`报告写入失败：${e.message}`);
+}
+
 // ---------- 输出 ----------
 console.log("=".repeat(60));
 console.log(`动效库校验：${ROOT}`);
@@ -224,6 +255,7 @@ console.log(`检查项 ${checks} 个，失败 ${errors.length}，警告 ${warnin
 console.log("=".repeat(60));
 for (const w of warnings) console.log(`WARN  ${w}`);
 for (const e of errors) console.log(`FAIL  ${e}`);
+console.log("报告：reports/library-latest.json");
 if (errors.length === 0) console.log("RESULT: PASS");
 else console.log("RESULT: FAIL");
 process.exit(errors.length === 0 ? 0 : 1);

@@ -1,0 +1,15 @@
+{
+  "name": "motion-library",
+  "version": "0.6.1",
+  "private": true,
+  "type": "module",
+  "description": "AI Motion Studio 动效知识库（文档与规范为主，scripts 只做静态校验）",
+  "scripts": {
+    "validate": "node tests/validate-library.mjs",
+    "compat": "node tests/checks/validate-compat.mjs",
+    "check": "node tests/validate-library.mjs && node tests/checks/validate-compat.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}

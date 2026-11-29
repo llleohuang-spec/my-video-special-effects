@@ -1,0 +1,622 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/llleohuang-spec/my-video-special-effects/schemas/registry.schema.json",
+  "title": "AI Motion Studio 动效知识库 registry.json",
+  "description": "工作台兼容契约（对应 docs/KNOWLEDGE-COMPAT.md 版本 1.0）。只描述「工作台能够消费」的结构与允许的字段形式；知识库内部更严的完整性要求由 tests/validate-library.mjs 负责，不在本文件重复。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "name",
+    "version",
+    "updatedAt",
+    "categories",
+    "effects",
+    "rules",
+    "cases",
+    "combinations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "description": "兼容层版本。只有删除或重命名工作台依赖的字段（effects / categories / rules.file / cases.file）时才允许提升，并在 KNOWLEDGE-COMPAT.md 登记迁移方式。"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "语义化版本 x.y.z，与 PROGRESS.md 一致。"
+    },
+    "updatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "repository": {
+      "$ref": "#/$defs/text"
+    },
+    "licensePolicy": {
+      "$ref": "#/$defs/text"
+    },
+    "categories": {
+      "type": "object",
+      "description": "分类字典。值允许 string（显示名）或 {name, desc} 对象；工作台统一扁平化为显示名。",
+      "additionalProperties": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "indices": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/effect"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    },
+    "combinations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/combination"
+      }
+    },
+    "combinationScope": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "$ref": "#/$defs/text"
+        },
+        "general": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "specific": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "general": {
+              "type": "integer"
+            },
+            "specific": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "feedback": {
+      "type": "object"
+    },
+    "tests": {
+      "type": "object"
+    },
+    "audio": {
+      "type": "object",
+      "description": "音频子库入口。文件级结构见 audio/schema.json，本文件只约束路径与计数。",
+      "properties": {
+        "index": {
+          "type": "string",
+          "default": "audio/index.json"
+        },
+        "schema": {
+          "type": "string",
+          "default": "audio/schema.json"
+        },
+        "links": {
+          "type": "string",
+          "default": "audio/links.json"
+        },
+        "combinations": {
+          "type": "string",
+          "default": "audio/combinations.json"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "linksCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "empty",
+            "partial",
+            "ready"
+          ]
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "$comment": "工作台 t() 的扁平化白名单：字符串/数字/布尔、字符串数组，或带 name|title|label|text|desc|note|summary|file|value 之一的对象。其它对象结构不会被渲染，应避免。",
+      "anyOf": [
+        {
+          "type": "null",
+          "$comment": "null 等价于空文本（t() 返回空串），知识库允许缺省"
+        },
+        {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            },
+            "desc": {
+              "$ref": "#/$defs/text"
+            },
+            "note": {
+              "$ref": "#/$defs/text"
+            },
+            "summary": {
+              "$ref": "#/$defs/text"
+            },
+            "file": {
+              "$ref": "#/$defs/text"
+            },
+            "value": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      ]
+    },
+    "textList": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      ]
+    },
+    "previewPath": {
+      "$comment": "normalizePreview 的取值顺序：file → path → src → name → preview。对象形式必须至少含有其中之一。",
+      "anyOf": [
+        {
+          "type": "null",
+          "$comment": "null 表示未提供预览用法（normalizePreview 返回空串）"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "src": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "preview": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "param": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string"
+        },
+        "default": {
+          "$comment": "工作台会丢弃 object（含数组）类型的 default，只保留原始值；因此 default 必须是基本类型或 null，否则 UI 上看不到默认值。",
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "desc": {
+          "type": "string"
+        }
+      }
+    },
+    "tested": {
+      "$comment": "工作台保留对象字段并对 note/source 做扁平化；布尔值原样透传。推荐统一用对象形式以保留追溯信息。",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tsc": {
+              "type": "boolean"
+            },
+            "render": {
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string"
+            },
+            "note": {
+              "$ref": "#/$defs/text"
+            },
+            "source": {
+              "$ref": "#/$defs/text"
+            },
+            "date": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "effect": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "category",
+        "component",
+        "exportName",
+        "summary",
+        "purpose",
+        "notFor",
+        "params",
+        "intensity",
+        "license",
+        "source",
+        "tested"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]+$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "category": {
+          "type": "string",
+          "description": "必须是 registry.categories 的键；工作台缺省回退 utility。"
+        },
+        "component": {
+          "type": "string",
+          "pattern": "^components/.+\\.tsx$"
+        },
+        "exportName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "purpose": {
+          "$ref": "#/$defs/textList"
+        },
+        "notFor": {
+          "$ref": "#/$defs/textList"
+        },
+        "deps": {
+          "$ref": "#/$defs/textList"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/param"
+          }
+        },
+        "duration": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          },
+          "description": "[min,max] 秒；工作台按 Number 过滤非数值。"
+        },
+        "intensity": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "easing": {
+          "$ref": "#/$defs/text"
+        },
+        "beatFit": {
+          "type": "object",
+          "properties": {
+            "strong": {
+              "type": "boolean"
+            },
+            "note": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "license": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/text"
+        },
+        "version": {
+          "$ref": "#/$defs/text"
+        },
+        "preview": {
+          "$ref": "#/$defs/previewPath"
+        },
+        "previewUsage": {
+          "$ref": "#/$defs/previewPath"
+        },
+        "tested": {
+          "$ref": "#/$defs/tested"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "draft",
+            "deprecated"
+          ],
+          "description": "工作台 syncLocal 会自动收录 status=draft 的草稿条目。"
+        },
+        "container": {
+          "$ref": "#/$defs/text"
+        },
+        "solves": {
+          "$ref": "#/$defs/text"
+        },
+        "knowledge": {
+          "$ref": "#/$defs/text"
+        },
+        "stage": {
+          "$ref": "#/$defs/text"
+        },
+        "combos": {
+          "$ref": "#/$defs/textList"
+        },
+        "conflicts": {
+          "$ref": "#/$defs/textList"
+        },
+        "paramRanges": {
+          "type": "object"
+        },
+        "renderCost": {
+          "$ref": "#/$defs/text"
+        },
+        "addedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "file",
+        "level",
+        "status",
+        "codes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^rules/.+\\.md$"
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "强制",
+            "建议"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "merged",
+            "pending",
+            "deprecated"
+          ]
+        },
+        "mergedInto": {
+          "type": "string"
+        },
+        "codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "count": {
+          "type": "integer"
+        },
+        "version": {
+          "type": "string"
+        },
+        "tiers": {
+          "type": "object"
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "file",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "good",
+            "bad"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^cases/.+\\.md$"
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "derived",
+            "observed"
+          ]
+        },
+        "relatedRules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "combination": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "file",
+        "components",
+        "scope"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^combo-[a-z0-9-]+$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^combinations/.+\\.json$"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "general",
+            "specific"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "durationSec": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "intensity": {
+          "type": "string"
+        },
+        "tested": {
+          "$ref": "#/$defs/tested"
+        }
+      }
+    }
+  }
+}

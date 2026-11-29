@@ -4,6 +4,33 @@
 
 > 说明：0.3.0 之前的版本没有单独的 CHANGELOG 文件。下面的 0.2.x 条目是 2026-11-29 依据 `registry.json` 的 `version`/`updatedAt` 与文件时间戳**追溯补记**的，只记录当时可核实的状态，不补写未记录的过程。
 
+
+## [0.6.1] - 2026-11-29
+
+工作台兼容层：JSON Schema + 自动兼容性检查落地，统计改为自动生成，并修正统计漂移。
+
+### 新增
+
+- `schemas/registry.schema.json`：JSON Schema 2020-12，描述工作台可消费的 registry 结构（文本字段三种形式、`params[].default` 只允许基本类型或 `null`、预览路径取值顺序、`tested` 两种形式、路径前缀、`schemaVersion: 1`）。
+- `tests/checks/validate-compat.mjs`：CMP-00 ~ CMP-20 兼容性编码 + 完整 Schema 校验；缺 `ajv` 时以退出码 `2` 报红，不承认 `skipped`。
+- `package.json`：`npm run check` 同时跑两条校验；devDependency `ajv`。
+- `staging/`：工作台侧新动效的待入库区（CMP-20 校验隔离，见 `staging/README.md`）。
+
+### 变更
+
+- 统计改为自动生成：两个校验脚本分别写 `reports/library-latest.json`、`reports/compat-latest.json`（已 gitignore），文档不再写死检查数量。
+- `registry.indices` 增加 `schemas`、`compatCheck`、`staging`。
+
+### 修复
+
+- 统计漂移：`registry.audio.status` empty → partial、`soundPolicy.withAudioRecommendation` 29 → 34、`feedback.rulesTotal` 81 → 89。
+- Schema 首版漏 `null` 分支：`previewUsage: null`（34 个动效）会被判失败，已在 `text` / `previewPath` 补 `null`。
+
+### 已知限制
+
+- `categories.paper` 保持 `{name, desc}` 对象形式（用户 2026-11-29 决定：不做破坏性修改），后续新增分类统一用该格式。
+- 上游 `popup-book-constraints` 无 LICENSE，三个 WAV 未入库；工程源码仅本地归档。
+
 ## [0.6.0] - 2026-11-29
 
 纸艺与定格：复刻 nolangz/popup-book-constraints（立体书 / 纸张翻页 / 折叠 / 拉条 / 定格质感）。

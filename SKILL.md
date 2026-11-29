@@ -1,7 +1,7 @@
 ---
 name: motion-library
 description: 从个人动效库中选择、组合、应用并验收已验证的 Remotion 组件与设计规范，避免随机堆叠特效；含规则库、案例库、音效与背景音乐资源、参考视频复刻流程与规则升级流程。
-version: 0.6.0
+version: 0.6.1
 updated: 2026-11-29
 ---
 
@@ -163,3 +163,38 @@ node tests\validate-library.mjs
 - 文字只写"是什么 / 意义 / 关系"，不写解说（`VC-07`）。
 - 复杂结构必须拆：整体 → 逐个标注 → 放大剖视 → 回到整体（`VC-08`）。
 - 允许不用动效（`ES-04`）。静态构图 + 一次聚焦，比堆三个特效清楚。
+
+## 工作台兼容（0.6.0 起）
+
+- 契约：`docs/KNOWLEDGE-COMPAT.md` v1.0；本库实现：`schemas/registry.schema.json` + `tests/checks/validate-compat.mjs`。
+- 新增动效 / 分类 / 组合 / 音频 / 规则时：只允许**新增**字段；文本字段可以是字符串、数字、布尔、字符串数组，或含 `name|title|label|text|desc|note|summary|file|value` 的对象。
+- `params[].default` 只能是基本类型或 null（对象/数组会被工作台丢弃）。
+- 详情页文档路径固定为 `effects/<category>/<id>.md`，缺文件工作台会渲染空白。
+- 提交前两条命令都要 PASS：`node tests/validate-library.mjs`、`node tests/checks/validate-compat.mjs`。
+- 删除或重命名字段前，先在 `docs/KNOWLEDGE-COMPAT.md` 登记并升 `schemaVersion`；不改工作台代码。
+
+## 工作台兼容（0.6.0 起）
+
+- 契约：`docs/KNOWLEDGE-COMPAT.md` v1.0；本库实现：`schemas/registry.schema.json` + `tests/checks/validate-compat.mjs`。
+- 新增动效 / 分类 / 组合 / 音频 / 规则时：只允许**新增**字段；文本字段可以是字符串、数字、布尔、字符串数组，或含 `name|title|label|text|desc|note|summary|file|value` 的对象。
+- `params[].default` 只能是基本类型或 null（对象/数组会被工作台丢弃）。
+- 详情页文档路径固定为 `effects/<category>/<id>.md`，缺文件工作台会渲染空白。
+- 提交前两条命令都要 PASS：`node tests/validate-library.mjs`、`node tests/checks/validate-compat.mjs`。
+- 删除或重命名字段前，先在 `docs/KNOWLEDGE-COMPAT.md` 登记并升 `schemaVersion`；不改工作台代码。
+
+## 工作台兼容（0.6.0 起）
+
+- 契约：`docs/KNOWLEDGE-COMPAT.md` v1.0；本库实现：`schemas/registry.schema.json` + `tests/checks/validate-compat.mjs`。
+- 新增动效 / 分类 / 组合 / 音频 / 规则时：只允许**新增**字段；文本字段可以是字符串、数字、布尔、字符串数组，或含 `name|title|label|text|desc|note|summary|file|value` 的对象。
+- `params[].default` 只能是基本类型或 null（对象/数组会被工作台丢弃）。
+- 详情页文档路径固定为 `effects/<category>/<id>.md`，缺文件工作台会渲染空白。
+- 提交前两条命令都要 PASS：`node tests/validate-library.mjs`、`node tests/checks/validate-compat.mjs`。
+- 删除或重命名字段前，先在 `docs/KNOWLEDGE-COMPAT.md` 登记并升 `schemaVersion`；不改工作台代码。
+
+
+### 门禁与分工（0.6.1）
+
+- 正式库只由知识库维护 AI 写；工作台只读，新动效先进 `staging/`，审核后才进 `components/` 与 `registry.effects`。
+- 发布前跑 `npm run check`：`validate-library` + `validate-compat` 双 PASS；缺 `ajv` 时 compat 以退出码 2 报红，`skipped` 不算通过。
+- 统计看 `reports/*.json`，文档不写死数字。
+- 新增分类统一 `{ name, desc }`；`schemaVersion` 保持 `1`。

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "AI Motion Studio 个人动效库",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "updatedAt": "2026-11-29",
   "repository": "https://github.com/llleohuang-spec/my-video-special-effects",
   "licensePolicy": "只收录本项目原创或许可证明确的资源；来源不明的一律不入库。",
@@ -36,7 +36,10 @@
     "feedback": "feedback/",
     "references": "references/",
     "previews": "previews/",
-    "tests": "tests/"
+    "tests": "tests/",
+    "schemas": "schemas/",
+    "compatCheck": "tests/checks/validate-compat.mjs",
+    "staging": "staging/"
   },
   "effects": [
     {
@@ -3796,7 +3799,7 @@
     "pendingCount": 8,
     "userConfirmedCount": 0,
     "checks": "tests/checks/run-checks.mjs",
-    "rulesTotal": 81,
+    "rulesTotal": 89,
     "note": "AS-06~AS-10 于 2026-11-29 写入正文，用户明确要求暂留 ai-proposal 状态；AS-07 已按用户口径改为默认目标、可调。",
     "sourceTypeCounts": {
       "user-brief": 42,
@@ -3812,7 +3815,7 @@
     "still": "remotion still src/index.tsx Preview out/grid.png --frame=150 成功，19 个单元格全部渲染",
     "determinism": "同帧两次渲染 sha256 一致（66ef532d660286f418f4b169a68a045694260fa87b01bb92ae5eee55c9ecf857）",
     "previews": 34,
-    "validate": "node tests/validate-library.mjs 通过：1429 项检查，0 失败，0 警告（含 0.5.0 音频段与交接文档存在性）",
+    "validate": "见 reports/library-latest.json（由 node tests/validate-library.mjs 自动生成）；文档不再写死检查数量",
     "rules": {
       "state": "passed",
       "count": 81,
@@ -3867,6 +3870,19 @@
       "upstreamCheck": "hyperframes check 0.8.64 对上游项目通过：lint 0 / runtime 0 / layout 125 帧 0 issue",
       "upstreamRender": "hyperframes render 0.8.64 输出 38.2s MP4（详见 references/sources.md 与资源清单）",
       "combinations": "3 个新组合实渲染通过（concurrency=2）；boil/grain 开启时 Remotion 浏览器进程在 1080p 长片会崩溃，已降至 0"
+    },
+    "compat": {
+      "standard": "docs/KNOWLEDGE-COMPAT.md v1.1",
+      "schema": "schemas/registry.schema.json",
+      "script": "npm run check（validate-library + validate-compat）",
+      "date": "2026-11-29",
+      "result": "见 reports/compat-latest.json（自动生成）；缺 ajv 时脚本以退出码 2 报红，skipped 不算通过",
+      "fixed": [
+        "audio.status: empty → partial",
+        "audio.soundPolicy.withAudioRecommendation: 29 → 34",
+        "feedback.rulesTotal: 81 → 89",
+        "schemas: previewUsage=null 未在 anyOf 中声明，已补 null 分支"
+      ]
     }
   },
   "audio": {
@@ -3886,7 +3902,7 @@
       "music",
       "sync-design"
     ],
-    "status": "empty",
+    "status": "partial",
     "statusNote": "索引、Schema 与分析工具已就绪，尚未收到可入库音频；assets=[] 是真实状态",
     "standard": "AS-06 ~ AS-10（入库、响度、循环、许可证、音画偏移）",
     "tooling": {
@@ -3898,7 +3914,7 @@
     "soundPolicy": {
       "default": "full-sfx",
       "silenceByDefault": 0,
-      "withAudioRecommendation": 29,
+      "withAudioRecommendation": 34,
       "note": "用户 2026-11-29 明确：制作的视频默认都是全音效。29 个动效全部配声音，无默认静音项；确需留白时在 audio/links.json 条目里写明理由。"
     },
     "state": "partial",

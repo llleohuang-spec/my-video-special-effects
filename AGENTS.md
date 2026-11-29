@@ -246,3 +246,166 @@ pnpm exec remotion still src/index.tsx Preview out/grid.png --frame=150
 - 计数写在 `registry.combinationScope` 与 `audio/combinations.json.counts`，`tests/validate-library.mjs` 与 `tests/checks/validate-audio.mjs` 会校验 scope 取值与加总一致。
 - 分类与规则口径的"可调"部分：音频 9 个分类保持稳定、按素材在分类内扩展变体；响度默认目标可调；**默认全音效**（用户 2026-11-29 明确「制作的视频默认都是全音效」），`silence: true` 仅在未来确需留白时使用并写明理由。
 - AS-06 ~ AS-10 暂时保持 `ai-proposal` 状态（用户 2026-11-29 明确要求），待结合真实视频效果再确认。
+
+## 22. 工作台兼容规范（0.6.0 起，必读）
+
+工作台（AI Motion Studio）通过 `server/src/motion.js` 读取本库，只消费 `registry.json` 与若干路径约定。
+契约的唯一权威来源是 `D:\AI-Motion-Studio\docs\KNOWLEDGE-COMPAT.md`（v1.0）；本库侧的落地物是
+`schemas/registry.schema.json`（结构）与 `tests/checks/validate-compat.mjs`（自动检查）。
+
+### 22.1 不可破坏的接口
+
+| 接口 | 约定 |
+|---|---|
+| `registry.effects[]` | 数组；每项必须有 `id / name / category / component / exportName / summary / purpose / notFor / params / intensity / license / source / tested` |
+| `registry.categories` | 字典，值是显示名（字符串或 `{name, desc}`）；`effects[].category` 必须命中键名 |
+| `registry.rules[].file` | 必须是 `rules/*.md`，且文件真实存在 |
+| `registry.cases[].file` | 必须是 `cases/...`，且文件真实存在 |
+| `registry.combinations[].file` | 必须是 `combinations/*.json`，可解析且 `layers[].effect` 命中已有动效 |
+| 详情页文档 | `effects/<category>/<id>.md`（`getEffect` 直接拼这个路径，缺文件就是空白页） |
+| `schemaVersion` | 当前为 `1`；删除/重命名字段才允许提升 |
+
+### 22.2 字段允许的形式（工作台会扁平化）
+
+- 文本字段：`string` / `number` / `boolean`、字符串数组，或带 `name|title|label|text|desc|note|summary|file|value` 之一的对象（按此顺序取值）。
+- 列表字段（`purpose / notFor / deps`）：必须是数组，逐项扁平化。
+- `params[].default`：**只能是基本类型或 null**；对象与数组会被丢弃，UI 上看不到默认值。
+- `preview / previewUsage`：字符串，或含 `file|path|src|name|preview` 之一的对象。
+- `tested`：布尔值或对象；推荐对象形式（`tsc / render / status / note`）以保留追溯信息。
+
+### 22.3 提交前必跑（两条都 PASS 才能提交/推送）
+
+```bash
+node tests/validate-library.mjs        # 知识库内部完整性（id 唯一、交叉引用、文档存在、计数）
+node tests/checks/validate-compat.mjs  # 工作台兼容性（字段形式、路径约定、统计漂移）
+```
+
+### 22.4 版本与变更流程
+
+1. 只新增字段 → 保持 `schemaVersion: 1`，`version` 升 minor。
+2. 删除或重命名字段（`effects` / `categories` / `rules.file` / `cases.file`）→ 先在 `docs/KNOWLEDGE-COMPAT.md` 登记迁移方式，再提 `schemaVersion`，并在 `PROGRESS.md` 写迁移步骤。
+3. 不得擅自修改 `server/` 与 `studio/` 代码；需要工作台配合时写进 `references/workbench-integration.md` 的「待工作台配合」小节。
+
+### 22.5 已知差异（不阻断，但需知悉）
+
+- `categories.paper` 是 `{name, desc}` 对象，其它 13 个分类是字符串。**用户 2026-11-29 决定：保持现有结构，不做破坏性修改**；后续新增分类统一用 `{ name, desc }`（与 paper 一致），检查脚本只给提示级 WARN。
+- 工作台的 `POST /api/motion/sync` 会写入 `registry.json` 并生成 `status: "draft"`、`intensity: "unknown"`、`purpose: []` 的草稿条目，与 KNOWLEDGE-COMPAT.md §1.2「原始 registry.json 只读」冲突。本库的处理：草稿可以存在，但必须补齐（至少 `intensity`、`purpose/notFor`、`effects/<category>/<id>.md`）才能通过 `validate-library.mjs`。
+- `registry.tests.validate` 等自由文本里的历史数字（1429 / 29）不会自动跟随，新版本一律在 `tests.compat` 里写实测结果。
+
+### 22.6 本次核查结论（2026-11-29）
+
+- 已修正 3 处统计漂移：`audio.status` empty → partial、`soundPolicy.withAudioRecommendation` 29 → 34、`feedback.rulesTotal` 81 → 89。
+- 保留 1 处 WARN：`categories.paper` 对象形式。
+- 未修改工作台任何代码；冲突与建议见 `references/workbench-integration.md` §13。
+
+## 22. 工作台兼容规范（0.6.0 起，必读）
+
+工作台（AI Motion Studio）通过 `server/src/motion.js` 读取本库，只消费 `registry.json` 与若干路径约定。
+契约的唯一权威来源是 `D:\AI-Motion-Studio\docs\KNOWLEDGE-COMPAT.md`（v1.0）；本库侧的落地物是
+`schemas/registry.schema.json`（结构）与 `tests/checks/validate-compat.mjs`（自动检查）。
+
+### 22.1 不可破坏的接口
+
+| 接口 | 约定 |
+|---|---|
+| `registry.effects[]` | 数组；每项必须有 `id / name / category / component / exportName / summary / purpose / notFor / params / intensity / license / source / tested` |
+| `registry.categories` | 字典，值是显示名（字符串或 `{name, desc}`）；`effects[].category` 必须命中键名 |
+| `registry.rules[].file` | 必须是 `rules/*.md`，且文件真实存在 |
+| `registry.cases[].file` | 必须是 `cases/...`，且文件真实存在 |
+| `registry.combinations[].file` | 必须是 `combinations/*.json`，可解析且 `layers[].effect` 命中已有动效 |
+| 详情页文档 | `effects/<category>/<id>.md`（`getEffect` 直接拼这个路径，缺文件就是空白页） |
+| `schemaVersion` | 当前为 `1`；删除/重命名字段才允许提升 |
+
+### 22.2 字段允许的形式（工作台会扁平化）
+
+- 文本字段：`string` / `number` / `boolean`、字符串数组，或带 `name|title|label|text|desc|note|summary|file|value` 之一的对象（按此顺序取值）。
+- 列表字段（`purpose / notFor / deps`）：必须是数组，逐项扁平化。
+- `params[].default`：**只能是基本类型或 null**；对象与数组会被丢弃，UI 上看不到默认值。
+- `preview / previewUsage`：字符串，或含 `file|path|src|name|preview` 之一的对象。
+- `tested`：布尔值或对象；推荐对象形式（`tsc / render / status / note`）以保留追溯信息。
+
+### 22.3 提交前必跑（两条都 PASS 才能提交/推送）
+
+```bash
+node tests/validate-library.mjs        # 知识库内部完整性（id 唯一、交叉引用、文档存在、计数）
+node tests/checks/validate-compat.mjs  # 工作台兼容性（字段形式、路径约定、统计漂移）
+```
+
+### 22.4 版本与变更流程
+
+1. 只新增字段 → 保持 `schemaVersion: 1`，`version` 升 minor。
+2. 删除或重命名字段（`effects` / `categories` / `rules.file` / `cases.file`）→ 先在 `docs/KNOWLEDGE-COMPAT.md` 登记迁移方式，再提 `schemaVersion`，并在 `PROGRESS.md` 写迁移步骤。
+3. 不得擅自修改 `server/` 与 `studio/` 代码；需要工作台配合时写进 `references/workbench-integration.md` 的「待工作台配合」小节。
+
+### 22.5 已知差异（不阻断，但需知悉）
+
+- `categories.paper` 是 `{name, desc}` 对象，其它 13 个分类是字符串。**用户 2026-11-29 决定：保持现有结构，不做破坏性修改**；后续新增分类统一用 `{ name, desc }`（与 paper 一致），检查脚本只给提示级 WARN。
+- 工作台的 `POST /api/motion/sync` 会写入 `registry.json` 并生成 `status: "draft"`、`intensity: "unknown"`、`purpose: []` 的草稿条目，与 KNOWLEDGE-COMPAT.md §1.2「原始 registry.json 只读」冲突。本库的处理：草稿可以存在，但必须补齐（至少 `intensity`、`purpose/notFor`、`effects/<category>/<id>.md`）才能通过 `validate-library.mjs`。
+- `registry.tests.validate` 等自由文本里的历史数字（1429 / 29）不会自动跟随，新版本一律在 `tests.compat` 里写实测结果。
+
+### 22.6 本次核查结论（2026-11-29）
+
+- 已修正 3 处统计漂移：`audio.status` empty → partial、`soundPolicy.withAudioRecommendation` 29 → 34、`feedback.rulesTotal` 81 → 89。
+- 保留 1 处 WARN：`categories.paper` 对象形式。
+- 未修改工作台任何代码；冲突与建议见 `references/workbench-integration.md` §13。
+
+## 22. 工作台兼容规范（0.6.0 起，必读）
+
+工作台（AI Motion Studio）通过 `server/src/motion.js` 读取本库，只消费 `registry.json` 与若干路径约定。
+契约的唯一权威来源是 `D:\AI-Motion-Studio\docs\KNOWLEDGE-COMPAT.md`（v1.0）；本库侧的落地物是
+`schemas/registry.schema.json`（结构）与 `tests/checks/validate-compat.mjs`（自动检查）。
+
+### 22.1 不可破坏的接口
+
+| 接口 | 约定 |
+|---|---|
+| `registry.effects[]` | 数组；每项必须有 `id / name / category / component / exportName / summary / purpose / notFor / params / intensity / license / source / tested` |
+| `registry.categories` | 字典，值是显示名（字符串或 `{name, desc}`）；`effects[].category` 必须命中键名 |
+| `registry.rules[].file` | 必须是 `rules/*.md`，且文件真实存在 |
+| `registry.cases[].file` | 必须是 `cases/...`，且文件真实存在 |
+| `registry.combinations[].file` | 必须是 `combinations/*.json`，可解析且 `layers[].effect` 命中已有动效 |
+| 详情页文档 | `effects/<category>/<id>.md`（`getEffect` 直接拼这个路径，缺文件就是空白页） |
+| `schemaVersion` | 当前为 `1`；删除/重命名字段才允许提升 |
+
+### 22.2 字段允许的形式（工作台会扁平化）
+
+- 文本字段：`string` / `number` / `boolean`、字符串数组，或带 `name|title|label|text|desc|note|summary|file|value` 之一的对象（按此顺序取值）。
+- 列表字段（`purpose / notFor / deps`）：必须是数组，逐项扁平化。
+- `params[].default`：**只能是基本类型或 null**；对象与数组会被丢弃，UI 上看不到默认值。
+- `preview / previewUsage`：字符串，或含 `file|path|src|name|preview` 之一的对象。
+- `tested`：布尔值或对象；推荐对象形式（`tsc / render / status / note`）以保留追溯信息。
+
+### 22.3 提交前必跑（两条都 PASS 才能提交/推送）
+
+```bash
+node tests/validate-library.mjs        # 知识库内部完整性（id 唯一、交叉引用、文档存在、计数）
+node tests/checks/validate-compat.mjs  # 工作台兼容性（字段形式、路径约定、统计漂移）
+```
+
+### 22.4 版本与变更流程
+
+1. 只新增字段 → 保持 `schemaVersion: 1`，`version` 升 minor。
+2. 删除或重命名字段（`effects` / `categories` / `rules.file` / `cases.file`）→ 先在 `docs/KNOWLEDGE-COMPAT.md` 登记迁移方式，再提 `schemaVersion`，并在 `PROGRESS.md` 写迁移步骤。
+3. 不得擅自修改 `server/` 与 `studio/` 代码；需要工作台配合时写进 `references/workbench-integration.md` 的「待工作台配合」小节。
+
+### 22.5 已知差异（不阻断，但需知悉）
+
+- `categories.paper` 是 `{name, desc}` 对象，其它 13 个分类是字符串。**用户 2026-11-29 决定：保持现有结构，不做破坏性修改**；后续新增分类统一用 `{ name, desc }`（与 paper 一致），检查脚本只给提示级 WARN。
+- 工作台的 `POST /api/motion/sync` 会写入 `registry.json` 并生成 `status: "draft"`、`intensity: "unknown"`、`purpose: []` 的草稿条目，与 KNOWLEDGE-COMPAT.md §1.2「原始 registry.json 只读」冲突。本库的处理：草稿可以存在，但必须补齐（至少 `intensity`、`purpose/notFor`、`effects/<category>/<id>.md`）才能通过 `validate-library.mjs`。
+- `registry.tests.validate` 等自由文本里的历史数字（1429 / 29）不会自动跟随，新版本一律在 `tests.compat` 里写实测结果。
+
+### 22.6 本次核查结论（2026-11-29）
+
+- 已修正 3 处统计漂移：`audio.status` empty → partial、`soundPolicy.withAudioRecommendation` 29 → 34、`feedback.rulesTotal` 81 → 89。
+- 保留 1 处 WARN：`categories.paper` 对象形式。
+- 未修改工作台任何代码；冲突与建议见 `references/workbench-integration.md` §13。
+
+
+### 22.7 分工与发布门禁（0.6.1，用户 2026-11-29 定）
+
+- **正式知识库只由知识库维护 AI 写**；工作台原则上只读，不反写 `registry.json`。
+- 工作台侧新动效先进 `staging/` 待入库目录，审核通过才进 `components/` 与 `registry.effects`（CMP-20 校验隔离）。
+- 统计数字不写死：跑完校验看 `reports/library-latest.json`、`reports/compat-latest.json`。
+- **发布门禁**：`npm run check`（= `node tests/validate-library.mjs` + `node tests/checks/validate-compat.mjs`）必须双 PASS；缺 `ajv` 时 compat 以退出码 2 报红，`skipped` 不算通过。
+- `schemaVersion` 保持 `1`。
+- 分类格式：现有 13 个字符串分类不动；**新增分类统一 `{ name, desc }`**（与 `paper` 一致）。
