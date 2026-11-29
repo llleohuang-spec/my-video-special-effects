@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { Gear } from "../../../components/Gear";
 import { DrawPath } from "../../../components/DrawPath";
 import { Counter } from "../../../components/Counter";
@@ -11,6 +11,11 @@ import { MapRoute } from "../../../components/MapRoute";
 import { MetricBar } from "../../../components/MetricBar";
 import { BoxedKeyword } from "../../../components/BoxedKeyword";
 import { Linkage } from "../../../components/Linkage";
+import { Camera } from "../../../components/Camera";
+import { PopUpBook } from "../../../components/PopUpBook";
+import { PageTurn } from "../../../components/PageTurn";
+import { PullTab } from "../../../components/PullTab";
+import { StopMotion } from "../../../components/StopMotion";
 import { earthAt } from "../../../data/astronomy";
 import { theme } from "../../../theme";
 
@@ -168,4 +173,72 @@ export const ComboMechanismExplain: React.FC = () => (
       style={{ position: "absolute", left: 740, bottom: 90 }}
     />
   </Stage>
+);
+
+/** combo-popup-reveal：平面 → 封面立起 → 五层 standee 逐层立起 → 立完再推近（PC-02：先动作后镜头） */
+export const ComboPopupReveal: React.FC = () => (
+  <StopMotion cadence={12} jitter={1} boil={0} grain={0} flicker={1} vignette={0.55}>
+    <Camera focus={[960, 540]} zoom={1}>
+      <PopUpBook
+        layers={["世界观·故事", "时间跨度", "时代背景", "画面风格", "节奏·声音"]}
+        startFrame={6}
+        coverFrames={24}
+        layerStagger={7}
+        layerFrames={18}
+        overshoot={1}
+      />
+    </Camera>
+  </StopMotion>
+);
+
+/** combo-paper-sequence：翻页建立新场景 → 五条拉条逐条滑出 → 标签扬起 → 勾选落下（PC-04：只有落点卡拍） */
+export const ComboPaperSequence: React.FC = () => (
+  <StopMotion cadence={12} jitter={1} boil={0} grain={0} flicker={1} vignette={0.5}>
+    <Sequence from={0} durationInFrames={90}>
+      <PageTurn pages={["上一页", "五个拉条 · 五个约束"]} startFrame={0} framesPerPage={60} direction="rtl" landBounce={6} />
+    </Sequence>
+    <Sequence from={48} durationInFrames={252}>
+      <PullTab
+        tabs={[
+          { label: "世界观·故事", pullAt: 12, checkAt: 30 },
+          { label: "时间跨度", pullAt: 42, checkAt: 60 },
+          { label: "时代背景", pullAt: 72, checkAt: 90 },
+          { label: "画面风格", pullAt: 102, checkAt: 120 },
+          { label: "节奏·声音", pullAt: 132, checkAt: 150 },
+        ]}
+        startFrame={0}
+        tabStep={4}
+        fan={7}
+        tagTilt={-26}
+      />
+    </Sequence>
+  </StopMotion>
+);
+
+/** combo-constraint-pull：五条约束依次拉出 → 结论词盖章（specific：选题/评审/立项题材） */
+export const ComboConstraintPull: React.FC = () => (
+  <StopMotion cadence={12} jitter={1} boil={0} grain={0} flicker={1} vignette={0.5}>
+    <PullTab
+      tabs={[
+        { label: "世界观·故事", pullAt: 30, checkAt: 52 },
+        { label: "时间跨度", pullAt: 96, checkAt: 118 },
+        { label: "时代背景", pullAt: 162, checkAt: 184 },
+        { label: "画面风格", pullAt: 228, checkAt: 250 },
+        { label: "节奏·声音", pullAt: 294, checkAt: 316 },
+      ]}
+      startFrame={0}
+      tabStep={5}
+      fan={7}
+      pullDistance={46}
+      tagTilt={-26}
+    />
+    <BoxedKeyword
+      text="五条全中，书才立得住"
+      startFrame={336}
+      fontSize={76}
+      from="bottom"
+      note="约束 = 门槛"
+      style={{ position: "absolute", left: 520, top: 120 }}
+    />
+  </StopMotion>
 );

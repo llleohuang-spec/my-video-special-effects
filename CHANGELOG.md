@@ -4,6 +4,32 @@
 
 > 说明：0.3.0 之前的版本没有单独的 CHANGELOG 文件。下面的 0.2.x 条目是 2026-11-29 依据 `registry.json` 的 `version`/`updatedAt` 与文件时间戳**追溯补记**的，只记录当时可核实的状态，不补写未记录的过程。
 
+## [0.6.0] - 2026-11-29
+
+纸艺与定格：复刻 nolangz/popup-book-constraints（立体书 / 纸张翻页 / 折叠 / 拉条 / 定格质感）。
+
+### 新增
+
+- **组件（5）**：`PopUpBook`（封面绕书脊立起 + 多层 standee 逐层升起）、`PageTurn`（抬升 → 翻转 → 落页回弹）、`FoldPop`（手风琴折线展开 / 绕底边立片）、`PullTab`（滑出 → 标签扬 → 勾选）、`StopMotion`（握持节奏 / 逐帧抖动 / 边缘沸腾 / 纸纹 / 曝光闪烁 / 暗角）
+- **规则**：`rules/paper-craft.md`，PC-01 ~ PC-08（一镜一个纸张动作、先动作后镜头、纸层要有前后差、只有落点卡拍…），规则编号 81 → **89**（11 份文件）
+- **案例**：G-04 立体书五层展开、G-05 翻页 + 拉条序列、B-10 纸层同时塔陷（12 → **15**）
+- **组合**：`combo-popup-reveal`（通用）、`combo-paper-sequence`（通用）、`combo-constraint-pull`（专项），组合 4 → **7**（通用 4 + 专项 3），三个新组合均已实渲染 MP4（240 / 300 / 420 帧）
+- **音频**：`audio/index.json` 收入 2 条受限索引（`sfx-paper-foley`、`bgm-music-box`，`path: null`、`redistributable: false`）；`audio/links.json` 补 5 条音画推荐（29 → **34**，全库无默认静音项）
+- **归档**：`projects/popup-book-constraints/`（main @ `2663a5e`，27 个文件 / 2.3 MB，含 `ARCHIVE-NOTE.md`；因上游无 LICENSE，`assets/audio/` 未入库）
+- **预览**：`previews/{popup-book,page-turn,fold-pop,pull-tab,stop-motion}.png` + `previews/combinations/*.png|.mp4`
+
+### 测试
+
+- `hyperframes check`（0.8.64）：exit 0，lint 0 / runtime 0 / layout 125 帧 0 issue
+- `hyperframes render`：459 帧 / 12 fps / 1920×1080 / 38.25 s / H.264 + AAC
+- `tsc --noEmit`：0 error；5 个组件静帧 + 3 个组组合镜头实渲染通过
+- `node tests/validate-library.mjs`：PASS，1684 项检查 / 0 失败 / 0 警告
+
+### 已知限制
+
+- `stop-motion` 的 `boil > 0` / `grain > 0` 在 1080p 长片渲染时会使 Remotion 浏览器进程崩溃（静帧不受影响），组合镜头已置 0
+- 上游**无许可证**（All rights reserved），任何对外使用前需向作者取得授权；字体未逐个下载授权文件核对
+
 ## [0.5.1] - 2026-11-29
 
 口径修正：**默认全音效**（用户 2026-11-29 明确「制作的视频默认都是全音效」）。

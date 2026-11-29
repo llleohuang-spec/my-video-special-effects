@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "name": "AI Motion Studio 音频资源库",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "updatedAt": "2026-11-29",
-  "status": "empty",
-  "statusNote": "索引与工具链已就绪，尚未收入任何真实音频文件；assets 为空是真实状态，不得用占位音频充数。",
+  "status": "partial",
+  "statusNote": "已收入 2 条真实音频（立体书拟音组、八音盒配乐），均为上游受限资源：path 为 null、redistributable=false，只保留索引与分析结论，字节不得入库。",
   "categories": [
     {
       "id": "transition",
@@ -121,12 +121,136 @@
     "music": "bgm-<mood>-<bpm>-<variant>，如 bgm-tense-120-main",
     "rule": "同一素材不同长度用 -short/-long 后缀；同素材不同调性用 -dark/-bright；不复用旧编号"
   },
-  "assets": [],
+  "assets": [
+    {
+      "id": "sfx-paper-foley",
+      "name": "纸艺拟音组（立体书）",
+      "category": "mechanical",
+      "path": null,
+      "format": "wav",
+      "durationSec": 38.2,
+      "sampleRate": 48000,
+      "channels": 2,
+      "tags": {
+        "mood": [
+          "纸感",
+          "手作",
+          "轻快"
+        ],
+        "character": [
+          "短促",
+          "颗粒",
+          "宽立体声"
+        ]
+      },
+      "useFor": [
+        "翻页",
+        "折纸",
+        "拉条滑出",
+        "盖章落点",
+        "卡片棘轮"
+      ],
+      "notFor": [
+        "需要真实环境音的写实场景",
+        "需要持续底噪的长镜头"
+      ],
+      "sync": {
+        "targetComponents": [
+          "popup-book",
+          "page-turn",
+          "fold-pop",
+          "pull-tab"
+        ],
+        "offsetMs": 0
+      },
+      "gain": {
+        "recommendedDb": -5.5,
+        "peakDbfs": -5.5,
+        "lufsIntegrated": null
+      },
+      "license": {
+        "type": "受限（上游未声明许可证，All rights reserved）",
+        "author": "nolangz/popup-book-constraints",
+        "source": "https://github.com/nolangz/popup-book-constraints",
+        "redistributable": false,
+        "evidence": "仓库根目录无 LICENSE 文件，package.json 与 README 均未声明许可；音频由 scripts/sound.mjs 程序化合成（无第三方采样）"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "1acf24eee2ed77b4055413bdb6a72ec83c3f3b08325bc2f666f4a7d28abd84ea"
+      },
+      "tested": {
+        "status": "passed",
+        "note": "ffprobe 48000 Hz / 2ch / 38.200 s；volumedetect 峰值 -5.5 dBFS，均值 -31.6 dB",
+        "date": "2026-11-29"
+      }
+    },
+    {
+      "id": "bgm-music-box",
+      "name": "八音盒叙事配乐",
+      "category": "music",
+      "path": null,
+      "format": "wav",
+      "durationSec": 38.2,
+      "sampleRate": 48000,
+      "channels": 2,
+      "tags": {
+        "mood": [
+          "温暖",
+          "怀旧",
+          "克制"
+        ],
+        "character": [
+          "八音盒",
+          "颗粒",
+          "弱动态"
+        ]
+      },
+      "useFor": [
+        "纸艺/定格风格叙事",
+        "需要怀旧底色的科普",
+        "结尾情绪回落"
+      ],
+      "notFor": [
+        "快节奏卡点段落",
+        "需要强低频的科技题材"
+      ],
+      "sync": {
+        "targetComponents": [
+          "popup-book",
+          "stop-motion"
+        ],
+        "offsetMs": 0
+      },
+      "gain": {
+        "recommendedDb": -15.6,
+        "peakDbfs": -15.6,
+        "lufsIntegrated": null
+      },
+      "license": {
+        "type": "受限（上游未声明许可证，All rights reserved）",
+        "author": "nolangz/popup-book-constraints",
+        "source": "https://github.com/nolangz/popup-book-constraints",
+        "redistributable": false,
+        "evidence": "仓库根目录无 LICENSE 文件，package.json 与 README 均未声明许可；音频由 scripts/sound.mjs 程序化合成（无第三方采样）"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "7d35384dd23476fef05afb9f50f12a09dfa47ab442bff031847ee15e4c118698"
+      },
+      "tested": {
+        "status": "passed",
+        "note": "ffprobe 48000 Hz / 2ch / 38.200 s；volumedetect 峰值 -15.6 dBFS，均值 -33.6 dB；与 foley 风格同源（合成器）",
+        "date": "2026-11-29"
+      }
+    }
+  ],
   "counts": {
-    "total": 0,
-    "byCategory": {},
-    "redistributable": 0,
-    "localOnly": 0
+    "total": 2,
+    "byCategory": {
+      "mechanical": 1,
+      "music": 1
+    }
   },
   "pipeline": {
     "ingest": "tests/audio/ingest.mjs <file> --category <id> --license <type> 生成条目草稿",

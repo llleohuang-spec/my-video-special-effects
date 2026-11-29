@@ -1,0 +1,98 @@
+{
+  "id": "combo-paper-sequence",
+  "name": "翻页 + 拉条的清单式递进",
+  "scope": "general",
+  "scopeNote": "通用方法：先翻页建立“换了一个场景”，再用拉条逐条展开条件；卡点只落在翻页与勾选。可迁移到任何清单式递进题材。",
+  "summary": "纸页翻过 → 新页上五条拉条逐条滑出 → 标签扬起 → 勾选落下，每条间隔 15 帧。",
+  "durationInFrames": 300,
+  "fps": 30,
+  "layers": [
+    {
+      "effect": "page-turn",
+      "role": "primary",
+      "from": 0,
+      "durationInFrames": 60,
+      "props": {
+        "pages": [
+          "上一页",
+          "五个拉条 · 五个约束"
+        ],
+        "framesPerPage": 28,
+        "direction": "rtl",
+        "landBounce": 6
+      }
+    },
+    {
+      "effect": "pull-tab",
+      "role": "primary",
+      "from": 48,
+      "durationInFrames": 252,
+      "props": {
+        "tabs": [
+          {
+            "label": "世界观·故事",
+            "pullAt": 60,
+            "checkAt": 78
+          },
+          {
+            "label": "时间跨度",
+            "pullAt": 90,
+            "checkAt": 108
+          },
+          {
+            "label": "时代背景",
+            "pullAt": 120,
+            "checkAt": 138
+          },
+          {
+            "label": "画面风格",
+            "pullAt": 150,
+            "checkAt": 168
+          },
+          {
+            "label": "节奏·声音",
+            "pullAt": 180,
+            "checkAt": 198
+          }
+        ],
+        "tabStep": 4,
+        "fan": 7,
+        "tagTilt": -26
+      }
+    },
+    {
+      "effect": "stop-motion",
+      "role": "accent",
+      "from": 0,
+      "durationInFrames": 300,
+      "props": {
+        "cadence": 12,
+        "jitter": 1,
+        "boil": 0.8,
+        "grain": 1,
+        "flicker": 1,
+        "vignette": 0.5
+      }
+    }
+  ],
+  "rules": [
+    "PC-01",
+    "PC-04",
+    "PC-05",
+    "PC-08",
+    "AS-05"
+  ],
+  "components": [
+    "page-turn",
+    "pull-tab",
+    "stop-motion"
+  ],
+  "tested": {
+    "status": "passed",
+    "compositionId": "ComboPaperSequence",
+    "frames": 300,
+    "sha256": "c3bd27aa19e74962a9fd5083bcee3201c33d5dfdd096b691ad22586bf43815f5",
+    "poster": "previews/combinations/ComboPaperSequence.png",
+    "note": "实际渲染 300 帧 10.0 秒，1920x1080/30fps；Remotion 4.0.547，concurrency=2"
+  }
+}

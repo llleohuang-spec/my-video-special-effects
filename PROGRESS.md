@@ -1,7 +1,7 @@
 # 进度（PROGRESS）
 
 > 任何 AI 接手前先读这一页。**版本号以本文件与 `registry.json` 的 `version` 为准**，两者必须一致。
-> 最后更新：2026-11-29 ｜ 当前版本：**0.5.1**
+> 最后更新：2026-11-29 ｜ 当前版本：**0.6.0**
 
 ---
 
@@ -9,10 +9,10 @@
 
 | 项 | 值 |
 |---|---|
-| 版本 | 0.5.1（口径修正：默认全音效） |
-| 上一版本 | 0.5.0（已推送 GitHub，提交 `b6a8222`） |
-| 目标 | 音频资源库 + 视频动效复刻规范 + 跨 AI 交接文档 |
-| 状态 | 本地已提交，**未推送**（用户要求本轮不推送） |
+| 版本 | 0.6.0（纸艺与定格：popup-book-constraints 复刻） |
+| 上一版本 | 0.5.1（已推送 GitHub，提交 `e9b5d1e`） |
+| 目标 | 纸艺/定格动效 + 上游工程归档与授权核查 |
+| 状态 | 已推送 GitHub `main` + 标签 `v0.6.0`（2026-11-29 用户确认） |
 
 ---
 
@@ -20,11 +20,11 @@
 
 ### 2.1 知识库主体（0.1.0 – 0.4.0）
 
-- [x] `components/` 29 个 Remotion 组件，13 个分类全部非空
-- [x] `effects/` 29 份效果文档（目的、适用/不适用、参数、依赖、组合）
-- [x] `rules/` 10 个文件、**81 条编号**（含 4 条别名）
+- [x] `components/` 34 个 Remotion 组件，14 个分类全部非空
+- [x] `effects/` 34 份效果文档（目的、适用/不适用、参数、依赖、组合）
+- [x] `rules/` 11 个文件、**89 条编号**（含 4 条别名）
 - [x] `cases/` 12 个（好 3 / 坏 9，全部 `derived`）
-- [x] `combinations/` 4 个组合镜头，全部实渲染 MP4 且 `tested.status: passed`
+- [x] `combinations/` 7 个组合镜头，全部实渲染 MP4 且 `tested.status: passed`
 - [x] `tests/checks/run-checks.mjs` 13 项画面检查 + 正反例 fixture
 - [x] `registry.json` 机器可读索引（0.4.0 起含 combinations / tests）
 - [x] K-01/K-02/K-03 三个已知缺陷：2 个已修，1 个已通过 `accentInk` 解决
@@ -32,7 +32,7 @@
 ### 2.2 本次 0.5.0
 
 - [x] `audio/` 目录：`index.json`（9 分类 + 响度标准 + 命名规则）、`schema.json`、`_template.json`、`README.md`
-- [x] `audio/links.json`：29 个动效逐个给出音频推荐（**默认全音效，全部有推荐，无默认静音项**）
+- [x] `audio/links.json`：34 个动效逐个给出音频推荐（**默认全音效，全部有推荐，无默认静音项**）
 - [x] `audio/combinations.json`：4 个音画组合蓝图（切点 whoosh、齿轮运转、色块盖章、BGM 卡点），`auditStatus: spec`
 - [x] `tests/audio/analyze.mjs`：容器/时长/采样率/声道/比特率/峰值/RMS/LUFS/真峰值/BPM/拍点/静音段/能量段落
 - [x] `tests/audio/ingest.mjs`：dry-run 生成条目 + `--write` 写索引（sha256 去重、编号冲突拦截）
@@ -42,7 +42,7 @@
 - [x] `references/video-replication.md`（视频动效复刻规范）
 - [x] `references/audio-library.md`（音频库技术说明与调用方式）
 - [x] `HANDOVER.md`（跨 AI 交接）＋ 本文件
-- [x] `registry.json` 0.5.0：新增 `audio` 段、`tests.audio`、规则计数 76 → 81
+- [x] `registry.json` 0.6.0：新增 `paper` 分类、5 个动效、`paper-craft.md`、规则计数 81 → 89、组合 4 → 7、音频 assets 2 条受限索引
 
 ---
 

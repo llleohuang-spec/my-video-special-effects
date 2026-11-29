@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "updatedAt": "2026-11-29",
   "summary": "29 个动效的音频推荐。默认全音效：每个动效都有推荐声音，不存在「默认静音」的动效。",
   "conventions": {
@@ -513,12 +513,133 @@
       "why": "连杆运动配周期性机械声，周期与曲柄角速度一致；死点位置给轻微顿挫",
       "conditions": "讲解关节受力时降低到 -20 dB 保留人声",
       "avoid": []
+    },
+    {
+      "effectId": "popup-book",
+      "effectName": "立体书展开",
+      "recommend": [
+        {
+          "category": "mechanical",
+          "offsetMs": 0,
+          "offsetFrames": 0,
+          "gainDb": -6,
+          "why": "每层立起落点配一声纸片挺立（foley 轨对应事件），封面打开配纸面滑动"
+        },
+        {
+          "category": "ui-prompt",
+          "offsetMs": -33,
+          "offsetFrames": -1,
+          "gainDb": -12,
+          "why": "立完最后一层给一个极轻的确认提示，告诉观众“就到这”"
+        }
+      ],
+      "silence": false,
+      "why": "纸艺动作本身有声音，默认全音效；一镜之内只允许主动作发声",
+      "conditions": "每层一个拟音，但整体压到 -6 dB 以下；层数超过 5 时改为 2–3 个分组落点",
+      "avoid": [
+        "每层打一个重拍",
+        "叠三层以上的纸声"
+      ]
+    },
+    {
+      "effectId": "page-turn",
+      "effectName": "纸张翻页",
+      "recommend": [
+        {
+          "category": "ui-prompt",
+          "offsetMs": -50,
+          "offsetFrames": -1,
+          "gainDb": -10,
+          "why": "翻页起手配纸面摩擦，落页配一声轻扣"
+        },
+        {
+          "category": "impact",
+          "offsetMs": 0,
+          "offsetFrames": 0,
+          "gainDb": -8,
+          "why": "落页瞬间是重拍，用短促接触声对齐"
+        }
+      ],
+      "silence": false,
+      "why": "翻页是“换场景”的信号，观众需要听到它",
+      "conditions": "落页声必须与画面落页同帧；过程声可提前 1–2 帧",
+      "avoid": [
+        "翻起时加重音",
+        "连续翻页每页都打重拍"
+      ]
+    },
+    {
+      "effectId": "fold-pop",
+      "effectName": "折叠弹出",
+      "recommend": [
+        {
+          "category": "mechanical",
+          "offsetMs": 0,
+          "offsetFrames": 0,
+          "gainDb": -8,
+          "why": "每片展开配一声折纸展开；折角越大声音越厚"
+        }
+      ],
+      "silence": false,
+      "why": "折叠是有物理摩擦的动作，静音会显得假",
+      "conditions": "片数 ≤ 6 时每片一声；超过 6 片改为每两片一声",
+      "avoid": [
+        "每片都用同一个采样（会变成机关枪）"
+      ]
+    },
+    {
+      "effectId": "pull-tab",
+      "effectName": "拉条机关",
+      "recommend": [
+        {
+          "category": "mechanical",
+          "offsetMs": -66,
+          "offsetFrames": -2,
+          "gainDb": -9,
+          "why": "纸片滑出配短机械声，滑到位再收"
+        },
+        {
+          "category": "impact",
+          "offsetMs": 0,
+          "offsetFrames": 0,
+          "gainDb": -10,
+          "why": "标签扬起与勾选的瞬间各给一个极短接触声"
+        }
+      ],
+      "silence": false,
+      "why": "拉条是“触发”的隐喻，需要听到机关动作",
+      "conditions": "每条一个滑出声 + 一个勾选声；3 秒内不超过 5 组",
+      "avoid": [
+        "滑出过程加长混响",
+        "勾选声盖过人声"
+      ]
+    },
+    {
+      "effectId": "stop-motion",
+      "effectName": "定格质感",
+      "recommend": [
+        {
+          "category": "ambience",
+          "offsetMs": 0,
+          "offsetFrames": 0,
+          "gainDb": -22,
+          "why": "定格风格需要一层极低的房间底噪，否则颗粒感会显得廉价"
+        }
+      ],
+      "silence": false,
+      "why": "质感层不主动发声，只负责底层空气感",
+      "conditions": "底噪压到 -22 dB 以下；纯白背景可不加",
+      "avoid": [
+        "底噪盖过拟音",
+        "用音乐替代环境声"
+      ]
     }
   ],
   "counts": {
     "effects": 29,
     "withAudioRecommendation": 29,
     "silenceByDefault": 0,
-    "note": "默认全音效：withAudioRecommendation = effects = 29，silenceByDefault = 0"
+    "note": "默认全音效：withAudioRecommendation = effects = 29，silenceByDefault = 0",
+    "items": 34
   }
 }

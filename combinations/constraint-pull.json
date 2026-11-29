@@ -1,0 +1,95 @@
+{
+  "id": "combo-constraint-pull",
+  "name": "五条约束的拉条揭示",
+  "scope": "specific",
+  "scopeNote": "专项方案：用于“多个条件同时成立才成立”的题材（选题、评审、约束、立项）。核心是把抽象条件变成可数的物理机关。",
+  "summary": "五个拉条依次拉出，每条对应一个可验证条件，最后打上结论章。",
+  "durationInFrames": 420,
+  "fps": 30,
+  "layers": [
+    {
+      "effect": "pull-tab",
+      "role": "primary",
+      "from": 0,
+      "durationInFrames": 420,
+      "props": {
+        "tabs": [
+          {
+            "label": "世界观·故事",
+            "pullAt": 30,
+            "checkAt": 52
+          },
+          {
+            "label": "时间跨度",
+            "pullAt": 96,
+            "checkAt": 118
+          },
+          {
+            "label": "时代背景",
+            "pullAt": 162,
+            "checkAt": 184
+          },
+          {
+            "label": "画面风格",
+            "pullAt": 228,
+            "checkAt": 250
+          },
+          {
+            "label": "节奏·声音",
+            "pullAt": 294,
+            "checkAt": 316
+          }
+        ],
+        "tabStep": 5,
+        "fan": 7,
+        "pullDistance": 46,
+        "tagTilt": -26
+      }
+    },
+    {
+      "effect": "boxed-keyword",
+      "role": "accent",
+      "from": 336,
+      "durationInFrames": 84,
+      "props": {
+        "text": "五条全中，书才立得住",
+        "fontSize": 76,
+        "note": "约束 = 门槛"
+      }
+    },
+    {
+      "effect": "stop-motion",
+      "role": "secondary",
+      "from": 0,
+      "durationInFrames": 420,
+      "props": {
+        "cadence": 12,
+        "jitter": 1,
+        "boil": 0.8,
+        "grain": 1,
+        "flicker": 1,
+        "vignette": 0.5
+      }
+    }
+  ],
+  "rules": [
+    "PC-01",
+    "PC-04",
+    "PC-05",
+    "PC-08",
+    "VC-03"
+  ],
+  "components": [
+    "pull-tab",
+    "boxed-keyword",
+    "stop-motion"
+  ],
+  "tested": {
+    "status": "passed",
+    "compositionId": "ComboConstraintPull",
+    "frames": 420,
+    "sha256": "a08e20262fde50c21ed3e42058b1a3f8f26569c36a69b53f4f327949717f0164",
+    "poster": "previews/combinations/ComboConstraintPull.png",
+    "note": "实际渲染 420 帧 14.0 秒，1920x1080/30fps；Remotion 4.0.547，concurrency=2"
+  }
+}

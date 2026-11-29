@@ -1,7 +1,7 @@
 ---
 name: motion-library
 description: 从个人动效库中选择、组合、应用并验收已验证的 Remotion 组件与设计规范，避免随机堆叠特效；含规则库、案例库、音效与背景音乐资源、参考视频复刻流程与规则升级流程。
-version: 0.5.1
+version: 0.6.0
 updated: 2026-11-29
 ---
 
@@ -96,7 +96,7 @@ node tests\validate-library.mjs
 
 ## 音频：什么时候加声音
 
-1. 先查 `audio/links.json` 里该动效的 `recommend`。**默认全音效**：29 个动效全部有推荐声音，`silence` 均为 `false`；只有未来确需留白才会标 `true` 并写明理由。
+1. 先查 `audio/links.json` 里该动效的 `recommend`。**默认全音效**：34 个动效全部有推荐声音，`silence` 均为 `false`；只有未来确需留白才会标 `true` 并写明理由。
 2. 有推荐时，`recommend[0].category` 给出音频分类，`offsetFrames` 是相对画面关键帧的偏移（负 = 提前）。
 3. 从 `audio/index.json` 的 `assets` 里按分类取文件；**`assets` 为空表示还没有素材**，此时只能写"待补音频"，不能编造文件名。
 4. 响度按 `AS-07`：**-16 LUFS / ≤ -1 dBTP / 音效 -6 dBFS 是默认目标，可调**（按视频类型与听感调整，不削波、不盖住关键信息）；旁白相关参数当前不启用。
@@ -148,7 +148,7 @@ node tests\validate-library.mjs
 - `HANDOVER.md` — 跨 AI 交接说明（接手第一个读）
 - `PROGRESS.md` — 版本、进度、待测试、待确认
 - `AGENTS.md` — 长期维护契约（必读）
-- `rules/` — 10 份设计规范、81 条编号（含 `audio-sync.md` AS-01 ~ AS-10）
+- `rules/` — 11 份设计规范、89 条编号（含 `audio-sync.md` AS-01 ~ AS-10）
 - `cases/` — 好/坏案例（全部 `derived`）
 - `audio/` — 音频索引、动效音频推荐、音画组合、分析与入库工具
 - `feedback/` — 规则状态

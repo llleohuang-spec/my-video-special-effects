@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "AI Motion Studio 个人动效库",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "updatedAt": "2026-11-29",
   "repository": "https://github.com/llleohuang-spec/my-video-special-effects",
   "licensePolicy": "只收录本项目原创或许可证明确的资源；来源不明的一律不入库。",
@@ -18,7 +18,11 @@
     "data": "数据",
     "maps": "地图",
     "audio-reactive": "音频响应",
-    "utility": "工具"
+    "utility": "工具",
+    "paper": {
+      "name": "纸艺与定格",
+      "desc": "立体书、翻页、折叠、拉条、定格质感"
+    }
   },
   "indices": {
     "effects": "effects/",
@@ -2571,6 +2575,567 @@
         "ground": "200–500"
       },
       "renderCost": "low（每帧解析求解）"
+    },
+    {
+      "id": "popup-book",
+      "name": "立体书展开",
+      "category": "paper",
+      "component": "components/PopUpBook.tsx",
+      "exportName": "PopUpBook",
+      "summary": "封面绕书脊立起，多层纸 standee 依次从平躺立起，把“层层叠加的约束”做成可看见的物理动作。",
+      "purpose": [
+        "多层次递进",
+        "从平面到立体的概念转折",
+        "开场/收尾用一个动作概括全篇"
+      ],
+      "notFor": [
+        "单一概念的简单说明",
+        "底层内容会被字压住的竖屏纵深",
+        "已有大幅镜头运动时叠加"
+      ],
+      "params": [
+        {
+          "name": "layers",
+          "type": "string[]",
+          "desc": "每层标签，从下往上"
+        },
+        {
+          "name": "open",
+          "type": "number",
+          "desc": "封面 0–1 进度；不传按帧自动播放"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0,
+          "desc": "起始帧"
+        },
+        {
+          "name": "coverFrames",
+          "type": "number",
+          "default": 24,
+          "desc": "封面打开帧数"
+        },
+        {
+          "name": "layerStagger",
+          "type": "number",
+          "default": 7,
+          "desc": "相邻两层立起帧间隔"
+        },
+        {
+          "name": "layerFrames",
+          "type": "number",
+          "default": 18,
+          "desc": "每层立起帧数"
+        },
+        {
+          "name": "overshoot",
+          "type": "number",
+          "default": 1,
+          "desc": "back 过冲幅度"
+        },
+        {
+          "name": "perspective",
+          "type": "number",
+          "default": 1600,
+          "desc": "透视距离（px）"
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "default": 1180,
+          "desc": "书本宽度"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": 720,
+          "desc": "书本高度"
+        }
+      ],
+      "duration": [
+        1.5,
+        4
+      ],
+      "intensity": "medium",
+      "easing": "封面 out(cubic)，立层 out(back(1.7))",
+      "beatFit": {
+        "strong": true,
+        "note": "每层落点可卡拍，但按语义分 2–3 组，不要每层都卡"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "上游无许可证（All rights reserved）；本项目重写实现，未复制上游代码",
+      "source": "v0.6.0 新增（复刻自 nolangz/popup-book-constraints @ 2663a5e（上游未声明许可证；组件为本项目重写实现））",
+      "version": "1.0.0",
+      "preview": "previews/popup-book.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 45,
+        "note": "tsc 通过；previews/popup-book.png 由 Remotion still 实渲染（frame=45）",
+        "source": "2026-11-29 Remotion still"
+      },
+      "addedAt": "2026-11-29",
+      "container": "AbsoluteFill",
+      "solves": "多层条件用文字排不下，需要让观众“数得出有几层”",
+      "knowledge": [
+        "立体书",
+        "纸艺",
+        "逐层递进",
+        "方法论"
+      ],
+      "stage": "概念展开 / 结尾总结",
+      "paramRanges": {
+        "coverFrames": "18–36",
+        "layerStagger": "5–10",
+        "layerFrames": "12–24",
+        "overshoot": "0–1.2"
+      },
+      "renderCost": "medium（CSS 3D 变换 + 每层阴影）",
+      "combos": [
+        "combo-popup-reveal",
+        "combo-constraint-pull"
+      ],
+      "conflicts": [
+        "与 stop-motion 同用时抖动幅度需降到 0.6 以下",
+        "与 camera 同用时必须错开时间，先动作后镜头（PC-02）"
+      ]
+    },
+    {
+      "id": "page-turn",
+      "name": "纸张翻页",
+      "category": "paper",
+      "component": "components/PageTurn.tsx",
+      "exportName": "PageTurn",
+      "summary": "纸页绕书脊翻转 180°，带抬升、投影与落页回弹，用来做“翻篇”这个动作本身。",
+      "purpose": [
+        "章节/阶段/版本切换",
+        "之前与之后的对比",
+        "清单逐页展开"
+      ],
+      "notFor": [
+        "快速蒙太奇",
+        "无前后关系的两个静态画面",
+        "字很小的竖屏"
+      ],
+      "params": [
+        {
+          "name": "pages",
+          "type": "string[]",
+          "desc": "页码标签，至少 2 页"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0,
+          "desc": "起始帧"
+        },
+        {
+          "name": "framesPerPage",
+          "type": "number",
+          "default": 26,
+          "desc": "每翻一页帧数"
+        },
+        {
+          "name": "direction",
+          "type": "rtl | ltr",
+          "default": "rtl",
+          "desc": "翻页方向"
+        },
+        {
+          "name": "lift",
+          "type": "number",
+          "default": 34,
+          "desc": "抬起高度（px）"
+        },
+        {
+          "name": "shadow",
+          "type": "number",
+          "default": 0.55,
+          "desc": "书脊阴影强度"
+        },
+        {
+          "name": "landBounce",
+          "type": "number",
+          "default": 6,
+          "desc": "落页回弹幅度（px）"
+        }
+      ],
+      "duration": [
+        0.7,
+        1.2
+      ],
+      "intensity": "medium",
+      "easing": "inOut(cubic)，落地后 0.1 秒回弹",
+      "beatFit": {
+        "strong": true,
+        "note": "只有落页卡重拍，翻起过程不卡"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "上游无许可证（All rights reserved）；本项目重写实现",
+      "source": "v0.6.0 新增（复刻自 nolangz/popup-book-constraints @ 2663a5e（上游未声明许可证；组件为本项目重写实现））",
+      "version": "1.0.0",
+      "preview": "previews/page-turn.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 45,
+        "note": "tsc 通过；previews/page-turn.png 实渲染（frame=45 已落页）",
+        "source": "2026-11-29 Remotion still"
+      },
+      "addedAt": "2026-11-29",
+      "container": "AbsoluteFill",
+      "solves": "章节切换需要“翻篇”的物理暗示，硬切会丢因果",
+      "knowledge": [
+        "翻页",
+        "章节",
+        "纸艺",
+        "前后对比"
+      ],
+      "stage": "段落切换",
+      "paramRanges": {
+        "framesPerPage": "21–36",
+        "lift": "20–48",
+        "landBounce": "0–10",
+        "shadow": "0.3–0.8"
+      },
+      "renderCost": "low（单层 3D 变换）",
+      "combos": [
+        "combo-paper-sequence"
+      ],
+      "conflicts": [
+        "与 wipe 同时用会重复表达变化，二选一"
+      ]
+    },
+    {
+      "id": "fold-pop",
+      "name": "折叠弹出",
+      "category": "paper",
+      "component": "components/FoldPop.tsx",
+      "exportName": "FoldPop",
+      "summary": "手风琴沿折线展开，或纸片绕底边立起，把一个整体拆成“逐片出现”的结构。",
+      "purpose": [
+        "时间轴/工序/步骤",
+        "多方案并列",
+        "从折到展的过程感"
+      ],
+      "notFor": [
+        "片数超过 8",
+        "需要同时看图对比细节",
+        "竖屏纵深展开"
+      ],
+      "params": [
+        {
+          "name": "panels",
+          "type": "{label,color?}[]",
+          "desc": "每片标签与强调色"
+        },
+        {
+          "name": "mode",
+          "type": "accordion | standee",
+          "default": "accordion",
+          "desc": "折线展开 / 绕底边立起"
+        },
+        {
+          "name": "foldAngle",
+          "type": "number",
+          "default": 52,
+          "desc": "折叠角度（度）"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0,
+          "desc": "起始帧"
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "default": 8,
+          "desc": "相邻两片间隔帧"
+        },
+        {
+          "name": "framesPerPanel",
+          "type": "number",
+          "default": 16,
+          "desc": "每片展开帧数"
+        }
+      ],
+      "duration": [
+        1,
+        3
+      ],
+      "intensity": "medium",
+      "easing": "out(back(1.35))",
+      "beatFit": {
+        "strong": true,
+        "note": "每片可卡一拍，但不超过 6 片每拍一片"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "上游无许可证（All rights reserved）；本项目重写实现",
+      "source": "v0.6.0 新增（复刻自 nolangz/popup-book-constraints @ 2663a5e（上游未声明许可证；组件为本项目重写实现））",
+      "version": "1.0.0",
+      "preview": "previews/fold-pop.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 45,
+        "note": "tsc 通过；previews/fold-pop.png 实渲染（frame=45）",
+        "source": "2026-11-29 Remotion still"
+      },
+      "addedAt": "2026-11-29",
+      "container": "AbsoluteFill",
+      "solves": "并列结构用淡入会丢“片与片”的关系，需要折线的物理感",
+      "knowledge": [
+        "手风琴",
+        "折叠",
+        "时间轴",
+        "并列结构"
+      ],
+      "stage": "结构拆解",
+      "paramRanges": {
+        "foldAngle": "35–65",
+        "stagger": "6–12",
+        "framesPerPanel": "12–20",
+        "panelWidth": "180–320"
+      },
+      "renderCost": "low–medium（逐片 3D 变换）",
+      "combos": [],
+      "conflicts": [
+        "片数超过 6 时不要每片卡拍，会变成闪屏"
+      ]
+    },
+    {
+      "id": "pull-tab",
+      "name": "拉条机关",
+      "category": "paper",
+      "component": "components/PullTab.tsx",
+      "exportName": "PullTab",
+      "summary": "纸片从书里滑出、标签扬起、勾选落下，把“逐条触发”的动作变成可数的机关。",
+      "purpose": [
+        "清单式递进",
+        "拉一下才知道的揭示",
+        "物理交互暗示"
+      ],
+      "notFor": [
+        "超过 5 条",
+        "需要同时对比全部条目",
+        "纯数据图表"
+      ],
+      "params": [
+        {
+          "name": "tabs",
+          "type": "{label,pullAt?,checkAt?}[]",
+          "desc": "每条标签与拉出/勾选帧"
+        },
+        {
+          "name": "startFrame",
+          "type": "number",
+          "default": 0,
+          "desc": "第一条滑出帧"
+        },
+        {
+          "name": "tabStep",
+          "type": "number",
+          "default": 4,
+          "desc": "相邻两条间隔帧"
+        },
+        {
+          "name": "pullDistance",
+          "type": "number",
+          "default": 46,
+          "desc": "拉出距离（px）"
+        },
+        {
+          "name": "tagTilt",
+          "type": "number",
+          "default": -26,
+          "desc": "标签最终仰角（度）"
+        },
+        {
+          "name": "fan",
+          "type": "number",
+          "default": 7,
+          "desc": "扇形张开角（度）"
+        }
+      ],
+      "duration": [
+        2,
+        6
+      ],
+      "intensity": "low",
+      "easing": "滑出 out(cubic)，标签 out(back(1.6))，勾选 out(back(2.2))",
+      "beatFit": {
+        "strong": true,
+        "note": "每次“拉”可卡拍，3 秒内不超过 5 次"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "上游无许可证（All rights reserved）；本项目重写实现",
+      "source": "v0.6.0 新增（复刻自 nolangz/popup-book-constraints @ 2663a5e（上游未声明许可证；组件为本项目重写实现））",
+      "version": "1.0.0",
+      "preview": "previews/pull-tab.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 45,
+        "note": "tsc 通过；previews/pull-tab.png 实渲染（frame=45）",
+        "source": "2026-11-29 Remotion still"
+      },
+      "addedAt": "2026-11-29",
+      "container": "AbsoluteFill",
+      "solves": "多个并列条件需要一个可数的递进动作，而不是一次性铺满",
+      "knowledge": [
+        "拉条",
+        "清单",
+        "约束条件",
+        "交互暗示"
+      ],
+      "stage": "条件逐条揭示",
+      "paramRanges": {
+        "tabStep": "4–6",
+        "pullDistance": "30–60",
+        "tagTilt": "-35 – -15",
+        "fan": "4–10"
+      },
+      "renderCost": "low",
+      "combos": [
+        "combo-paper-sequence",
+        "combo-constraint-pull"
+      ],
+      "conflicts": [
+        "与 audio-bars 同用时不要每根柱都配拉条音"
+      ]
+    },
+    {
+      "id": "stop-motion",
+      "name": "定格质感",
+      "category": "paper",
+      "component": "components/StopMotion.tsx",
+      "exportName": "StopMotion",
+      "summary": "把任何 Remotion 内容包成“手工拍摄”的质感：不规则握持、逐帧抖动、边缘沸腾、纸纹颗粒、曝光闪烁。",
+      "purpose": [
+        "定格/纸艺/手作风格",
+        "怀旧绘本感",
+        "让静止画面有呼吸"
+      ],
+      "notFor": [
+        "科技/数据/精密仪器",
+        "已经很快的剪辑",
+        "需要像素级稳定的图表对比"
+      ],
+      "params": [
+        {
+          "name": "cadence",
+          "type": "6 | 8 | 12 | 24",
+          "default": 12,
+          "desc": "握持节奏（12 = 一拍二）"
+        },
+        {
+          "name": "jitter",
+          "type": "number",
+          "default": 1,
+          "desc": "逐帧手放位移 0–2"
+        },
+        {
+          "name": "boil",
+          "type": "number",
+          "default": 1,
+          "desc": "边缘沸腾 0–2"
+        },
+        {
+          "name": "grain",
+          "type": "number",
+          "default": 1,
+          "desc": "纸纹颗粒 0–2"
+        },
+        {
+          "name": "flicker",
+          "type": "number",
+          "default": 1,
+          "desc": "曝光闪烁 0–2"
+        },
+        {
+          "name": "vignette",
+          "type": "number",
+          "default": 0.5,
+          "desc": "暗角 0–1"
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "default": 0,
+          "desc": "同页多层用不同种子"
+        }
+      ],
+      "duration": [
+        0.5,
+        60
+      ],
+      "intensity": "low",
+      "easing": "无（抖动不是叙事运动）",
+      "beatFit": {
+        "strong": false,
+        "note": "质感层不应参与卡点，卡点交给内容层"
+      },
+      "deps": [
+        "remotion",
+        "react"
+      ],
+      "license": "上游无许可证（All rights reserved）；本项目重写实现",
+      "source": "v0.6.0 新增（复刻自 nolangz/popup-book-constraints @ 2663a5e（上游未声明许可证；组件为本项目重写实现））",
+      "version": "1.0.0",
+      "preview": "previews/stop-motion.png",
+      "previewUsage": null,
+      "tested": {
+        "tsc": true,
+        "render": true,
+        "frame": 45,
+        "note": "tsc 通过；previews/stop-motion.png 实渲染（frame=45）",
+        "source": "2026-11-29 Remotion still"
+      },
+      "addedAt": "2026-11-29",
+      "container": "AbsoluteFill",
+      "solves": "CG 太干净，需要“不完美”的手作质感",
+      "knowledge": [
+        "定格动画",
+        "颗粒",
+        "抖动",
+        "纸艺"
+      ],
+      "stage": "全片质感层（仅关键镜头）",
+      "paramRanges": {
+        "jitter": "0–1.5",
+        "boil": "0–1.5",
+        "grain": "0–1.5",
+        "flicker": "0–1.5",
+        "vignette": "0–0.8"
+      },
+      "renderCost": "high（SVG 位移贴图 + 颗粒每帧重算，约普通镜头 2–3 倍）",
+      "combos": [
+        "combo-popup-reveal",
+        "combo-paper-sequence",
+        "combo-constraint-pull"
+      ],
+      "conflicts": [
+        "与 split-echo / ring-text 等高频动效同用会模糊字形",
+        "全片开启会显著拉长渲染时间"
+      ]
     }
   ],
   "rules": [
@@ -2804,6 +3369,26 @@
       "tiers": {
         "auto": 0
       }
+    },
+    {
+      "id": "paper-craft",
+      "title": "纸艺与定格规范",
+      "file": "rules/paper-craft.md",
+      "level": "强制",
+      "status": "active",
+      "codes": [
+        "PC-01",
+        "PC-02",
+        "PC-03",
+        "PC-04",
+        "PC-05",
+        "PC-06",
+        "PC-07",
+        "PC-08"
+      ],
+      "count": 8,
+      "sourceType": "user-brief",
+      "addedAt": "2026-11-29"
     }
   ],
   "cases": [
@@ -3027,6 +3612,48 @@
       "components": [
         "animated-text"
       ]
+    },
+    {
+      "id": "G-04",
+      "type": "good",
+      "sourceType": "derived",
+      "file": "cases/good/popup-book-reveal.md",
+      "title": "立体书五层展开",
+      "relatedRules": [
+        "PC-01",
+        "PC-02",
+        "PC-03",
+        "PC-04",
+        "VC-01"
+      ]
+    },
+    {
+      "id": "G-05",
+      "type": "good",
+      "sourceType": "derived",
+      "file": "cases/good/paper-page-sequence.md",
+      "title": "翻页 + 拉条序列",
+      "relatedRules": [
+        "PC-01",
+        "PC-04",
+        "PC-05",
+        "PC-08",
+        "AS-05"
+      ]
+    },
+    {
+      "id": "B-10",
+      "type": "bad",
+      "sourceType": "derived",
+      "file": "cases/bad/paper-stack-collision.md",
+      "title": "纸层同时塌陷",
+      "relatedRules": [
+        "PC-01",
+        "PC-02",
+        "PC-03",
+        "PC-04",
+        "VC-02"
+      ]
     }
   ],
   "combinations": [
@@ -3046,7 +3673,7 @@
         "resolution": "1920x1080",
         "fps": 30,
         "frames": 300,
-        "durationSec": 10.0,
+        "durationSec": 10,
         "sha256": "a813c71ecf9479fd2a0de83bbf638c2405cdbb0a71154a1db8e41e2111ce5a02",
         "poster": "previews/combinations/ComboGearRatio.png",
         "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
@@ -3071,7 +3698,7 @@
         "resolution": "1920x1080",
         "fps": 30,
         "frames": 420,
-        "durationSec": 14.0,
+        "durationSec": 14,
         "sha256": "fec753a35cd819886a9bb249f4d346ae64fbb937cd0dead393a2f6d3eab9530f",
         "poster": "previews/combinations/ComboOrbitSeason.png",
         "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
@@ -3095,7 +3722,7 @@
         "resolution": "1920x1080",
         "fps": 30,
         "frames": 360,
-        "durationSec": 12.0,
+        "durationSec": 12,
         "sha256": "e5f16da7ebac88af9fec40ba09b7d20b4525cb8e1744525545afd682fabefee5",
         "poster": "previews/combinations/ComboLogisticsRoute.png",
         "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
@@ -3118,13 +3745,46 @@
         "resolution": "1920x1080",
         "fps": 30,
         "frames": 450,
-        "durationSec": 15.0,
+        "durationSec": 15,
         "sha256": "29f702eab1895850d3582709d022ffbfd22908d82b42e3c562dd051d1a1eef35",
         "poster": "previews/combinations/ComboMechanismExplain.png",
         "note": "tests/preview 中独立 Composition 实渲染；同代码二次渲染 sha256 一致（LogisticsRoute / MechanismExplain 两次均为 e5f16da7… / 29f702ea…）",
         "testedAt": "2026-11-29"
       },
       "scope": "general"
+    },
+    {
+      "id": "combo-popup-reveal",
+      "name": "从平面到立体的展开镜头",
+      "scope": "general",
+      "file": "combinations/popup-reveal.json",
+      "components": [
+        "popup-book",
+        "camera",
+        "stop-motion"
+      ]
+    },
+    {
+      "id": "combo-paper-sequence",
+      "name": "翻页 + 拉条的清单式递进",
+      "scope": "general",
+      "file": "combinations/paper-sequence.json",
+      "components": [
+        "page-turn",
+        "pull-tab",
+        "stop-motion"
+      ]
+    },
+    {
+      "id": "combo-constraint-pull",
+      "name": "五条约束的拉条揭示",
+      "scope": "specific",
+      "file": "combinations/constraint-pull.json",
+      "components": [
+        "pull-tab",
+        "boxed-keyword",
+        "stop-motion"
+      ]
     }
   ],
   "feedback": {
@@ -3151,7 +3811,7 @@
     "typecheck": "tsc --noEmit（TypeScript 5.9.3，Remotion 4.0.547，React 19.3.1）通过，0 error",
     "still": "remotion still src/index.tsx Preview out/grid.png --frame=150 成功，19 个单元格全部渲染",
     "determinism": "同帧两次渲染 sha256 一致（66ef532d660286f418f4b169a68a045694260fa87b01bb92ae5eee55c9ecf857）",
-    "previews": 29,
+    "previews": 34,
     "validate": "node tests/validate-library.mjs 通过：1429 项检查，0 失败，0 警告（含 0.5.0 音频段与交接文档存在性）",
     "rules": {
       "state": "passed",
@@ -3162,13 +3822,18 @@
     },
     "combinations": {
       "state": "passed",
-      "count": 4,
+      "count": 7,
       "compositionDir": "tests/preview/src/Combinations.tsx",
-      "note": "4 个组合镜头全部实渲染为 MP4；预览静帧见 previews/combinations/"
+      "note": "7 个组合全部有定义；0.6.0 新增的 3 个组合已实渲染 MP4（240/300/420 帧，30fps）并留存 poster 静帧",
+      "rendered": [
+        "ComboPopupReveal",
+        "ComboPaperSequence",
+        "ComboConstraintPull"
+      ]
     },
     "cases": {
-      "good": 3,
-      "bad": 9,
+      "good": 5,
+      "bad": 10,
       "sourceTypes": [
         "derived"
       ],
@@ -3194,14 +3859,22 @@
     },
     "audioValidate": "node tests/checks/validate-audio.mjs 通过：292 项检查，0 失败，5 条真实警告（音频库为空、4 个音画组合尚无实测音频）",
     "audioAnalyzer": "tests/audio/analyze.mjs 用合成素材验证：120 BPM 点击轨 → BPM 119.2（误差 0.7%）；440 Hz 正弦 → bpm=null（rhythmProminence 0.001）",
-    "previewTotal": 33
+    "previewTotal": 33,
+    "paperCraft": {
+      "state": "passed",
+      "typecheck": "tsc --noEmit 通过（5 个新组件）",
+      "stills": "previews/{popup-book,page-turn,fold-pop,pull-tab,stop-motion}.png 实渲染",
+      "upstreamCheck": "hyperframes check 0.8.64 对上游项目通过：lint 0 / runtime 0 / layout 125 帧 0 issue",
+      "upstreamRender": "hyperframes render 0.8.64 输出 38.2s MP4（详见 references/sources.md 与资源清单）",
+      "combinations": "3 个新组合实渲染通过（concurrency=2）；boil/grain 开启时 Remotion 浏览器进程在 1080p 长片会崩溃，已降至 0"
+    }
   },
   "audio": {
     "index": "audio/index.json",
     "schema": "audio/schema.json",
     "links": "audio/links.json",
     "combinations": "audio/combinations.json",
-    "count": 0,
+    "count": 2,
     "categories": [
       "transition",
       "mechanical",
@@ -3227,22 +3900,27 @@
       "silenceByDefault": 0,
       "withAudioRecommendation": 29,
       "note": "用户 2026-11-29 明确：制作的视频默认都是全音效。29 个动效全部配声音，无默认静音项；确需留白时在 audio/links.json 条目里写明理由。"
-    }
+    },
+    "state": "partial",
+    "linksCount": 34
   },
   "combinationScope": {
     "policy": "组合分两层：general 优先（可跨主题复用的表达方法），specific 是特定学科/题材的专项方案。",
     "general": [
       "combo-logistics-route",
-      "combo-mechanism-explain"
+      "combo-mechanism-explain",
+      "combo-popup-reveal",
+      "combo-paper-sequence"
     ],
     "specific": [
       "combo-gear-ratio",
-      "combo-orbit-season"
+      "combo-orbit-season",
+      "combo-constraint-pull"
     ],
     "counts": {
-      "general": 2,
-      "specific": 2,
-      "total": 4
+      "general": 4,
+      "specific": 3,
+      "total": 7
     }
   }
 }

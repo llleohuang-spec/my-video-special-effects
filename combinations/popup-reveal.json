@@ -1,0 +1,77 @@
+{
+  "id": "combo-popup-reveal",
+  "name": "从平面到立体的展开镜头",
+  "scope": "general",
+  "scopeNote": "通用方法：先给平放的整体 → 一个机关打开 → 逐层立起 → 镜头推近确认。可迁移到任何“从无到有、从一到多”的题材（目录、层次、维度、条件）。",
+  "summary": "书本平放 → 封面绕书脊立起 → 五层 standee 逐层立起 → 立完再推近，定格质感包一层。",
+  "durationInFrames": 240,
+  "fps": 30,
+  "layers": [
+    {
+      "effect": "popup-book",
+      "role": "primary",
+      "from": 0,
+      "durationInFrames": 240,
+      "props": {
+        "layers": [
+          "世界观·故事",
+          "时间跨度",
+          "时代背景",
+          "画面风格",
+          "节奏·声音"
+        ],
+        "coverFrames": 24,
+        "layerStagger": 7,
+        "layerFrames": 18,
+        "overshoot": 1
+      }
+    },
+    {
+      "effect": "camera",
+      "role": "secondary",
+      "from": 678,
+      "durationInFrames": 102,
+      "props": {
+        "zoom": 1.12,
+        "focus": [
+          960,
+          540
+        ]
+      }
+    },
+    {
+      "effect": "stop-motion",
+      "role": "accent",
+      "from": 0,
+      "durationInFrames": 240,
+      "props": {
+        "cadence": 12,
+        "jitter": 1,
+        "boil": 0.8,
+        "grain": 1,
+        "flicker": 1,
+        "vignette": 0.55
+      }
+    }
+  ],
+  "rules": [
+    "PC-01",
+    "PC-02",
+    "PC-03",
+    "PC-04",
+    "VC-01"
+  ],
+  "components": [
+    "popup-book",
+    "camera",
+    "stop-motion"
+  ],
+  "tested": {
+    "status": "passed",
+    "compositionId": "ComboPopupReveal",
+    "frames": 240,
+    "sha256": "7d7b81d8f3827a4e04addb8e51fa2b7a32ef83aa0d116f06334ce4c95c6ea842",
+    "poster": "previews/combinations/ComboPopupReveal.png",
+    "note": "实际渲染 240 帧 8.0 秒，1920x1080/30fps；Remotion 4.0.547，concurrency=2"
+  }
+}
